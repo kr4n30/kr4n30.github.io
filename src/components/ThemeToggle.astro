@@ -1,0 +1,26 @@
+---
+import Icon from './Icon.astro';
+import { useTranslations, type Lang } from '@/i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+const t = useTranslations(Astro.props.lang);
+---
+
+{/* Solo con JS (sin JS se sigue el tema del sistema). theme.ts actualiza estado y etiqueta. */}
+<button
+  type="button"
+  class="icon-button theme-toggle js-only"
+  data-theme-toggle
+  data-state="system"
+  data-label-system={t('theme.system')}
+  data-label-light={t('theme.light')}
+  data-label-dark={t('theme.dark')}
+  aria-label={t('theme.system')}
+  title={t('theme.system')}
+>
+  <Icon name="auto" class="theme-toggle__icon theme-toggle__icon--system" />
+  <Icon name="sun" class="theme-toggle__icon theme-toggle__icon--light" />
+  <Icon name="moon" class="theme-toggle__icon theme-toggle__icon--dark" />
+</button>

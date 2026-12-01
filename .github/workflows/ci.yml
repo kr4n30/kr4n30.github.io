@@ -1,0 +1,95 @@
+# Verificación completa: lint → tipos → build → tests (Playwright + axe) → Lighthouse.
+# Se ejecuta en cada PR y la reutiliza deploy.yml (workflow_call) antes de desplegar.
+name: CI
+
+on:
+  pull_request:
+  workflow_call:
+    inputs:
+      upload-pages-artifact:
+        description: Subir dist/ como artefacto de GitHub Pages
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    name: Verificar y construir
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      # Audita (y registra) el tráfico de red del runner. Pasa a «block» con una
+      # lista de dominios cuando hayas revisado el informe de StepSecurity.
+      - name: Endurecer el runner
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        with:
+          egress-policy: audit
+
+      - name: Descargar el código
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Instalar pnpm (versión de packageManager)
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Instalar Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Instalar dependencias
+        run: pnpm install --frozen-lockfile
+
+      - name: Auditoría de dependencias
+        run: pnpm audit --audit-level high
+
+      - name: Lint (ESLint, Stylelint, Prettier)
+        run: pnpm lint
+
+      - name: Comprobar tipos (astro check)
+        run: pnpm typecheck
+
+      - name: Código y dependencias sin usar (knip)
+        run: pnpm knip
+
+      - name: Build
+        run: pnpm build
+
+      - name: Marcadores sin rellenar (aviso, no bloquea)
+        run: pnpm check:placeholders
+
+      - name: Instalar Chromium para Playwright
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Tests e2e, accesibilidad y enlaces
+        run: pnpm test
+
+      - name: Lighthouse CI (móvil; ≥ 95 en todo, LCP < 1,5 s, CLS < 0,05, JS < 10 KB)
+        run: pnpm lhci
+
+      - name: Guardar informes si algo falla
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: informes
+          path: |
+            playwright-report/
+            test-results/
+            .lighthouseci/
+          retention-days: 7
+
+      - name: Subir dist/ como artefacto de Pages
+        if: inputs.upload-pages-artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: dist/
+          # Necesario para publicar .well-known/security.txt y .nojekyll.
+          include-hidden-files: true

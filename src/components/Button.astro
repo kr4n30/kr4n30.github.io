@@ -1,0 +1,27 @@
+---
+import Icon, { type IconName } from './Icon.astro';
+
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary' | 'ghost';
+  icon?: IconName;
+  /** Enlace externo: nueva pestaña con rel="noopener noreferrer" y aviso accesible. */
+  external?: boolean;
+  externalLabel?: string;
+  ariaLabel?: string;
+}
+
+const { href, variant = 'primary', icon, external = false, externalLabel, ariaLabel } = Astro.props;
+---
+
+<a
+  class:list={['button', `button--${variant}`]}
+  href={href}
+  aria-label={ariaLabel}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+>
+  {icon && <Icon name={icon} />}
+  <slot />
+  {external && externalLabel && !ariaLabel && <span class="visually-hidden">{externalLabel}</span>}
+</a>

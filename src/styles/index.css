@@ -1,0 +1,21 @@
+/*
+ * Punto de entrada de estilos. El orden de @layer fija la cascada:
+ * lo de una capa posterior gana siempre, sin guerras de especificidad.
+ */
+@layer reset, tokens, base, layout, components, utilities;
+
+@import url('./reset.css') layer(reset);
+@import url('./tokens.css') layer(tokens);
+@import url('./base.css') layer(base);
+@import url('./layout.css') layer(layout);
+@import url('./components/button.css') layer(components);
+@import url('./components/glass-card.css') layer(components);
+@import url('./components/chip.css') layer(components);
+@import url('./components/header.css') layer(components);
+@import url('./components/footer.css') layer(components);
+@import url('./components/hero.css') layer(components);
+@import url('./components/app-card.css') layer(components);
+@import url('./components/trust.css') layer(components);
+@import url('./components/legal.css') layer(components);
+@import url('./components/toc.css') layer(components);
+@import url('./utilities.css') layer(utilities);

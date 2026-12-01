@@ -1,0 +1,24 @@
+---
+import { routes, type RouteKey } from '@/i18n/routes';
+import { languages, otherLang, useTranslations, type Lang } from '@/i18n/utils';
+
+interface Props {
+  lang: Lang;
+  routeKey?: RouteKey | undefined;
+}
+const { lang, routeKey } = Astro.props;
+const target = otherLang(lang);
+const t = useTranslations(lang);
+const href = routes[routeKey ?? 'home'][target];
+---
+
+<a
+  class="lang-switch"
+  href={href}
+  hreflang={languages[target].htmlLang}
+  lang={languages[target].htmlLang}
+  title={t('lang.switchTo')}
+>
+  {languages[target].short}
+  <span class="visually-hidden">{` — ${t('lang.switchTo')}`}</span>
+</a>

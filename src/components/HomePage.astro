@@ -1,0 +1,95 @@
+---
+import AppCard from './AppCard.astro';
+import Button from './Button.astro';
+import TrustStrip from './TrustStrip.astro';
+import { apps, playUrl } from '@/config/apps';
+import { site } from '@/config/site';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { languages, useTranslations, type Lang } from '@/i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const organization = {
+  '@type': 'Organization',
+  '@id': `${site.url}/#org`,
+  name: site.name,
+  url: site.url,
+  logo: `${site.url}/icon-512.png`,
+  sameAs: [site.playDeveloperUrl, site.github],
+};
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    organization,
+    {
+      '@type': 'WebSite',
+      '@id': `${site.url}/#web`,
+      name: site.name,
+      url: site.url,
+      inLanguage: languages[lang].htmlLang,
+      publisher: { '@id': organization['@id'] },
+    },
+    ...apps.map((app) => ({
+      '@type': 'SoftwareApplication',
+      name: app.name,
+      description: app.summary[lang],
+      operatingSystem: 'Android',
+      applicationCategory: app.schemaCategory,
+      url: playUrl(app.packageName, lang),
+      installUrl: playUrl(app.packageName, lang),
+      publisher: { '@id': organization['@id'] },
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+    })),
+  ],
+};
+---
+
+<BaseLayout
+  title={t('meta.homeTitle')}
+  description={t('meta.homeDescription')}
+  lang={lang}
+  routeKey="home"
+  jsonLd={jsonLd}
+>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container">
+      <p class="hero__eyebrow">{t('hero.eyebrow')}</p>
+      <h1 class="hero__logo" id="hero-title">
+        <span class="text-gradient">{site.name}</span>
+      </h1>
+      <p class="hero__tagline">{site.tagline[lang]}</p>
+      <div class="hero__actions">
+        <Button href="#apps">{t('hero.ctaApps')}</Button>
+        <Button
+          href={site.playDeveloperUrl}
+          variant="secondary"
+          icon="play"
+          external
+          externalLabel={t('external')}
+        >
+          {t('hero.ctaPlay')}
+        </Button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="apps" aria-labelledby="apps-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="apps-title">{t('apps.title')}</h2>
+        <p>{t('apps.intro')}</p>
+      </div>
+      <div class="grid-auto">
+        {apps.map((app) => (
+          <AppCard app={app} lang={lang} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <TrustStrip lang={lang} />
+</BaseLayout>

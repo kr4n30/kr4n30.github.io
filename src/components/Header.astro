@@ -1,0 +1,70 @@
+---
+import Icon from './Icon.astro';
+import LangSwitch from './LangSwitch.astro';
+import LogoMark from './LogoMark.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import { site } from '@/config/site';
+import type { RouteKey } from '@/i18n/routes';
+import { localizedPath, useTranslations, type Lang } from '@/i18n/utils';
+
+interface Props {
+  lang: Lang;
+  routeKey?: RouteKey | undefined;
+}
+const { lang, routeKey } = Astro.props;
+const t = useTranslations(lang);
+
+const links: { key: RouteKey; label: string; hash?: string }[] = [
+  { key: 'home', label: t('nav.apps'), hash: '#apps' },
+  { key: 'privacy', label: t('nav.privacy') },
+  { key: 'terms', label: t('nav.terms') },
+  { key: 'deleteData', label: t('nav.deleteData') },
+];
+const items = links.map((link) => ({
+  ...link,
+  href: `${localizedPath(link.key, lang)}${link.hash ?? ''}`,
+  current: !link.hash && link.key === routeKey,
+}));
+---
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href={localizedPath('home', lang)} aria-label={`${site.name} — ${t('nav.home')}`}>
+      <LogoMark />
+      <span>{site.name}</span>
+    </a>
+
+    <nav class="site-nav site-nav--inline" aria-label={t('nav.label')}>
+      <ul>
+        {items.map((item) => (
+          <li>
+            <a href={item.href} aria-current={item.current ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <LangSwitch lang={lang} routeKey={routeKey} />
+      <ThemeToggle lang={lang} />
+      <details class="nav-menu" data-nav-menu>
+        <summary class="icon-button" aria-label={t('nav.menu')} title={t('nav.menu')}>
+          <Icon name="menu" />
+        </summary>
+        <nav class="site-nav nav-menu__panel glass-card" aria-label={t('nav.label')}>
+          <ul>
+            {items.map((item) => (
+              <li>
+                <a href={item.href} aria-current={item.current ? 'page' : undefined}>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>

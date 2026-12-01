@@ -1,0 +1,25 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Tag = 'div' | 'section' | 'article' | 'aside' | 'details';
+
+type Props = HTMLAttributes<'div'> & {
+  /** Elemento HTML que se renderiza (semántica según el contexto). */
+  as?: Tag;
+  variant?: 'default' | 'selected' | 'premium';
+};
+
+const { as: Element = 'div', variant = 'default', class: className, ...rest } = Astro.props;
+---
+
+<Element
+  class:list={[
+    'glass-card',
+    variant === 'selected' && 'glass-card--selected',
+    variant === 'premium' && 'glass-card--premium',
+    className,
+  ]}
+  {...rest}
+>
+  <slot />
+</Element>

@@ -1,0 +1,88 @@
+---
+import { Image, Picture } from 'astro:assets';
+import Button from './Button.astro';
+import Chip from './Chip.astro';
+import GlassCard from './GlassCard.astro';
+import Icon from './Icon.astro';
+import { playUrl, type AppEntry } from '@/config/apps';
+import { localizedPath, useTranslations, type Lang } from '@/i18n/utils';
+
+interface Props {
+  app: AppEntry;
+  lang: Lang;
+}
+const { app, lang } = Astro.props;
+const t = useTranslations(lang);
+const headingId = `${app.id}-title`;
+---
+
+<GlassCard as="article" class="app-card" id={app.id} aria-labelledby={headingId}>
+  <div class="app-card__head">
+    {app.icon.format === 'svg' ? (
+      <Image class="app-card__icon" src={app.icon} alt="" width={72} height={72} format="svg" />
+    ) : (
+      <Picture
+        class="app-card__icon"
+        src={app.icon}
+        alt=""
+        width={72}
+        height={72}
+        densities={[1, 2]}
+        formats={['avif', 'webp']}
+        fallbackFormat="png"
+      />
+    )}
+    <div>
+      <h3 class="app-card__title" id={headingId}>
+        {app.name}
+      </h3>
+      <p class="app-card__category">{app.category[lang]}</p>
+    </div>
+  </div>
+
+  <div class="app-card__body">
+    <div class="stack">
+      <p>
+        <strong>{app.summary[lang]}</strong>
+      </p>
+      <p class="app-card__description">{app.description[lang]}</p>
+      <ul class="chips" aria-label={app.name}>
+        {app.chips[lang].map((chip) => (
+          <li>
+            <Chip>{chip}</Chip>
+          </li>
+        ))}
+      </ul>
+      {app.notice && <p class="app-card__notice">{app.notice[lang]}</p>}
+    </div>
+
+    <div class="app-card__premium">
+      <h4>
+        <Chip variant="premium" icon="diamond">
+          {t('apps.premium')}
+        </Chip>
+        <span class="visually-hidden">{t('apps.premiumIncludes')}</span>
+      </h4>
+      <ul>
+        {app.premium[lang].map((benefit) => (
+          <li>{benefit}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <div class="app-card__actions">
+    <Button
+      href={playUrl(app.packageName, lang)}
+      icon="play"
+      external
+      ariaLabel={t('apps.playAria', { app: app.name })}
+    >
+      {t('apps.play')}
+    </Button>
+    <a class="button button--ghost" href={localizedPath('privacy', lang)}>
+      <Icon name="shield" />
+      {t('apps.privacy')}
+    </a>
+  </div>
+</GlassCard>

@@ -1,0 +1,25 @@
+.glass-card {
+  position: relative;
+  padding: 24px;
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius-card);
+  background: var(--glass-bg);
+  box-shadow: var(--shadow-card);
+  container-type: inline-size;
+
+  @supports (backdrop-filter: blur(1px)) {
+    backdrop-filter: blur(var(--glass-blur));
+  }
+}
+
+.glass-card--selected {
+  background: var(--glass-selected);
+  border-color: var(--stroke-strong);
+}
+
+.glass-card--premium {
+  border-color: transparent;
+  background:
+    var(--glass-bg) padding-box,
+    var(--gradient-premium) border-box;
+}

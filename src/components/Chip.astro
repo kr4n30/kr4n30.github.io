@@ -1,0 +1,14 @@
+---
+import Icon, { type IconName } from './Icon.astro';
+
+interface Props {
+  variant?: 'default' | 'premium';
+  icon?: IconName;
+}
+const { variant = 'default', icon } = Astro.props;
+---
+
+<span class:list={['chip', variant === 'premium' && 'chip--premium']}>
+  {icon && <Icon name={icon} />}
+  <slot />
+</span>

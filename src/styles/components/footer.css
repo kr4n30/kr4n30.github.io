@@ -1,0 +1,52 @@
+.site-footer {
+  margin-block-start: auto;
+  padding-block: var(--space-xl);
+  border-block-start: 1px solid var(--stroke);
+  font-size: var(--step--1);
+  color: var(--color-text-soft);
+  background: var(--navy-900);
+
+  /* Sintaxis de color relativo; los navegadores sin soporte usan la línea anterior. */
+  background: rgb(from var(--navy-900) r g b / 60%);
+
+  & a {
+    color: var(--color-text-soft);
+
+    &:hover {
+      color: var(--color-link);
+    }
+  }
+}
+
+.footer-grid {
+  display: grid;
+  gap: var(--space-l);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+}
+
+.footer-title {
+  margin-block-end: var(--space-xs);
+  font-size: var(--step-0);
+  font-weight: 750;
+  color: var(--color-text);
+}
+
+.footer-list {
+  display: grid;
+  gap: var(--space-2xs);
+  padding: 0;
+  list-style: none;
+
+  & a {
+    display: inline-block;
+    padding-block: 0.3em;
+  }
+}
+
+.footer-bottom {
+  display: grid;
+  gap: var(--space-2xs);
+  margin-block-start: var(--space-l);
+  padding-block-start: var(--space-l);
+  border-block-start: 1px solid var(--stroke);
+}

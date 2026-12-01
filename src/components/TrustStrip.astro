@@ -1,0 +1,35 @@
+---
+import GlassCard from './GlassCard.astro';
+import Icon, { type IconName } from './Icon.astro';
+import { useTranslations, type Lang, type UiKey } from '@/i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+const t = useTranslations(Astro.props.lang);
+const items: { icon: IconName; title: UiKey; text: UiKey }[] = [
+  { icon: 'noAccount', title: 'trust.noAccounts', text: 'trust.noAccountsText' },
+  { icon: 'device', title: 'trust.onDevice', text: 'trust.onDeviceText' },
+  { icon: 'noSale', title: 'trust.noSale', text: 'trust.noSaleText' },
+  { icon: 'shield', title: 'trust.gdpr', text: 'trust.gdprText' },
+];
+---
+
+<section class="section" aria-labelledby="trust-title">
+  <div class="container">
+    <GlassCard>
+      <h2 class="visually-hidden" id="trust-title">
+        {t('trust.title')}
+      </h2>
+      <ul class="trust">
+        {items.map((item) => (
+          <li class="trust__item">
+            <Icon name={item.icon} />
+            <h3>{t(item.title)}</h3>
+            <p>{t(item.text)}</p>
+          </li>
+        ))}
+      </ul>
+    </GlassCard>
+  </div>
+</section>

@@ -1,0 +1,32 @@
+---
+import GlassCard from './GlassCard.astro';
+import { replaceVars } from '@/lib/rehype-legal';
+
+interface Props {
+  title: string;
+  rows: { label: string; value: string }[];
+}
+const { title, rows } = Astro.props;
+// Valores con **negrita** y enlaces [texto](url) mínimos, sin HTML arbitrario.
+const escapeHtml = (s: string): string => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const format = (s: string): string =>
+  escapeHtml(replaceVars(s))
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\[(.+?)\]\(((?:\/|#|https:\/\/|mailto:)[^)\s]*)\)/g, '<a href="$2">$1</a>');
+---
+
+<GlassCard as="section" class="legal-summary" id="resumen" aria-labelledby="resumen-title">
+  <h2 id="resumen-title">{title}</h2>
+  <div class="table-wrap">
+    <table class="summary-table summary-table--stack">
+      <tbody>
+        {rows.map((row) => (
+          <tr>
+            <th scope="row">{row.label}</th>
+            <td set:html={format(row.value)} />
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</GlassCard>

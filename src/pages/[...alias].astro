@@ -1,0 +1,15 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Redirect from '@/components/Redirect.astro';
+import { aliases } from '@/i18n/routes';
+
+export const getStaticPaths = (() =>
+  Object.entries(aliases).map(([from, to]) => ({
+    params: { alias: from.replace(/^\/|\/$/g, '') },
+    props: { to },
+  }))) satisfies GetStaticPaths;
+
+const { to } = Astro.props;
+---
+
+<Redirect to={to} />

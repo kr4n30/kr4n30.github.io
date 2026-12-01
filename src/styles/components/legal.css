@@ -1,0 +1,227 @@
+.legal-hero {
+  display: grid;
+  gap: var(--space-s);
+  padding-block: var(--space-xl) var(--space-l);
+
+  & h1 {
+    font-size: var(--step-3);
+  }
+
+  & p {
+    max-inline-size: var(--measure);
+    color: var(--color-text-soft);
+  }
+}
+
+.legal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  padding: 0;
+  list-style: none;
+}
+
+.legal-layout {
+  display: grid;
+  gap: var(--space-l);
+  align-items: start;
+
+  @media (width >= 64rem) {
+    grid-template-columns: 16rem minmax(0, 1fr);
+    gap: var(--space-xl);
+  }
+}
+
+.legal-content {
+  display: grid;
+  gap: var(--space-l);
+  min-inline-size: 0;
+}
+
+.legal-summary {
+  & h2 {
+    margin-block-end: var(--space-s);
+    font-size: var(--step-1);
+  }
+}
+
+/* Tablas: desplazamiento horizontal dentro de su caja, nunca en la página. */
+.table-wrap {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border: 1px solid var(--stroke);
+  border-radius: 14px;
+}
+
+.prose table,
+.summary-table {
+  inline-size: 100%;
+  font-size: var(--step--1);
+
+  & th,
+  & td {
+    padding: 0.65em 0.9em;
+    border-block-end: 1px solid var(--stroke);
+    text-align: start;
+    vertical-align: top;
+  }
+
+  & th {
+    font-weight: 750;
+    background: var(--navy-800);
+  }
+
+  & tr:last-child > * {
+    border-block-end: 0;
+  }
+}
+
+.summary-table th[scope='row'] {
+  inline-size: 34%;
+  background: transparent;
+  color: var(--color-text-soft);
+}
+
+/* Tarjeta estrecha (móvil): cada fila de la tabla resumen se apila. */
+@container (width < 30rem) {
+  .summary-table--stack {
+    & tr,
+    & th[scope='row'],
+    & td {
+      display: block;
+      inline-size: auto;
+    }
+
+    & th[scope='row'] {
+      padding-block-end: 0;
+      border-block-end: 0;
+    }
+  }
+}
+
+.prose {
+  max-inline-size: var(--measure);
+
+  & > * + * {
+    margin-block-start: var(--space-m);
+  }
+
+  & h3 {
+    margin-block-start: var(--space-l);
+  }
+
+  & ul,
+  & ol {
+    display: grid;
+    gap: 0.35em;
+    padding-inline-start: 1.25em;
+  }
+
+  & li::marker {
+    color: var(--blue-400);
+  }
+
+  & blockquote {
+    padding: var(--space-s) var(--space-m);
+    border-inline-start: 3px solid var(--blue-400);
+    border-radius: 10px;
+    background: var(--navy-800);
+  }
+}
+
+.legal-section {
+  max-inline-size: none;
+
+  & > * + * {
+    margin-block-start: var(--space-m);
+  }
+
+  & > :not(h2, .table-wrap, table) {
+    max-inline-size: var(--measure);
+  }
+
+  & h2 {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-xs);
+    font-size: var(--step-1);
+  }
+
+  & .anchor {
+    font-weight: 600;
+    color: var(--text-muted);
+    text-decoration: none;
+    opacity: 0;
+    transition: opacity var(--duration);
+  }
+
+  &:hover .anchor,
+  & h2:focus-within .anchor {
+    opacity: 1;
+  }
+
+  & .table-wrap table {
+    min-inline-size: 36rem;
+  }
+
+  & .table-wrap:has(th:nth-child(2):last-child) table {
+    min-inline-size: 0;
+  }
+}
+
+.copy-link {
+  margin-inline-start: auto;
+  inline-size: 36px;
+  block-size: 36px;
+  flex: none;
+  align-self: center;
+
+  & svg {
+    inline-size: 18px;
+    block-size: 18px;
+  }
+}
+
+.legal-history {
+  & h2 {
+    font-size: var(--step-1);
+    margin-block-end: var(--space-s);
+  }
+}
+
+.legal-translation-note {
+  font-size: var(--step--1);
+  color: var(--color-text-soft);
+}
+
+.toast {
+  position: fixed;
+  inset-block-end: var(--space-l);
+  inset-inline: 0;
+  inline-size: fit-content;
+  margin-inline: auto;
+  padding: var(--space-xs) var(--space-m);
+  border-radius: var(--radius-chip);
+  color: #fff;
+  background: var(--blue-600);
+  font-weight: 700;
+  z-index: 60;
+}
+
+/* Vacía sigue en el árbol de accesibilidad (región viva), pero no se ve. */
+.toast:empty {
+  padding: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Las tarjetas ocupan toda la columna; el ancho de lectura se limita dentro de cada una. */
+.legal-body.prose {
+  display: grid;
+  gap: var(--space-l);
+  max-inline-size: none;
+
+  & > * + * {
+    margin-block-start: 0;
+  }
+}

@@ -1,0 +1,35 @@
+---
+/**
+ * dist/404.html: GitHub Pages la sirve para cualquier ruta inexistente.
+ * Bilingüe porque el servidor no sabe el idioma del visitante.
+ */
+import Button from '@/components/Button.astro';
+import GlassCard from '@/components/GlassCard.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { useTranslations } from '@/i18n/utils';
+
+const es = useTranslations('es');
+const en = useTranslations('en');
+---
+
+<BaseLayout title={es('meta.notFoundTitle')} description={es('notFound.text')} lang="es" noindex>
+  <section class="hero" aria-labelledby="nf-title">
+    <div class="container">
+      <p class="hero__logo text-gradient" aria-hidden="true">
+        404
+      </p>
+      <GlassCard class="stack measure">
+        <h1 id="nf-title">{es('notFound.title')}</h1>
+        <p>{es('notFound.text')}</p>
+        <Button href="/">{es('notFound.home')}</Button>
+      </GlassCard>
+      <GlassCard class="stack measure" lang="en">
+        <h2>{en('notFound.title')}</h2>
+        <p>{en('notFound.text')}</p>
+        <Button href="/en/" variant="secondary">
+          {en('notFound.home')}
+        </Button>
+      </GlassCard>
+    </div>
+  </section>
+</BaseLayout>

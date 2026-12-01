@@ -1,0 +1,49 @@
+---
+import type { MarkdownHeading } from 'astro';
+import GlassCard from './GlassCard.astro';
+import { useTranslations, type Lang } from '@/i18n/utils';
+
+interface Props {
+  headings: MarkdownHeading[];
+  lang: Lang;
+  /** Secciones extra que no salen del Markdown (resumen, historial). */
+  extra?: { slug: string; text: string; position: 'start' | 'end' }[];
+}
+const { headings, lang, extra = [] } = Astro.props;
+const t = useTranslations(lang);
+// El texto del h2 incluye el «#» del ancla: se quita.
+const clean = (text: string): string => text.replace(/\s*#$/, '');
+const items = [
+  ...extra.filter((e) => e.position === 'start'),
+  ...headings.filter((h) => h.depth === 2).map((h) => ({ slug: h.slug, text: clean(h.text) })),
+  ...extra.filter((e) => e.position === 'end'),
+];
+---
+
+<aside class="toc toc--desktop" aria-labelledby="toc-title-desktop">
+  <p class="toc__title" id="toc-title-desktop">
+    {t('legal.toc')}
+  </p>
+  <nav data-toc aria-labelledby="toc-title-desktop">
+    <ol>
+      {items.map((item) => (
+        <li>
+          <a href={`#${item.slug}`}>{item.text}</a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+</aside>
+
+<GlassCard as="details" class="toc toc--mobile">
+  <summary>{t('legal.toc')}</summary>
+  <nav data-toc aria-label={t('legal.toc')}>
+    <ol>
+      {items.map((item) => (
+        <li>
+          <a href={`#${item.slug}`}>{item.text}</a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+</GlassCard>

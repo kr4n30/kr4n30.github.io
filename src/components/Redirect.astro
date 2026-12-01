@@ -1,0 +1,38 @@
+---
+/**
+ * Página de redirección para alias (GitHub Pages no admite reglas de servidor).
+ * meta refresh 0 → Google la trata como permanente; canonical al destino y noindex.
+ */
+import '@/styles/index.css';
+import { contentSecurityPolicy, referrerPolicy } from '@/config/security';
+import { site } from '@/config/site';
+
+interface Props {
+  to: string;
+}
+const { to } = Astro.props;
+const absolute = new URL(to, site.url).href;
+const lang = to.startsWith('/en/') ? 'en' : 'es';
+const text = lang === 'en' ? 'This page has moved to' : 'Esta página se ha movido a';
+---
+
+<!doctype html>
+<html lang={lang === 'en' ? 'en' : 'es-ES'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content={contentSecurityPolicy} />
+    <meta name="referrer" content={referrerPolicy} />
+    <meta http-equiv="refresh" content={`0; url=${to}`} />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={absolute} />
+    <title>{`${text} ${to} · ${site.name}`}</title>
+  </head>
+  <body>
+    <main class="container section">
+      <p>
+        {text} <a href={to}>{absolute}</a>
+      </p>
+    </main>
+  </body>
+</html>

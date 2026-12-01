@@ -1,0 +1,27 @@
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.3em 0.8em;
+  border: 1px solid var(--stroke-strong);
+  border-radius: var(--radius-chip);
+  font-size: var(--step--1);
+  font-weight: 650;
+  line-height: 1.4;
+  color: var(--color-text);
+  background: var(--navy-800);
+}
+
+.chip--premium {
+  border: 0;
+  color: #fff;
+  background: linear-gradient(135deg, var(--purple-600), #a21caf);
+}

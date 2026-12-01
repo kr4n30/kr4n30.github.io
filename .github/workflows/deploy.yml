@@ -1,0 +1,49 @@
+# Despliegue en GitHub Pages (Settings → Pages → Source: «GitHub Actions»).
+# Reutiliza ci.yml: si falla cualquier comprobación, no se despliega nada.
+name: Desplegar en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Un único despliegue a la vez; no se cancela uno en curso a medias.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Verificar y construir
+    uses: ./.github/workflows/ci.yml
+    with:
+      upload-pages-artifact: true
+    permissions:
+      contents: read
+
+  deploy:
+    name: Desplegar
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Endurecer el runner
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        with:
+          egress-policy: audit
+
+      - name: Configurar Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Desplegar
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

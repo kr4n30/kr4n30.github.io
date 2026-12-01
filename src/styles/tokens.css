@@ -1,0 +1,113 @@
+/*
+ * Tokens del sistema de diseño, idénticos a los de las apps (Material 3, azul/púrpura).
+ * light-dark(CLARO, OSCURO) elige según color-scheme, que fija el tema.
+ */
+:root {
+  color-scheme: light dark;
+
+  /* Paleta base */
+  --navy-950: light-dark(#f4f6fd, #060a1a);
+  --navy-900: light-dark(#fff, #0a1028);
+  --navy-850: light-dark(#eef2ff, #0e1636);
+  --navy-800: light-dark(#e5eafb, #131d45);
+  --navy-700: light-dark(#d6ddf6, #1b2757);
+  --navy-600: light-dark(#c2ccef, #263570);
+  --blue-600: #2557e6;
+  --blue-500: #2f6bff;
+  --blue-400: light-dark(#2f6bff, #4c8dff);
+  --cyan-400: light-dark(#0891b2, #22d3ee);
+  --purple-700: #5b21b6;
+  --purple-600: #7c3aed;
+  --purple-500: #8b5cf6;
+  --purple-400: light-dark(#7c3aed, #a78bfa);
+  --magenta-400: light-dark(#c026d3, #d946ef);
+  --text-primary: light-dark(#0e1433, #f1f4ff);
+  --text-secondary: light-dark(#4a5580, #9aa6d1);
+
+  /* Solo para texto grande o decorativo: no llega a 4,5:1 sobre el fondo. */
+  --text-muted: light-dark(#8790b5, #5e6a99);
+  --success: light-dark(#059669, #34d399);
+  --warning: light-dark(#d97706, #fbbf24);
+  --error: light-dark(#dc2626, #f87171);
+  --gold: light-dark(#f59e0b, #ffc857);
+  --stroke: rgb(47 107 255 / 20%);
+  --stroke-strong: light-dark(rgb(47 107 255 / 40%), rgb(76 141 255 / 40%));
+
+  /* Semánticos */
+  --color-bg: var(--navy-950);
+  --color-surface: var(--navy-900);
+  --color-text: var(--text-primary);
+  --color-text-soft: var(--text-secondary);
+
+  /* Enlaces: en claro blue-600 (5,3:1 sobre blanco); blue-400 claro no llega a 4,5:1. */
+  --color-link: light-dark(var(--blue-600), var(--blue-400));
+  --color-focus: var(--blue-400);
+  --color-premium-text: light-dark(#6d28d9, #e9d5ff);
+
+  /* Degradados */
+  --gradient-brand: linear-gradient(135deg, var(--blue-500), var(--purple-500));
+  --gradient-bright: linear-gradient(135deg, var(--cyan-400), var(--blue-500), var(--purple-500));
+  --gradient-premium: linear-gradient(135deg, var(--purple-600), var(--magenta-400), var(--gold));
+
+  /* Botón principal: tonos 600 para que el texto blanco supere 4,5:1. */
+  --gradient-button: linear-gradient(135deg, var(--blue-600), var(--purple-600));
+  --gradient-page: linear-gradient(180deg, var(--navy-850) 0%, var(--navy-950) 45%, var(--navy-950) 100%);
+  --glow-brand: radial-gradient(
+    ellipse 80% 60% at 50% -10%,
+    rgb(47 107 255 / 45%),
+    rgb(139 92 246 / 18%) 45%,
+    transparent 70%
+  );
+
+  /* Tarjeta de cristal (light-dark() solo acepta colores: el degradado se compone aparte). */
+  --glass-from: light-dark(var(--navy-900), rgb(27 39 87 / 85%));
+  --glass-to: light-dark(var(--navy-850), rgb(14 22 54 / 90%));
+  --glass-bg: linear-gradient(160deg, var(--glass-from), var(--glass-to));
+  --glass-selected: linear-gradient(160deg, rgb(37 87 230 / 55%), rgb(91 33 182 / 35%));
+  --glass-blur: 12px;
+
+  /* Radios */
+  --radius-button: 12px;
+  --radius-card: 22px;
+  --radius-chip: 30px;
+
+  /* Tipografía */
+  --font-sans: 'Manrope Variable', 'Manrope', system-ui, -apple-system, 'Segoe UI', roboto, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', menlo, consolas, monospace;
+  --leading: 1.65;
+  --measure: 70ch;
+  --step--1: clamp(0.83rem, 0.8rem + 0.15vw, 0.9rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
+  --step-1: clamp(1.2rem, 1.1rem + 0.45vw, 1.45rem);
+  --step-2: clamp(1.45rem, 1.25rem + 0.9vw, 1.95rem);
+  --step-3: clamp(1.8rem, 1.45rem + 1.6vw, 2.75rem);
+  --step-4: clamp(2.4rem, 1.7rem + 3.4vw, 4.5rem);
+
+  /* Espaciado */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-s: 0.75rem;
+  --space-m: 1rem;
+  --space-l: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: clamp(3rem, 2rem + 4vw, 5.5rem);
+  --gutter: 16px;
+  --content-max: 72rem;
+  --header-h: 4rem;
+
+  /* Movimiento */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration: 180ms;
+  --shadow-card:
+    0 1px 0 rgb(255 255 255 / 4%) inset, 0 18px 40px -24px light-dark(rgb(14 20 51 / 25%), rgb(0 0 0 / 70%));
+}
+
+/* Tema elegido a mano (theme.ts guarda la preferencia). */
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}

@@ -1,0 +1,40 @@
+.hero {
+  padding-block: var(--space-2xl) var(--space-xl);
+  text-align: center;
+
+  & .container {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-l);
+  }
+}
+
+.hero__eyebrow {
+  padding: 0.35em 1em;
+  border: 1px solid var(--stroke-strong);
+  border-radius: var(--radius-chip);
+  font-size: var(--step--1);
+  font-weight: 700;
+  color: var(--color-text-soft);
+  background: var(--navy-850);
+}
+
+.hero__logo {
+  font-size: clamp(3.25rem, 1.5rem + 9vw, 7.5rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  padding-block-end: 0.08em;
+}
+
+.hero__tagline {
+  max-inline-size: 36ch;
+  font-size: var(--step-1);
+  color: var(--color-text-soft);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-s);
+}

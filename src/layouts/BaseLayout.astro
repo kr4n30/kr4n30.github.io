@@ -1,0 +1,63 @@
+---
+import '@/styles/index.css';
+import manropeUrl from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
+import Footer from '@/components/Footer.astro';
+import Header from '@/components/Header.astro';
+import Seo from '@/components/Seo.astro';
+import SkipLink from '@/components/SkipLink.astro';
+import { contentSecurityPolicy, referrerPolicy } from '@/config/security';
+import { site } from '@/config/site';
+import type { RouteKey } from '@/i18n/routes';
+import { languages, type Lang } from '@/i18n/utils';
+
+interface Props {
+  title: string;
+  description: string;
+  lang: Lang;
+  routeKey?: RouteKey | undefined;
+  noindex?: boolean;
+  type?: 'website' | 'article';
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[] | undefined;
+}
+
+const props = Astro.props;
+const { lang, routeKey } = props;
+---
+
+<!doctype html>
+<html lang={languages[lang].htmlLang} dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content={contentSecurityPolicy} />
+    <meta name="referrer" content={referrerPolicy} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content={site.themeColor.dark} />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content={site.themeColor.light} />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="generator" content={Astro.generator} />
+
+    {/* Tema guardado antes del primer pintado (script externo, compatible con la CSP). */}
+    <script is:inline src="/theme-init.js"></script>
+    <link rel="preload" href={manropeUrl} as="font" type="font/woff2" crossorigin />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <Seo {...props} />
+  </head>
+  <body>
+    <SkipLink lang={lang} />
+    <Header lang={lang} routeKey={routeKey} />
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <script>
+      import '@/scripts/main';
+    </script>
+  </body>
+</html>

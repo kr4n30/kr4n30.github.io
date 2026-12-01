@@ -1,0 +1,56 @@
+---
+import { site } from '@/config/site';
+import { routes, type RouteKey } from '@/i18n/routes';
+import { languages, type Lang } from '@/i18n/utils';
+
+interface Props {
+  title: string;
+  description: string;
+  lang: Lang;
+  /** Clave de ruta para hreflang; sin ella solo se pone canonical. */
+  routeKey?: RouteKey | undefined;
+  noindex?: boolean;
+  type?: 'website' | 'article';
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[] | undefined;
+}
+
+const { title, description, lang, routeKey, noindex = false, type = 'website', jsonLd } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const ogImage = new URL(`/og/${lang}.png`, site.url).href;
+const alternates = routeKey
+  ? (Object.keys(languages) as Lang[]).map((l) => ({
+      hreflang: languages[l].htmlLang,
+      href: new URL(routes[routeKey][l], site.url).href,
+    }))
+  : [];
+const xDefault = routeKey ? new URL(routes[routeKey].es, site.url).href : undefined;
+const otherLocales = (Object.keys(languages) as Lang[]).filter((l) => l !== lang);
+// JSON-LD es un bloque de datos (no se ejecuta), por eso no lo bloquea script-src.
+const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : undefined;
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+{!noindex && <link rel="canonical" href={canonical} />}
+{noindex && <meta name="robots" content="noindex" />}
+{alternates.map((alt) => (
+  <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
+))}
+{xDefault && <link rel="alternate" hreflang="x-default" href={xDefault} />}
+
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={`${site.name} — ${site.tagline[lang]}`} />
+<meta property="og:locale" content={languages[lang].ogLocale} />
+{otherLocales.map((l) => (
+  <meta property="og:locale:alternate" content={languages[l].ogLocale} />
+))}
+<meta name="twitter:card" content="summary_large_image" />
+
+{jsonLdText && <script type="application/ld+json" is:inline set:html={jsonLdText} />}

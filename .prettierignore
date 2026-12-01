@@ -1,0 +1,8 @@
+dist/
+.astro/
+node_modules/
+pnpm-lock.yaml
+.lighthouseci/
+playwright-report/
+test-results/
+public/*.svg

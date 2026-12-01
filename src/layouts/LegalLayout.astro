@@ -1,0 +1,126 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import Chip from '@/components/Chip.astro';
+import GlassCard from '@/components/GlassCard.astro';
+import Icon from '@/components/Icon.astro';
+import LegalSummaryTable from '@/components/LegalSummaryTable.astro';
+import Toc from '@/components/Toc.astro';
+import { site } from '@/config/site';
+import type { LegalDoc } from '@/i18n/routes';
+import { languages, useTranslations, type Lang } from '@/i18n/utils';
+
+interface Props {
+  doc: LegalDoc;
+  lang: Lang;
+}
+
+const { doc, lang } = Astro.props;
+const entry = await getEntry('legal', `${lang}/${doc.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}`);
+if (!entry) throw new Error(`Falta el texto legal ${lang}/${doc}`);
+const { Content, headings } = await render(entry);
+const { title, description, updated, version, summary, history } = entry.data;
+const t = useTranslations(lang);
+
+const dateFmt = new Intl.DateTimeFormat(languages[lang].htmlLang, { dateStyle: 'long', timeZone: 'UTC' });
+const isoDate = (d: Date): string => d.toISOString().slice(0, 10);
+
+const extra = [
+  ...(summary ? [{ slug: 'resumen', text: t('legal.summary'), position: 'start' as const }] : []),
+  { slug: 'historial', text: t('legal.history'), position: 'end' as const },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  description,
+  inLanguage: languages[lang].htmlLang,
+  dateModified: isoDate(updated),
+  version,
+  isPartOf: { '@type': 'WebSite', name: site.name, url: site.url },
+};
+---
+
+<BaseLayout
+  title={`${title} · ${site.name}`}
+  description={description}
+  lang={lang}
+  routeKey={doc}
+  type="article"
+  jsonLd={jsonLd}
+>
+  <div class="container">
+    <header class="legal-hero">
+      <h1>{title}</h1>
+      <p>{description}</p>
+      <ul class="legal-meta">
+        <li>
+          <Chip>
+            {`${t('legal.updated')} `}
+            <time datetime={isoDate(updated)}>{dateFmt.format(updated)}</time>
+          </Chip>
+        </li>
+        <li>
+          <Chip>{`${t('legal.version')} ${version}`}</Chip>
+        </li>
+      </ul>
+      {lang !== 'es' && <p class="legal-translation-note">{t('legal.prevails')}</p>}
+    </header>
+
+    <div class="legal-layout">
+      <Toc headings={headings} lang={lang} extra={extra} />
+
+      <div class="legal-content">
+        {summary && <LegalSummaryTable title={t('legal.summary')} rows={summary} />}
+
+        <div class="legal-body prose">
+          <Content />
+        </div>
+
+        <GlassCard as="section" class="legal-history" id="historial" aria-labelledby="historial-title">
+          <h2 id="historial-title">{t('legal.history')}</h2>
+          <div
+            class="table-wrap"
+            role="region"
+            tabindex="0"
+            aria-label={`${t('legal.version')} · ${t('legal.historyDate')} · ${t('legal.historyChanges')}`}
+          >
+            <table class="summary-table">
+              <thead>
+                <tr>
+                  <th scope="col">{t('legal.version')}</th>
+                  <th scope="col">{t('legal.historyDate')}</th>
+                  <th scope="col">{t('legal.historyChanges')}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {history.map((item) => (
+                  <tr>
+                    <td>{item.version}</td>
+                    <td>
+                      <time datetime={isoDate(item.date)}>{dateFmt.format(item.date)}</time>
+                    </td>
+                    <td>{item.changes}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </GlassCard>
+      </div>
+    </div>
+  </div>
+
+  {/* Plantilla del botón «copiar enlace» que toc.ts añade a cada sección. */}
+  <template data-copy-template data-copied={t('legal.copied')}>
+    <button
+      type="button"
+      class="icon-button copy-link"
+      aria-label={t('legal.copyLink')}
+      title={t('legal.copyLink')}
+    >
+      <Icon name="link" />
+    </button>
+  </template>
+</BaseLayout>

@@ -1,0 +1,12 @@
+---
+import { useTranslations, type Lang } from '@/i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+const t = useTranslations(Astro.props.lang);
+---
+
+<a class="skip-link" href="#contenido">
+  {t('skip')}
+</a>

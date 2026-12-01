@@ -1,0 +1,27 @@
+.visually-hidden:not(:focus, :active) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Controles que solo tienen sentido con JS (theme-init.js añade .js a <html>). */
+:root:not(.js) .js-only {
+  display: none;
+}
+
+.text-gradient {
+  background: var(--gradient-bright);
+  background-clip: text;
+  color: transparent;
+}
+
+.muted {
+  color: var(--color-text-soft);
+}
+
+.measure {
+  max-inline-size: var(--measure);
+}

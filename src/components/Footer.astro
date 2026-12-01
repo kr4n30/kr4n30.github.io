@@ -1,0 +1,79 @@
+---
+import { apps } from '@/config/apps';
+import { site } from '@/config/site';
+import { localizedPath, useTranslations, type Lang } from '@/i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const year = new Date().getFullYear();
+const home = localizedPath('home', lang);
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-title">{site.name}</p>
+        <p>{site.tagline[lang]}</p>
+      </div>
+      <nav aria-labelledby="footer-apps">
+        <p class="footer-title" id="footer-apps">
+          {t('footer.apps')}
+        </p>
+        <ul class="footer-list">
+          {apps.map((app) => (
+            <li>
+              <a href={`${home}#${app.id}`}>{app.name}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-legal">
+        <p class="footer-title" id="footer-legal">
+          {t('footer.legal')}
+        </p>
+        <ul class="footer-list">
+          <li>
+            <a href={localizedPath('privacy', lang)}>{t('footer.privacy')}</a>
+          </li>
+          <li>
+            <a href={localizedPath('terms', lang)}>{t('footer.terms')}</a>
+          </li>
+          <li>
+            <a href={localizedPath('legalNotice', lang)}>{t('footer.legalNotice')}</a>
+          </li>
+          <li>
+            <a href={localizedPath('cookies', lang)}>{t('footer.cookies')}</a>
+          </li>
+          <li>
+            <a href={localizedPath('deleteData', lang)}>{t('footer.deleteData')}</a>
+          </li>
+        </ul>
+      </nav>
+      <div>
+        <p class="footer-title">{t('footer.contact')}</p>
+        <ul class="footer-list">
+          <li>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+          </li>
+          <li>
+            <a href={site.playDeveloperUrl} rel="noopener noreferrer" target="_blank">
+              Google Play <span class="visually-hidden">{t('external')}</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>
+        {t('footer.noCookies')} {t('footer.hosted')}
+      </p>
+      <p>
+        © {year} {site.name}. {t('footer.rights')} {t('footer.trademarks')}
+      </p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,17 @@
+{
+  "name": "kr4n30 · Apps Android",
+  "short_name": "kr4n30",
+  "description": "Apps Android de kr4n30: Video to Frame y CheatBook.",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#060A1A",
+  "theme_color": "#060A1A",
+  "icons": [
+    { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "/icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512" },
+    { "src": "/icon-maskable-512.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable" }
+  ]
+}

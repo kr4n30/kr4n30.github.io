@@ -1,0 +1,6 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": ["src/pages/**/*.{astro,ts}", "tools/*.mjs", "tests/**/*.ts"],
+  "project": ["src/**/*.{astro,ts}", "tools/*.mjs", "tests/**/*.ts"],
+  "ignoreDependencies": ["@fontsource/manrope"]
+}
