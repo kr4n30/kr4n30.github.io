@@ -38,13 +38,6 @@
     </div>
     <div class="features">
       <article class="glass feature">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 16-5-5L5 21"/></svg></div>
-        <h3>Escenas con todo tipo de detalles</h3>
-        <div style="position:relative;overflow:hidden;aspect-ratio:49/31;margin-top:12px;border-radius:12px">
-          <img src="/vandalz/img/chapa-se-traspasa.webp" alt="Cartel «Se traspasa» sobre chapa ondulada con un poco de cielo azul" width="1024" height="576" loading="lazy" decoding="async" style="position:absolute;width:156.74%;max-width:none;height:auto;left:-30.61%;top:-10.48%">
-        </div>
-      </article>
-      <article class="glass feature">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7c3.3 4.3 6 7.6 6 11.3a6 6 0 0 1-12 0c0-3.7 2.7-7 6-11.3Z"/></svg></div>
         <h3>Goteos de pintura</h3>
         <p>Si cargas demasiado una zona, la pintura gotea y baja por la superficie.</p>
@@ -96,18 +89,34 @@
     </div>
   </section>
 
+  <section aria-labelledby="detalles-escenas">
+    <div class="glass feature split">
+      <div>
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 16-5-5L5 21"/></svg></div>
+        <h2 id="detalles-escenas">Escenas con todo tipo de detalles</h2>
+      </div>
+        <div style="position:relative;overflow:hidden;aspect-ratio:49/31;border-radius:12px">
+          <img src="/vandalz/img/chapa-se-traspasa.webp" alt="Cartel «Se traspasa» sobre chapa ondulada con un poco de cielo azul" width="1024" height="576" loading="lazy" decoding="async" style="position:absolute;width:156.74%;max-width:none;height:auto;left:-30.61%;top:-10.48%">
+        </div>
+    </div>
+  </section>
+
   <section id="escenarios">
     <div class="head">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 21l2-4M16 21l-2-4"/><circle cx="8.5" cy="14" r=".6" fill="currentColor"/><circle cx="15.5" cy="14" r=".6" fill="currentColor"/></svg>
       <div><h2>Escenarios</h2><p class="sub">Maquetas en 3D con superficies pintables y su propio ambiente.</p></div>
     </div>
-    <div class="cards">
+    <h3 id="escenarios-disponibles" style="margin-bottom:12px">Disponibles</h3>
+    <div class="cards" role="group" aria-labelledby="escenarios-disponibles">
       <div class="card selected"><img src="/vandalz/img/cocheras_metro.webp" alt="Cocheras de metro" loading="lazy" width="1142" height="376"><div class="body"><h3>Cocheras de metro</h3><p>Superficie: lateral del tren</p></div></div>
       <div class="card"><img src="/vandalz/img/estacion_ciudad_real.webp" alt="Estación de tren" loading="lazy" width="1142" height="376"><div class="body"><h3>Estación de Ciudad Real</h3><p>Superficie: lateral del tren</p></div></div>
       <div class="card"><img src="/vandalz/img/chapa_de_pruebas.webp" alt="Chapa de pruebas" loading="lazy" width="571" height="188"><div class="body"><h3>Chapa de pruebas</h3><p>Superficie: chapa ondulada</p></div></div>
-      <div class="card"><img src="/vandalz/img/anden_metro.webp" alt="Andén de metro" loading="lazy" width="571" height="188"><div class="body"><h3>Andén de metro <span class="chip" style="margin-left:6px">Próximamente</span></h3><p>Superficies: lateral y puertas</p></div></div>
-      <div class="card"><img src="/vandalz/img/estacion_elevada.webp" alt="Estación elevada" loading="lazy" width="571" height="188"><div class="body"><h3>Estación elevada <span class="chip" style="margin-left:6px">Próximamente</span></h3><p>Superficies: lateral y puertas</p></div></div>
-      <div class="card"><img src="/vandalz/img/cisterna.webp" alt="Vagón cisterna" loading="lazy" width="571" height="188"><div class="body"><h3>Cisterna <span class="chip" style="margin-left:6px">Próximamente</span></h3><p>Superficie: depósito</p></div></div>
+    </div>
+    <h3 id="escenarios-proximos" style="margin:28px 0 12px">Próximamente</h3>
+    <div class="cards" role="group" aria-labelledby="escenarios-proximos">
+      <div class="card"><img src="/vandalz/img/anden_metro.webp" alt="Andén de metro" loading="lazy" width="571" height="188"><div class="body"><h3>Andén de metro</h3><p>Superficies: lateral y puertas</p></div></div>
+      <div class="card"><img src="/vandalz/img/estacion_elevada.webp" alt="Estación elevada" loading="lazy" width="571" height="188"><div class="body"><h3>Estación elevada</h3><p>Superficies: lateral y puertas</p></div></div>
+      <div class="card"><img src="/vandalz/img/cisterna.webp" alt="Vagón cisterna" loading="lazy" width="571" height="188"><div class="body"><h3>Cisterna</h3><p>Superficie: depósito</p></div></div>
     </div>
   </section>
 
