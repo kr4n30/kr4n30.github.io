@@ -87,7 +87,7 @@ main h2, main h3 {
 #funciones .feature-photo,
 #funciones .day-night,
 #funciones .scene-gallery-track {
-  max-width: 230px;
+  width: min(100%, 230px);
   aspect-ratio: 9 / 16;
   margin: 12px auto 0;
   overflow: hidden;
@@ -311,6 +311,18 @@ main h2, main h3 {
 
 @media (prefers-reduced-motion: no-preference) {
   .scene-gallery-track { scroll-behavior: smooth; }
+}
+
+@media (max-width: 600px) {
+  main .features, main .cards, main .caps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #funciones .feature {
+    min-width: 0;
+    padding: 16px;
+  }
+
 }
 </style>
 <link rel="canonical" href="https://kr4n30.github.io/vandalz/">
