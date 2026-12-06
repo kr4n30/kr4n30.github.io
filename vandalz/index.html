@@ -13,27 +13,22 @@
 <link rel="preload" href="/assets/fonts/Inter-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 <style>
+.hero .logo {
+  filter: drop-shadow(0 0 3px rgba(190,237,255,.85))
+          drop-shadow(0 0 10px rgba(73,178,255,.68))
+          drop-shadow(0 0 24px rgba(44,100,255,.4));
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .hero .logo {
-    animation: vandalz-logo-reveal 850ms cubic-bezier(.2,.7,.25,1);
+    animation: vandalz-neon 3.6s ease-in-out infinite alternate;
   }
 
-  @keyframes vandalz-logo-reveal {
-    0% {
-      opacity: .55;
-      transform: translateY(10px) scale(.97);
-    }
-
-    60% {
-      opacity: 1;
-      filter: drop-shadow(0 6px 30px rgba(0,0,0,.6))
-              drop-shadow(0 0 15px rgba(85,160,255,.55));
-    }
-
-    100% {
-      opacity: 1;
-      transform: none;
-      filter: drop-shadow(0 6px 30px rgba(0,0,0,.6));
+  @keyframes vandalz-neon {
+    to {
+      filter: drop-shadow(0 0 5px rgba(202,244,255,.95))
+              drop-shadow(0 0 15px rgba(73,178,255,.9))
+              drop-shadow(0 0 32px rgba(44,100,255,.65));
     }
   }
 }
