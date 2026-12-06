@@ -35,12 +35,35 @@ FOOT = (
 )
 
 
-def page(path, title, description, subtitle, icon, inner, robots=""):
+def page(path, title, description, subtitle, icon, inner, robots="", lang="es"):
+    english = lang == "en"
+    prefix = "/en" if english else ""
+    domain = "https://kr4n30.github.io"
+    other_path = path if english else "/en" + path
+    other_lang, label = ("es", "Español") if english else ("en", "English")
+    switch = f'<a class="btn sm language-link" href="{other_path}" hreflang="{other_lang}" lang="{other_lang}">{label}</a>'
+    foot = FOOT
+    if english:
+        for original, translation in (
+            ("Privacidad", "Privacy"), ("Términos", "Terms"), ("Normas", "Community rules"),
+            ("Eliminar cuenta", "Delete account"), ("Aviso legal", "Legal notice"), ("Contacto", "Contact"),
+        ):
+            foot = foot.replace(f">{original}</a>", f">{translation}</a>")
+    metadata = (
+        f'<link rel="canonical" href="{domain}{prefix}{path}">\n'
+        f'<link rel="alternate" hreflang="es" href="{domain}{path}">\n'
+        f'<link rel="alternate" hreflang="en" href="{domain}/en{path}">\n'
+        f'<link rel="alternate" hreflang="x-default" href="{domain}{path}">'
+    )
     in_app = path.startswith("/vandalz/")
     back = f'<a class="btn sm" href="/vandalz/">{BACK}VANDALZ</a>' if in_app else f'<a class="btn sm" href="/">{BACK}Apps</a>'
     nav = '<a class="btn sm" href="/">Apps</a>' if in_app else '<a class="btn sm" href="/vandalz/">VANDALZ</a>'
+    if english:
+        back, nav, foot, inner = (
+            fragment.replace('href="/', 'href="/en/') for fragment in (back, nav, foot, inner)
+        )
     html = f"""<!DOCTYPE html>
-<html lang="es">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -49,11 +72,12 @@ def page(path, title, description, subtitle, icon, inner, robots=""):
 <meta name="theme-color" content="#090D13">{robots}
 <link rel="icon" href="/vandalz/img/icon.webp">
 <link rel="stylesheet" href="/assets/style.css">
+{metadata}
 </head>
 <body>
 <header class="top"><div class="wrap">
   {back}
-  <nav>{nav}</nav>
+  <nav>{nav}{switch}</nav>
 </div></header>
 
 <main><div class="wrap">
@@ -67,24 +91,29 @@ def page(path, title, description, subtitle, icon, inner, robots=""):
 </div></main>
 
 <footer><div class="wrap">
-  {FOOT}
+  {foot}
 </div></footer>
 </body>
 </html>
 """
-    out = ROOT / path.strip("/") / "index.html"
+    out = ROOT / (prefix + path).strip("/") / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8")
 
 
-def doc(path, title, kicker, intro, sections, icon="doc", subtitle=None, robots="", extra_top=""):
+def doc(path, title, kicker, intro, sections, icon="doc", subtitle=None, robots="", extra_top="", lang="es"):
     toc = "".join(f'<li><a href="#s{i}">{h}</a></li>' for i, (h, _) in enumerate(sections, 1))
     secs = "".join(f'<h2 id="s{i}">{i}. {h}</h2>\n{c}\n' for i, (h, c) in enumerate(sections, 1))
-    inner = f"""    <p class="muted">Última actualización: {UPDATED}</p>
+    updated, index_label, contents = (
+        ("Last updated: December 6, 2026", "Table of contents", "Contents")
+        if lang == "en" else (f"Última actualización: {UPDATED}", "Índice", "Contenido")
+    )
+    inner = f"""    <p class="muted">{updated}</p>
 {extra_top}{intro}
-<nav class="toc" aria-label="Índice"><strong>Contenido</strong><ol>{toc}</ol></nav>
+<nav class="toc" aria-label="{index_label}"><strong>{contents}</strong><ol>{toc}</ol></nav>
 {secs}"""
-    page(path, f"{kicker} — {title}", f"{title} de {kicker}.", subtitle or kicker, icon, inner, robots)
+    description = f"{kicker} — {title}." if lang == "en" else f"{title} de {kicker}."
+    page(path, f"{kicker} — {title}", description, subtitle or kicker, icon, inner, robots, lang)
 
 
 # ============================================================================ Privacidad
@@ -192,7 +221,7 @@ doc("/vandalz/normas/", "Normas de la comunidad", "VANDALZ", icon="users", extra
 <li>Impedir publicar o comentar durante un tiempo.</li>
 <li>Cerrar la cuenta si las infracciones son graves o se repiten.</li>
 </ul>
-<p>Cuando retiremos algo tuyo te explicaremos el motivo."""),
+<p>Cuando retiremos algo tuyo te explicaremos el motivo.</p>"""),
         ("Recurrir una decisión", f"""<p>Si crees que nos hemos equivocado, escríbenos a {EMAIL_LINK} en los 6 meses siguientes explicando por qué. Revisaremos el caso y te responderemos. También puedes acudir a un organismo de resolución extrajudicial certificado o a los tribunales.</p>"""),
     ])
 
@@ -252,4 +281,7 @@ page("/contacto/", "kR4N30 — Contacto y soporte", "Soporte y contacto de kR4N3
     <div class="actions" style="justify-content:flex-start;margin-top:18px"><a class="btn primary" href="mailto:{CORREO}?subject=VANDALZ">Escribir un email</a></div>
 """)
 
+from legal_en import generate_english
+
+generate_english(doc, TITULAR, EMAIL_LINK, MIN_AGE)
 print("Páginas generadas en", ROOT)

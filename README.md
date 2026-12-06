@@ -21,6 +21,6 @@ Estilo: tema «Metro nocturno» de la app VANDALZ (fuente Inter, SIL OFL 1.1, ve
 
 ## Idiomas
 
-La portada, VANDALZ, contacto y la política de privacidad vigente tienen versión en español en las rutas originales y en inglés bajo `/en/`. Los enlaces del encabezado cambian de idioma sin JavaScript y la navegación entre las páginas traducidas conserva el idioma.
+La portada, VANDALZ, contacto y todas las páginas legales tienen versión en español en las rutas originales y en inglés bajo `/en/`. Los enlaces del encabezado cambian de idioma sin JavaScript y la navegación entre las páginas traducidas conserva el idioma.
 
-Al cambiar textos de estas páginas, actualiza ambos HTML. Los recursos de `/assets/` y `/vandalz/img/` son compartidos. Las páginas legales que tienen una sola versión se indican con «(ES)» en los enlaces en inglés.
+Al cambiar textos de estas páginas, actualiza ambos HTML. Los recursos de `/assets/` y `/vandalz/img/` son compartidos. Edita las traducciones legales generadas en `_src/legal_en.py` y ejecuta `python3 _src/legal.py` para regenerar ambas versiones.
