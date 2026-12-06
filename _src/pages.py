@@ -25,6 +25,33 @@ LEGAL_LINKS = f"""<div class="links">
   <a class="glass link-card reveal" style="--delay:.24s" href="/vandalz/eliminar-cuenta/">{icon("trash")}<h3>Eliminar cuenta</h3><p>Borra tu cuenta y tus datos.</p></a>
 </div>"""
 
+GALLERY = [
+    ("se-alquila", "big", 1200, 675, "Barrio con vida", "Toldos, aires acondicionados, persianas y carteles de «Se alquila» en los bajos."),
+    ("goteos", "tall", 475, 750, "Goteos", "Si cargas pintura, gotea y baja por la chapa."),
+    ("skinny", "tall", 400, 700, "Skinny", "Líneas finas y nítidas."),
+    ("noche", "wide", 1200, 675, "De noche", "Las ventanas se encienden según la hora real."),
+    ("oro", "", 485, 750, "Oro cromado", "Con overspray."),
+    ("calle", "", 1200, 675, "Calle cerrada", "Una calle entera alrededor de la valla."),
+]
+
+
+def gallery():
+    items = []
+    for i, (name, size, w, h, title, text) in enumerate(GALLERY):
+        src = f"/vandalz/img/detalles/{name}.webp"
+        items.append(
+            f'<a class="shot {size} reveal" style="--delay:{i % 4 * 0.08:.2f}s" href="{src}" data-lightbox>'
+            f'<img src="{src}" alt="{title}: {text}" width="{w}" height="{h}" loading="lazy">'
+            f'<span class="shot-cap"><b>{title}</b><span>{text}</span></span></a>'
+        )
+    return f"""<section class="section" id="detalles">
+  <div class="section-head reveal"><p class="eyebrow">detalles</p><h2>Cada rincón cuenta</h2><p>Capturas reales del juego: la calle, la luz y la pintura. Toca una para verla en grande.</p></div>
+  <div class="gallery">
+    {chr(10).join("    " + it for it in items).strip()}
+  </div>
+</section>
+"""
+
 
 def home():
     main = f"""<div class="wrap">
@@ -97,12 +124,13 @@ def vandalz():
     <p class="lead reveal" style="--delay:.1s">Tu bote de spray en el bolsillo. Pinta graffiti sobre trenes, andenes y chapas en 3D, con boquillas de verdad y el cielo de la hora real.</p>
     <div class="actions reveal" style="--delay:.2s">
       <span class="btn primary" aria-disabled="true">{icon("play")} Próximamente en Google Play</span>
-      <a class="btn" href="#funciones">Ver funciones</a>
+      <a class="btn" href="#detalles">Ver detalles</a>
     </div>
   </div>
   <a class="scroll-hint" href="#funciones" aria-label="Bajar a las funciones"></a>
 </section>
 {sections}
+{gallery()}
 <section class="section" id="legal">
   <div class="section-head reveal"><p class="eyebrow">legal</p><h2>Información legal</h2><p>Todo lo que necesitas saber sobre tus datos y el uso de VANDALZ.</p></div>
   {LEGAL_LINKS}
