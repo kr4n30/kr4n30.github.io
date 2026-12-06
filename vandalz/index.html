@@ -13,6 +13,36 @@
 <link rel="preload" href="/assets/fonts/Inter-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 <style>
+main h2, main h3 {
+  font-weight: 700;
+  letter-spacing: -.025em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+#funciones > .head {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+#funciones h2, #funciones .feature h3, #detalles-escenas {
+  color: var(--focus);
+}
+
+#funciones .feature, #detalles-escenas-panel > div:first-child {
+  text-align: center;
+}
+
+#funciones .ico, #detalles-escenas-panel .ico {
+  margin-inline: auto;
+}
+
+#funciones .feature p {
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
 .hero .logo {
   filter: drop-shadow(0 0 3px rgba(190,237,255,.85))
           drop-shadow(0 0 10px rgba(73,178,255,.68))
@@ -111,7 +141,7 @@
   </section>
 
   <section aria-labelledby="detalles-escenas">
-    <div class="glass feature split">
+    <div id="detalles-escenas-panel" class="glass feature split">
       <div>
         <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 16-5-5L5 21"/></svg></div>
         <h2 id="detalles-escenas">Escenas con todo tipo de detalles</h2>
