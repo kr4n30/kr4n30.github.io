@@ -105,6 +105,15 @@ a.card:hover{text-decoration:none;border-color:var(--primary);transform:translat
 .doc th,.doc td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--hairline);color:var(--on-surface-variant);vertical-align:top}
 .doc th{color:var(--on-surface);font-weight:600}
 .note{border-left:3px solid var(--primary);padding:10px 16px;background:rgba(23,75,226,.12);border-radius:0 12px 12px 0}
+.doc .note{margin:14px 0}
+.note.warn{border-left-color:#E0428A;background:rgba(224,66,138,.12)}
+.doc ol{padding-left:22px}
+.doc h3{font-size:1rem;margin:18px 0 6px}
+.doc .toc{background:var(--chip);border:1px solid var(--hairline);border-radius:16px;padding:14px 20px;margin:18px 0 6px}
+.doc .toc ol{margin-top:6px}
+.doc .toc li{margin-bottom:2px}
+.table-scroll{overflow-x:auto}
+.legal-links{display:flex;flex-wrap:wrap;gap:8px}
 
 footer{padding:26px 0;color:var(--muted);font-size:.86rem;border-top:1px solid var(--hairline);background:rgba(9,13,19,.7)}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
