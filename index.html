@@ -4,24 +4,50 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>kR4N30 — Apps</title>
-<meta name="description" content="Apps Android de kR4N30 para Google Play.">
+<meta name="description" content="Apps Android de kR4N30 en Google Play.">
+<meta name="theme-color" content="#090D13">
+<link rel="icon" href="/vandalz/img/icon.webp">
+<link rel="preload" href="/assets/fonts/Inter-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
-<header><div class="wrap"><a class="logo" href="/">kR4N<span>30</span></a><nav><a href="/">Apps</a><a href="mailto:kr4n30@gmail.com">Contacto</a></nav></div></header>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/">kR4N<b>30</b></a>
+  <nav><a class="btn sm" href="#apps">Apps</a><a class="btn sm" href="mailto:kr4n30@gmail.com">Contacto</a></nav>
+</div></header>
+
 <main><div class="wrap">
-  <h1>Apps de kR4N30</h1>
-  <p class="lead">Apps Android sencillas, sin registros y pensadas para funcionar sin conexión.</p>
-  <div class="grid">
-    <article class="app">
-      <div class="ico">V</div>
-      <span class="tag">Arte y diseño</span>
-      <h3>VANDL</h3>
-      <p>Spray realista para pintar graffiti: boquillas, colores y fondos propios.</p>
-      <div class="links"><a href="/vandalz/">Ver app</a><a href="/vandalz/privacidad/">Privacidad</a></div>
-    </article>
-  </div>
+  <section class="hero" style="margin-top:0">
+    <span class="eyebrow">Apps Android</span>
+    <h1 style="margin-top:10px">Apps de kR4N30</h1>
+    <p class="sub">Apps para Android hechas con cariño, pensadas para móvil y tablet.</p>
+  </section>
+
+  <section id="apps">
+    <div class="glass panel">
+      <div class="head">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></svg>
+        <div><h2>Mis apps</h2><p class="sub">Elige una app para ver más.</p></div>
+      </div>
+
+      <a class="card selected" href="/vandalz/" style="display:block">
+        <img src="/vandalz/img/cocheras_metro.webp" alt="Tren de metro en unas cocheras, escenario de VANDALZ" width="1142" height="376">
+        <div class="app" style="padding:18px 20px">
+          <img class="icon" src="/vandalz/img/icon.webp" alt="" width="96" height="96">
+          <div>
+            <h3 style="font-size:1.35rem">VANDALZ</h3>
+            <div class="meta"><span class="chip blue">Próximamente en Google Play</span><span class="chip">Arte y diseño</span></div>
+            <p class="muted">Pinta graffiti con spray realista sobre trenes y escenarios en 3D.</p>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
 </div></main>
-<footer><div class="wrap"><span>© 2026 kR4N30</span><a href="mailto:kr4n30@gmail.com">kr4n30@gmail.com</a></div></footer>
+
+<footer><div class="wrap">
+  <span>© 2026 kR4N30</span>
+  <span><a href="/vandalz/privacidad/">Privacidad de VANDALZ</a> · <a href="mailto:kr4n30@gmail.com">kr4n30@gmail.com</a></span>
+</div></footer>
 </body>
 </html>
