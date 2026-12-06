@@ -85,7 +85,8 @@ main h2, main h3 {
 }
 
 #funciones .feature-photo,
-#funciones .day-night {
+#funciones .day-night,
+#funciones .scene-gallery-track {
   max-width: 230px;
   aspect-ratio: 9 / 16;
   margin: 12px auto 0;
@@ -278,9 +279,7 @@ main h2, main h3 {
 
 .day-night:focus-within { outline: 2px solid var(--focus); outline-offset: 3px; }
 
-.scene-gallery { margin: 12px 0 0; }
-
-.scene-gallery-track {
+#funciones .scene-gallery-track {
   display: flex;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
@@ -293,8 +292,8 @@ main h2, main h3 {
 .scene-gallery-track img {
   flex: 0 0 100%;
   width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
+  min-width: 0;
+  height: 100%;
   object-fit: cover;
   scroll-snap-align: start;
 }
