@@ -1,62 +1,73 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>VANDALZ — Normas de la comunidad</title>
+<title>Normas de la comunidad · VANDALZ</title>
 <meta name="description" content="Normas de la comunidad de VANDALZ.">
-<meta name="theme-color" content="#090D13">
+<meta name="theme-color" content="#0C0B16">
+<meta property="og:title" content="Normas de la comunidad · VANDALZ">
+<meta property="og:description" content="Normas de la comunidad de VANDALZ.">
 <link rel="icon" href="/vandalz/img/icon.webp">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="preload" href="/assets/fonts/Inter-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/main.css">
+<script type="module" src="/assets/js/main.js"></script>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <a class="btn sm" href="/vandalz/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>VANDALZ</a>
-  <nav><a class="btn sm" href="/">Apps</a></nav>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="bg" aria-hidden="true"><canvas data-starfield></canvas></div>
+
+<header class="site-header"><div class="wrap">
+  <a class="logo" href="/" aria-label="kR4N30, inicio"><span class="br">&lt;</span>kR4N<b>30</b><span class="br">/&gt;</span></a>
+  <nav class="nav" id="nav" aria-label="Principal"><a href="/">Inicio</a><a href="/vandalz/" aria-current="page">VANDALZ</a><a href="/contacto/">Contacto</a></nav>
+  <div class="header-icons">
+    <a class="icon-btn hide-sm" href="https://github.com/kr4n30" aria-label="GitHub" rel="me noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+    <a class="icon-btn hide-sm" href="mailto:kr4n30@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></svg></a>
+    <button class="icon-btn menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
 </div></header>
 
-<main><div class="wrap">
-  <article class="glass doc">
-    <div class="head">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-      <div><h1 style="font-size:clamp(1.6rem,4vw,2.2rem)">Normas de la comunidad</h1><p class="sub">VANDALZ</p></div>
-    </div>
-    <p class="muted">Última actualización: 6 de diciembre de 2026</p>
+<main id="contenido">
+<div class="wrap narrow">
+  <article class="glass doc reveal">
+    <div class="head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><div><h1>Normas de la comunidad</h1><p>VANDALZ</p></div></div>
+    <p class="updated">Última actualización: 6 de diciembre de 2026</p>
 <p class="note">El Hall of Fame llegará en una próxima versión. Estas normas se aplicarán desde que se pueda publicar.</p>
 <p>El Hall of Fame es un sitio para enseñar estilo, no para hacer daño. Estas normas se aplican a todo lo que publicas: piezas, nick y comentarios.</p>
-<nav class="toc" aria-label="Índice"><strong>Contenido</strong><ol><li><a href="#s1">Lo que no se permite</a></li><li><a href="#s2">Denunciar contenido</a></li><li><a href="#s3">Bloquear usuarios</a></li><li><a href="#s4">Qué hacemos si se incumplen</a></li><li><a href="#s5">Recurrir una decisión</a></li></ol></nav>
+<nav class="toc" aria-label="Índice"><strong>// contenido</strong><ol><li><a href="#s1">Lo que no se permite</a></li><li><a href="#s2">Denunciar contenido</a></li><li><a href="#s3">Bloquear usuarios</a></li><li><a href="#s4">Qué hacemos si se incumplen</a></li><li><a href="#s5">Recurrir una decisión</a></li></ol></nav>
 <h2 id="s1">1. Lo que no se permite</h2>
 <ul>
-<li>Desnudos, contenido sexual o cualquier contenido que sexualice a menores.</li>
-<li>Odio, insultos o acoso por raza, origen, religión, género, orientación sexual, discapacidad u otra condición.</li>
-<li>Amenazas, violencia explícita o apología del terrorismo.</li>
-<li>Datos personales de otras personas (nombres reales, teléfonos, direcciones) o fotos de personas sin su permiso.</li>
-<li>Contenido que copie obras ajenas sin permiso o use marcas para engañar.</li>
-<li>Promover delitos, como indicar lugares concretos para pintar sin permiso o vender droga.</li>
-<li>Spam, publicidad, enlaces fraudulentos o suplantar a otros writers.</li>
-</ul>
+    <li>Desnudos, contenido sexual o cualquier contenido que sexualice a menores.</li>
+    <li>Odio, insultos o acoso por raza, origen, religión, género, orientación sexual, discapacidad u otra condición.</li>
+    <li>Amenazas, violencia explícita o apología del terrorismo.</li>
+    <li>Datos personales de otras personas (nombres reales, teléfonos, direcciones) o fotos de personas sin su permiso.</li>
+    <li>Contenido que copie obras ajenas sin permiso o use marcas para engañar.</li>
+    <li>Promover delitos, como indicar lugares concretos para pintar sin permiso o vender droga.</li>
+    <li>Spam, publicidad, enlaces fraudulentos o suplantar a otros writers.</li>
+    </ul>
 <h2 id="s2">2. Denunciar contenido</h2>
 <p>Cada pieza, comentario y perfil tiene la opción <strong>Denunciar</strong>. Elige el motivo y, si quieres, añade una explicación. También puedes escribir a <a href="mailto:kr4n30@gmail.com">kr4n30@gmail.com</a> indicando el nick y la pieza o comentario y por qué crees que incumple las normas o la ley.</p>
-<p>Revisamos las denuncias lo antes posible. Si es contenido que pone en riesgo a menores lo retiramos de inmediato y lo comunicamos a las autoridades.</p>
+    <p>Revisamos las denuncias lo antes posible. Si es contenido que pone en riesgo a menores lo retiramos de inmediato y lo comunicamos a las autoridades.</p>
 <h2 id="s3">3. Bloquear usuarios</h2>
 <p>Desde el perfil de un usuario puedes <strong>bloquearlo</strong>: dejarás de ver sus piezas y comentarios. Puedes desbloquearlo cuando quieras.</p>
 <h2 id="s4">4. Qué hacemos si se incumplen</h2>
 <ul>
-<li>Retirar la pieza o el comentario.</li>
-<li>Avisar a la cuenta.</li>
-<li>Impedir publicar o comentar durante un tiempo.</li>
-<li>Cerrar la cuenta si las infracciones son graves o se repiten.</li>
-</ul>
-<p>Cuando retiremos algo tuyo te explicaremos el motivo.
+    <li>Retirar la pieza o el comentario.</li>
+    <li>Avisar a la cuenta.</li>
+    <li>Impedir publicar o comentar durante un tiempo.</li>
+    <li>Cerrar la cuenta si las infracciones son graves o se repiten.</li>
+    </ul>
+    <p>Cuando retiremos algo tuyo te explicaremos el motivo.
 <h2 id="s5">5. Recurrir una decisión</h2>
 <p>Si crees que nos hemos equivocado, escríbenos a <a href="mailto:kr4n30@gmail.com">kr4n30@gmail.com</a> en los 6 meses siguientes explicando por qué. Revisaremos el caso y te responderemos. También puedes acudir a un organismo de resolución extrajudicial certificado o a los tribunales.</p>
 
   </article>
-</div></main>
+</div>
+</main>
 
-<footer><div class="wrap">
-  <span>© 2026 kR4N30</span>
-  <span><a href="/vandalz/privacidad/">Privacidad</a> · <a href="/vandalz/terminos/">Términos</a> · <a href="/vandalz/normas/">Normas</a> · <a href="/vandalz/eliminar-cuenta/">Eliminar cuenta</a> · <a href="/aviso-legal/">Aviso legal</a> · <a href="/contacto/">Contacto</a></span>
+<footer class="site-footer"><div class="wrap">
+  <span>© 2026 kR4N30 · Hecho en España</span>
+  <nav aria-label="Legal"><a href="/vandalz/privacidad/">Privacidad</a><a href="/vandalz/terminos/">Términos</a><a href="/vandalz/normas/">Normas</a><a href="/vandalz/eliminar-cuenta/">Eliminar cuenta</a><a href="/aviso-legal/">Aviso legal</a><a href="/contacto/">Contacto</a></nav>
 </div></footer>
 </body>
 </html>

@@ -11,10 +11,18 @@ Web de las apps de kR4N30 en Google Play.
 - `/aviso-legal/` — Aviso legal (LSSI)
 - `/contacto/` — Contacto y soporte
 
-Las páginas legales (todas menos las portadas y la privacidad vigente) se generan con `python3 _src/legal.py`; los datos del titular están al principio de ese archivo. Los textos son plantillas orientativas, no asesoría legal.
+## Cómo está hecha
 
-Nueva app: copia `vandalz/` a `/<app>/`, edita textos y añade la tarjeta en `index.html`.
+Web estática para GitHub Pages, sin compilación ni dependencias.
+
+- `assets/css/main.css` importa los módulos por capas: `tokens` (colores y fuentes), `base`, `layout` (cabecera, fondo y pie), `components` (botones y tarjetas), `hero`, `doc` (páginas legales) y `motion` (animaciones).
+- `assets/js/main.js` (módulo ES) carga `assets/js/modules/`: `starfield` (fondo de estrellas), `typewriter` (titular que se escribe), `reveal` (aparición al hacer scroll), `header` (cabecera y menú móvil) y `parallax` (tarjetas flotantes). Todo respeta «reducir movimiento».
+- Las páginas se generan con `python3 _src/build.py`: plantilla común en `_src/layout.py`, portadas en `_src/pages.py` (textos largos en `_src/partials/`) y legales en `_src/legal.py`. Edita ahí y vuelve a generar.
+
+Nueva app: añade su función en `_src/pages.py` y su tarjeta en la portada.
 
 La web anterior está en la rama `backup-web-antigua`.
 
-Estilo: tema «Metro nocturno» de la app VANDALZ (fuente Inter, SIL OFL 1.1, ver assets/fonts/LICENCIA-Inter.txt).
+Los textos legales son plantillas orientativas, no asesoría legal.
+
+Fuente Inter (SIL OFL 1.1, ver `assets/fonts/LICENCIA-Inter.txt`).
