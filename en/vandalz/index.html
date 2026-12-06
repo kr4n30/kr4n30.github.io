@@ -84,21 +84,6 @@ main h2, main h3 {
   box-shadow: inset 0 0 0 1px rgba(110,200,255,.8), 0 0 18px rgba(73,178,255,.3);
 }
 
-#funciones .feature-photo,
-#funciones .day-night,
-#funciones .scene-gallery-track {
-  max-width: 230px;
-  aspect-ratio: 9 / 16;
-  margin: 12px auto 0;
-  overflow: hidden;
-  border-radius: 12px;
-}
-
-#funciones .feature-photo img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
 
 @media (hover: hover) and (pointer: fine) {
   #funciones .features > .feature:hover {
@@ -135,7 +120,7 @@ main h2, main h3 {
   box-shadow: 0 0 10px rgba(73,178,255,.55);
 }
 
-.hero .hero-intro h2 {
+.hero .hero-intro h1 {
   margin: 0;
   color: var(--primary);
   font-size: clamp(1.45rem, 4vw, 2.25rem);
@@ -279,7 +264,7 @@ main h2, main h3 {
 
 .day-night:focus-within { outline: 2px solid var(--focus); outline-offset: 3px; }
 
-#funciones .scene-gallery-track {
+.scene-gallery-track {
   display: flex;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
@@ -317,35 +302,35 @@ main h2, main h3 {
 <link rel="alternate" hreflang="es" href="https://kr4n30.github.io/vandalz/">
 <link rel="alternate" hreflang="en" href="https://kr4n30.github.io/en/vandalz/">
 <link rel="alternate" hreflang="x-default" href="https://kr4n30.github.io/vandalz/">
+<link rel="stylesheet" href="/vandalz/landing.css">
 </head>
-<body>
+<body class="vandalz-landing">
 <header class="top"><div class="wrap">
   <a class="btn sm" href="/en/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>Apps</a>
-  <nav><a class="btn sm" href="#escenarios">Locations</a><a class="btn sm" href="/en/vandalz/privacidad/">Privacy</a><a class="btn sm language-link" href="/vandalz/" hreflang="es" lang="es">Español</a></nav>
+  <nav><a class="btn sm" href="#escenarios">Locations</a><a class="btn sm" href="#funciones">Painting</a><a class="btn sm language-link" href="/vandalz/" hreflang="es" lang="es">Español</a></nav>
 </div></header>
 
 <main><div class="wrap">
 
-  <section class="hero" style="margin-top:0">
-    <h1 style="position:absolute;left:-9999px">VANDALZ</h1>
-    <img class="logo" src="/vandalz/img/logo.webp" alt="VANDALZ" width="1100" height="332">
+  <section class="hero glass" aria-labelledby="vandalz-title">
+    <img class="logo" src="/vandalz/img/logo.webp" alt="" width="1100" height="332">
     <div class="hero-intro">
       <div class="hero-intro-icon"><svg aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M128 0l64 0c17.7 0 32 14.3 32 32l0 96L96 128l0-96c0-17.7 14.3-32 32-32zM0 256c0-53 43-96 96-96l128 0c53 0 96 43 96 96l0 208c0 26.5-21.5 48-48 48L48 512c-26.5 0-48-21.5-48-48L0 256zm240 80A80 80 0 1 0 80 336a80 80 0 1 0 160 0zM256 64a32 32 0 1 1 64 0 32 32 0 1 1 -64 0zM384 32a32 32 0 1 1 0 64 32 32 0 1 1 0-64zm64 32a32 32 0 1 1 64 0 32 32 0 1 1 -64 0zm32 64a32 32 0 1 1 0 64 32 32 0 1 1 0-64zM448 256a32 32 0 1 1 64 0 32 32 0 1 1 -64 0zM384 128a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg></div>
-      <h2>VANDALZ is your graffiti simulator for Android</h2>
+      <h1 id="vandalz-title">VANDALZ, 3D graffiti for Android</h1>
       <p class="sub">In VANDALZ, you can spray-paint shelters, walls, and trains from different rail networks.</p>
       <div class="actions">
-        <span class="btn primary" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#00D6FF" d="M3.3 2.4a1.7 1.7 0 0 0-.8 1.5v16.2c0 .6.3 1.1.8 1.5L13 12Z"/><path fill="#00F076" d="M3.3 2.4a1.7 1.7 0 0 1 1.8 0l11.5 6.5L13 12Z"/><path fill="#FFCE00" d="m16.6 8.9 4.1 2.3a.9.9 0 0 1 0 1.6l-4.1 2.3L13 12Z"/><path fill="#FF3A54" d="M3.3 21.6a1.7 1.7 0 0 0 1.8 0l11.5-6.5L13 12Z"/></svg>Coming to Google Play in 2027</span>
-        <a class="btn" href="#funciones">Explore features</a>
+        <a class="btn primary" href="#escenarios">Explore locations</a>
+        <span class="play-release"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#00D6FF" d="M3.3 2.4a1.7 1.7 0 0 0-.8 1.5v16.2c0 .6.3 1.1.8 1.5L13 12Z"/><path fill="#00F076" d="M3.3 2.4a1.7 1.7 0 0 1 1.8 0l11.5 6.5L13 12Z"/><path fill="#FFCE00" d="m16.6 8.9 4.1 2.3a.9.9 0 0 1 0 1.6l-4.1 2.3L13 12Z"/><path fill="#FF3A54" d="M3.3 21.6a1.7 1.7 0 0 0 1.8 0l11.5-6.5L13 12Z"/></svg>Coming to Google Play in 2027</span>
       </div>
     </div>
   </section>
 
-  <section id="funciones">
+  <section id="escenarios">
     <div class="head">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7h6v14H9z"/><path d="M10 7V4h4v3"/><path d="M12 2V1"/><path d="M16 3l3-1M16 5h3M16 7l3 1"/></svg>
-      <div><h2>The app every graffiti writer has dreamed of</h2><p class="sub">Every cap, distance, and drip feels like painting in the street.</p></div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 21l2-4M16 21l-2-4"/><circle cx="8.5" cy="14" r=".6" fill="currentColor"/><circle cx="15.5" cy="14" r=".6" fill="currentColor"/></svg>
+      <div><h2>Locations</h2><p class="sub">3D locations with paintable surfaces and their own atmosphere.</p></div>
     </div>
-    <div class="features">
+    <div class="scene-previews">
       <article class="glass feature">
         <div class="ico" aria-hidden="true"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M96 0C43 0 0 43 0 96L0 352c0 48 35.2 87.7 81.1 94.9l-46 46C28.1 499.9 33.1 512 43 512l39.7 0c8.5 0 16.6-3.4 22.6-9.4L160 448l128 0 54.6 54.6c6 6 14.1 9.4 22.6 9.4l39.7 0c10 0 15-12.1 7.9-19.1l-46-46c46-7.1 81.1-46.9 81.1-94.9l0-256c0-53-43-96-96-96L96 0zM64 96c0-17.7 14.3-32 32-32l256 0c17.7 0 32 14.3 32 32l0 96c0 17.7-14.3 32-32 32L96 224c-17.7 0-32-14.3-32-32l0-96zM224 288a48 48 0 1 1 0 96 48 48 0 1 1 0-96z"/></svg></div>
         <h3>Realistic locations</h3>
@@ -365,14 +350,6 @@ main h2, main h3 {
         </div>
       </article>
       <article class="glass feature">
-        <div class="ico" aria-hidden="true"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M0 96C0 60.7 28.7 32 64 32l384 0c35.3 0 64 28.7 64 64l0 320c0 35.3-28.7 64-64 64L64 480c-35.3 0-64-28.7-64-64L0 96zM323.8 202.5c-4.5-6.6-11.9-10.5-19.8-10.5s-15.4 3.9-19.8 10.5l-87 127.6L170.7 297c-4.6-5.7-11.5-9-18.7-9s-14.2 3.3-18.7 9l-64 80c-5.8 7.2-6.9 17.1-2.9 25.4s12.4 13.6 21.6 13.6l96 0 32 0 208 0c8.9 0 17.1-4.9 21.2-12.8s3.6-17.4-1.4-24.7l-120-176zM112 192a48 48 0 1 0 0-96 48 48 0 1 0 0 96z"/></svg></div>
-        <h3>Detail in every object and scene</h3>
-        <p>Every prop and location has been crafted with care.</p>
-        <div class="feature-photo">
-          <img src="/vandalz/img/detalles-objetos.webp" alt="A «Se traspasa» business transfer sign on corrugated metal beneath a patch of blue sky" width="540" height="960" loading="lazy" decoding="async">
-        </div>
-      </article>
-      <article class="glass feature">
         <div class="ico" aria-hidden="true"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M294.2 1.2c5.1 2.1 8.7 6.7 9.6 12.1l14.1 84.7 84.7 14.1c5.4 .9 10 4.5 12.1 9.6s1.5 10.9-1.6 15.4l-38.5 55c-2.2-.1-4.4-.2-6.7-.2c-23.3 0-45.1 6.2-64 17.1l0-1.1c0-53-43-96-96-96s-96 43-96 96s43 96 96 96c8.1 0 15.9-1 23.4-2.9c-36.6 18.1-63.3 53.1-69.8 94.9l-24.4 17c-4.5 3.2-10.3 3.8-15.4 1.6s-8.7-6.7-9.6-12.1L98.1 317.9 13.4 303.8c-5.4-.9-10-4.5-12.1-9.6s-1.5-10.9 1.6-15.4L52.5 208 2.9 137.2c-3.2-4.5-3.8-10.3-1.6-15.4s6.7-8.7 12.1-9.6L98.1 98.1l14.1-84.7c.9-5.4 4.5-10 9.6-12.1s10.9-1.5 15.4 1.6L208 52.5 278.8 2.9c4.5-3.2 10.3-3.8 15.4-1.6zM144 208a64 64 0 1 1 128 0 64 64 0 1 1 -128 0zM639.9 431.9c0 44.2-35.8 80-80 80l-271.9 0c-53 0-96-43-96-96c0-47.6 34.6-87 80-94.6l0-1.3c0-53 43-96 96-96c34.9 0 65.4 18.6 82.2 46.4c13-9.1 28.8-14.4 45.8-14.4c44.2 0 80 35.8 80 80c0 5.9-.6 11.7-1.9 17.2c37.4 6.7 65.8 39.4 65.8 78.7z"/></svg></div>
         <h3>Time and weather system</h3>
         <p>In-game time and weather match the real-world setting of each location.</p>
@@ -386,6 +363,47 @@ main h2, main h3 {
           <input type="range" min="0" max="100" value="50" aria-label="Compare day and night at Ciudad Real station" aria-valuetext="50% day, 50% night">
         </div>
       </article>
+    </div>
+    <div id="detalles-escenas-panel" class="glass feature split scene-detail">
+      <div>
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 16-5-5L5 21"/></svg></div>
+        <h3 id="detalles-escenas">Scenes full of detail</h3>
+      </div>
+      <div class="scene-detail-photo">
+        <img src="/vandalz/img/chapa-se-traspasa.webp" alt="A «Se traspasa» business transfer sign on corrugated metal beneath a patch of blue sky" width="1024" height="576" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <h3 id="escenarios-disponibles" style="margin-bottom:12px">Available</h3>
+    <div class="cards" role="group" aria-labelledby="escenarios-disponibles">
+      <div class="card"><img src="/vandalz/img/cocheras_metro.webp" alt="Metro depot" loading="lazy" width="1142" height="376"><div class="body"><h3>Metro depot</h3><p>Surface: side of the train</p></div></div>
+      <div class="card"><img src="/vandalz/img/estacion_ciudad_real.webp" alt="Train station" loading="lazy" width="1142" height="376"><div class="body"><h3>Ciudad Real station</h3><p>Surface: side of the train</p></div></div>
+      <div class="card"><img src="/vandalz/img/chapa_de_pruebas.webp" alt="Practice panel" loading="lazy" width="571" height="188"><div class="body"><h3>Practice panel</h3><p>Surface: corrugated metal</p></div></div>
+    </div>
+    <h3 id="escenarios-proximos" style="margin:28px 0 12px">Coming soon</h3>
+    <div class="cards" role="group" aria-labelledby="escenarios-proximos">
+      <div class="card"><img src="/vandalz/img/anden_metro.webp" alt="Metro platform" loading="lazy" width="571" height="188"><div class="body"><h3>Metro platform</h3><p>Surfaces: side and doors</p></div></div>
+      <div class="card"><img src="/vandalz/img/estacion_elevada.webp" alt="Elevated station" loading="lazy" width="571" height="188"><div class="body"><h3>Elevated station</h3><p>Surfaces: side and doors</p></div></div>
+      <div class="card"><img src="/vandalz/img/cisterna.webp" alt="Tank car" loading="lazy" width="571" height="188"><div class="body"><h3>Tank car</h3><p>Surface: tank</p></div></div>
+    </div>
+  </section>
+
+  <section id="funciones">
+    <div class="head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7h6v14H9z"/><path d="M10 7V4h4v3"/><path d="M12 2V1"/><path d="M16 3l3-1M16 5h3M16 7l3 1"/></svg>
+      <div><h2>Painting and tools</h2><p class="sub">Every cap, distance, and drip feels like painting in the street.</p></div>
+    </div>
+    <div class="glass panel spray-caps">
+      <div class="head">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+        <div><h3>Three spray caps</h3><p class="sub">From fine outlines to broad fills.</p></div>
+      </div>
+      <div class="caps">
+        <div class="glass cap" style="border-radius:var(--r-card)"><span class="dot" style="width:22px;height:22px"></span><div><h4>Skinny</h4><p>A crisp edge for outlines, flicks, and fine details.</p></div></div>
+        <div class="glass cap" style="border-radius:var(--r-card)"><span class="dot" style="width:40px;height:40px"></span><div><h4>Fat cap</h4><p>The all-rounder for quick fills and gradients.</p></div></div>
+        <div class="glass cap" style="border-radius:var(--r-card)"><span class="dot" style="width:58px;height:58px"></span><div><h4>Ultra fat</h4><p>High flow for filling in entire trains.</p></div></div>
+      </div>
+    </div>
+    <div class="features">
       <article class="glass feature">
         <div class="ico" aria-hidden="true"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M512 256c0 .9 0 1.8 0 2.7c-.4 36.5-33.6 61.3-70.1 61.3L344 320c-26.5 0-48 21.5-48 48c0 3.4 .4 6.7 1 9.9c2.1 10.2 6.5 20 10.8 29.9c6.1 13.8 12.1 27.5 12.1 42c0 31.8-21.6 60.7-53.4 62c-3.5 .1-7 .2-10.6 .2C114.6 512 0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM128 288a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zm0-96a32 32 0 1 0 0-64 32 32 0 1 0 0 64zM288 96a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zm96 96a32 32 0 1 0 0-64 32 32 0 1 0 0 64z"/></svg></div>
         <h3>Color chart</h3>
@@ -409,52 +427,7 @@ main h2, main h3 {
     </div>
   </section>
 
-  <section>
-    <div class="glass panel">
-      <div class="head">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
-        <div><h2>Three spray caps</h2><p class="sub">From fine outlines to broad fills.</p></div>
-      </div>
-      <div class="caps">
-        <div class="glass cap" style="border-radius:var(--r-card)"><span class="dot" style="width:22px;height:22px"></span><div><h3>Skinny</h3><p>A crisp edge for outlines, flicks, and fine details.</p></div></div>
-        <div class="glass cap" style="border-radius:var(--r-card)"><span class="dot" style="width:40px;height:40px"></span><div><h3>Fat cap</h3><p>The all-rounder for quick fills and gradients.</p></div></div>
-        <div class="glass cap" style="border-radius:var(--r-card)"><span class="dot" style="width:58px;height:58px"></span><div><h3>Ultra fat</h3><p>High flow for filling in entire trains.</p></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section aria-labelledby="detalles-escenas">
-    <div id="detalles-escenas-panel" class="glass feature split">
-      <div>
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 16-5-5L5 21"/></svg></div>
-        <h2 id="detalles-escenas">Scenes full of detail</h2>
-      </div>
-        <div style="position:relative;overflow:hidden;aspect-ratio:49/31;border-radius:12px">
-          <img src="/vandalz/img/chapa-se-traspasa.webp" alt="A «Se traspasa» business transfer sign on corrugated metal beneath a patch of blue sky" width="1024" height="576" loading="lazy" decoding="async" style="position:absolute;width:156.74%;max-width:none;height:auto;left:-30.61%;top:-10.48%">
-        </div>
-    </div>
-  </section>
-
-  <section id="escenarios">
-    <div class="head">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 21l2-4M16 21l-2-4"/><circle cx="8.5" cy="14" r=".6" fill="currentColor"/><circle cx="15.5" cy="14" r=".6" fill="currentColor"/></svg>
-      <div><h2>Locations</h2><p class="sub">3D locations with paintable surfaces and their own atmosphere.</p></div>
-    </div>
-    <h3 id="escenarios-disponibles" style="margin-bottom:12px">Available</h3>
-    <div class="cards" role="group" aria-labelledby="escenarios-disponibles">
-      <div class="card selected"><img src="/vandalz/img/cocheras_metro.webp" alt="Metro depot" loading="lazy" width="1142" height="376"><div class="body"><h3>Metro depot</h3><p>Surface: side of the train</p></div></div>
-      <div class="card"><img src="/vandalz/img/estacion_ciudad_real.webp" alt="Train station" loading="lazy" width="1142" height="376"><div class="body"><h3>Ciudad Real station</h3><p>Surface: side of the train</p></div></div>
-      <div class="card"><img src="/vandalz/img/chapa_de_pruebas.webp" alt="Practice panel" loading="lazy" width="571" height="188"><div class="body"><h3>Practice panel</h3><p>Surface: corrugated metal</p></div></div>
-    </div>
-    <h3 id="escenarios-proximos" style="margin:28px 0 12px">Coming soon</h3>
-    <div class="cards" role="group" aria-labelledby="escenarios-proximos">
-      <div class="card"><img src="/vandalz/img/anden_metro.webp" alt="Metro platform" loading="lazy" width="571" height="188"><div class="body"><h3>Metro platform</h3><p>Surfaces: side and doors</p></div></div>
-      <div class="card"><img src="/vandalz/img/estacion_elevada.webp" alt="Elevated station" loading="lazy" width="571" height="188"><div class="body"><h3>Elevated station</h3><p>Surfaces: side and doors</p></div></div>
-      <div class="card"><img src="/vandalz/img/cisterna.webp" alt="Tank car" loading="lazy" width="571" height="188"><div class="body"><h3>Tank car</h3><p>Surface: tank</p></div></div>
-    </div>
-  </section>
-
-  <section>
+  <section id="comunidad">
     <div class="glass panel split">
       <div>
         <span class="eyebrow">Coming soon</span>
@@ -472,7 +445,6 @@ main h2, main h3 {
       </div>
     </div>
   </section>
-
 </div></main>
 
 <footer><div class="wrap">

@@ -1,0 +1,149 @@
+.vandalz-landing main section[id] {
+  scroll-margin-top: 6rem;
+}
+
+.vandalz-landing .hero {
+  margin-top: 0;
+  padding: clamp(2.5rem, 8vw, 5rem) 1rem clamp(2rem, 6vw, 3.75rem);
+  background:
+    linear-gradient(180deg, rgba(9, 13, 19, .45), #090d13 88%),
+    #090d13 url("/vandalz/img/cocheras_metro.webp") center top / cover no-repeat;
+}
+
+.vandalz-landing .hero .logo {
+  display: block;
+  width: min(100%, 450px);
+  height: auto;
+}
+
+.vandalz-landing .hero-intro .actions {
+  align-items: center;
+}
+
+.play-release {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  color: #c3d6e8;
+  font-size: .9rem;
+}
+
+.play-release svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+}
+
+.scene-previews {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.scene-previews .feature {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.scene-previews .ico {
+  margin-inline: auto;
+}
+
+.scene-previews .feature p {
+  flex: 1;
+}
+
+.scene-previews h3,
+.vandalz-landing .cap h4 {
+  color: var(--primary);
+}
+
+.scene-previews .scene-gallery,
+.scene-previews .day-night {
+  margin-top: 1rem;
+}
+
+.scene-previews .scene-gallery-track,
+.scene-previews .day-night {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.scene-previews .scene-gallery-track {
+  overflow-x: auto;
+}
+
+@media (min-width: 761px) {
+  .scene-previews .day-night {
+    margin-bottom: calc(44px + .5rem);
+  }
+}
+
+.day-night-label + .day-night-label {
+  left: auto;
+  right: 8px;
+}
+
+.scene-detail {
+  margin-block: 1rem 1.75rem;
+}
+
+.scene-detail-photo {
+  overflow: hidden;
+  border-radius: 12px;
+  aspect-ratio: 16 / 9;
+}
+
+.scene-detail-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#escenarios .cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.spray-caps {
+  margin-bottom: 1rem;
+}
+
+.spray-caps .head h3 {
+  font-size: 1.35rem;
+}
+
+.vandalz-landing #funciones .features {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 760px) {
+  .scene-previews {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #escenarios .cards,
+  .vandalz-landing #funciones .features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .vandalz-landing .top .wrap {
+    gap: .5rem;
+    padding-inline: .75rem;
+  }
+
+  .vandalz-landing .top .btn {
+    padding-inline: .55rem;
+    font-size: .78rem;
+  }
+
+  #escenarios .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
