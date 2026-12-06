@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VANDALZ — 3D Graffiti for Android</title>
+<meta name="description" content="VANDALZ: paint graffiti with realistic spray on trains and in 3D locations. Explore spray caps, chrome paints, and detailed environments.">
+<meta name="theme-color" content="#090D13">
+<meta property="og:title" content="VANDALZ — 3D Graffiti">
+<meta property="og:description" content="Realistic spray painting on trains and in 3D locations on Android.">
+<meta property="og:image" content="https://kr4n30.github.io/vandalz/img/cocheras_metro.webp">
+<link rel="icon" href="/vandalz/img/icon.webp">
+<link rel="preload" href="/assets/fonts/Inter-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  src: url("/assets/fonts/BarlowSemiCondensed-Bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+main h2, main h3 {
+  font-family: "Barlow Semi Condensed", Inter, system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -.025em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+#funciones > .head {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+#funciones h2 {
+  color: var(--focus);
+}
+
+#funciones .feature h3, #detalles-escenas {
+  color: var(--primary);
+}
+
+#funciones .feature, #detalles-escenas-panel > div:first-child {
+  text-align: center;
+}
+
+#funciones .ico, #detalles-escenas-panel .ico {
+  margin-inline: auto;
+}
+
+#funciones .feature p {
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.hero .logo {
+  filter: drop-shadow(0 0 3px rgba(190,237,255,.85))
+          drop-shadow(0 0 10px rgba(73,178,255,.68))
+          drop-shadow(0 0 24px rgba(44,100,255,.4));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero .logo {
+    animation: vandalz-neon 3.6s ease-in-out infinite alternate;
+  }
+
+  @keyframes vandalz-neon {
+    to {
+      filter: drop-shadow(0 0 5px rgba(202,244,255,.95))
+              drop-shadow(0 0 15px rgba(73,178,255,.9))
+              drop-shadow(0 0 32px rgba(44,100,255,.65));
+    }
+  }
+}
+
+#funciones .features > .feature {
+  box-shadow: inset 0 0 0 1px rgba(73,178,255,.25);
+}
+
+#funciones .features > .feature:active {
+  box-shadow: inset 0 0 0 1px rgba(110,200,255,.8), 0 0 18px rgba(73,178,255,.3);
+}
+
+#funciones .feature-photo,
+#funciones .day-night,
+#funciones .scene-gallery-track {
+  max-width: 230px;
+  aspect-ratio: 9 / 16;
+  margin: 12px auto 0;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+#funciones .feature-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #funciones .features > .feature:hover {
+    box-shadow: inset 0 0 0 1px rgba(110,200,255,.8), 0 0 18px rgba(73,178,255,.3);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #funciones .features > .feature { transition: box-shadow .22s ease; }
+  #funciones .feature.is-visible .ico svg { animation: vandalz-feature-icon .75s ease-in-out; }
+
+  @keyframes vandalz-feature-icon {
+    50% {
+      transform: translateY(-4px);
+      filter: drop-shadow(0 0 7px rgba(110,200,255,.9));
+    }
+  }
+}
+
+
+.hero .hero-intro {
+  max-width: 42rem;
+  margin: clamp(1.5rem, 5vw, 2.75rem) auto 0;
+  padding-inline: .5rem;
+}
+
+.hero .hero-intro::before {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 2px;
+  margin: 0 auto 1.15rem;
+  background: var(--focus);
+  box-shadow: 0 0 10px rgba(73,178,255,.55);
+}
+
+.hero .hero-intro h2 {
+  margin: 0;
+  color: var(--primary);
+  font-size: clamp(1.45rem, 4vw, 2.25rem);
+}
+
+.hero .hero-intro-icon {
+  display: grid;
+  place-items: center;
+  margin-bottom: .65rem;
+  color: var(--focus);
+}
+
+.hero .hero-intro-icon svg {
+  width: 1.65rem;
+  height: 1.65rem;
+}
+
+.hero .hero-intro .sub {
+  max-width: 48ch;
+  margin: .65rem auto 0;
+  color: #c3d6e8;
+  text-wrap: pretty;
+}
+
+.hero .hero-intro .actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .75rem;
+  margin: 1.25rem 0 0;
+}
+
+.hero .hero-intro .actions > * {
+  max-width: 100%;
+  white-space: normal;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero .hero-intro .actions .btn {
+    animation: vandalz-cta-enter .45s ease-out both;
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+
+  .hero .hero-intro .actions .btn + .btn {
+    animation-delay: .1s;
+  }
+
+  .hero .hero-intro .actions .btn:hover,
+  .hero .hero-intro .actions .btn:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 0 16px rgba(73,178,255,.4);
+  }
+
+  @keyframes vandalz-cta-enter {
+    from { opacity: 0; translate: 0 6px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+}
+
+.day-night {
+  --split: 50%;
+  position: relative;
+  isolation: isolate;
+}
+
+.day-night img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.day-night .day-night-day {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
+
+.day-night-label {
+  position: absolute;
+  top: 8px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #101927;
+  color: #fff;
+  font-size: .75rem;
+  font-weight: 600;
+}
+
+.day-night-label:first-of-type { left: 8px; }
+.day-night-label:last-of-type { right: 8px; }
+
+.day-night-divider {
+  position: absolute;
+  inset-block: 0;
+  left: var(--split);
+  width: 2px;
+  translate: -50% 0;
+  background: #fff;
+  pointer-events: none;
+}
+
+.day-night-handle {
+  position: absolute;
+  top: 50%;
+  left: clamp(17px, var(--split), calc(100% - 17px));
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  translate: -50% -50%;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #101927;
+  color: #fff;
+  pointer-events: none;
+}
+
+.day-night input {
+  position: absolute;
+  inset: 0 -22px;
+  width: calc(100% + 44px);
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  appearance: none;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.day-night input::-webkit-slider-thumb {
+  appearance: none;
+  width: 44px;
+  height: 44px;
+}
+
+.day-night input::-moz-range-thumb {
+  width: 44px;
+  height: 44px;
+  border: 0;
+}
+
+.day-night:focus-within { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+#funciones .scene-gallery-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  border-radius: 12px;
+  scrollbar-width: none;
+}
+
+.scene-gallery-track::-webkit-scrollbar { display: none; }
+
+.scene-gallery-track img {
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  object-fit: cover;
+  scroll-snap-align: start;
+}
+
+.scene-gallery-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  margin-top: .5rem;
+}
+
+.scene-gallery-controls[hidden] { display: none; }
+.scene-gallery-controls button { min-width: 44px; min-height: 44px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene-gallery-track { scroll-behavior: smooth; }
+}
+</style>
+<link rel="canonical" href="https://kr4n30.github.io/en/vandalz/">
+<link rel="alternate" hreflang="es" href="https://kr4n30.github.io/vandalz/">
+<link rel="alternate" hreflang="en" href="https://kr4n30.github.io/en/vandalz/">
+<link rel="alternate" hreflang="x-default" href="https://kr4n30.github.io/vandalz/">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="btn sm" href="/en/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>Apps</a>
+  <nav><a class="btn sm" href="#escenarios">Locations</a><a class="btn sm" href="/en/vandalz/privacidad/">Privacy</a><a class="btn sm language-link" href="/vandalz/" hreflang="es" lang="es">Español</a></nav>
+</div></header>
+
+<main><div class="wrap">
+
+  <section class="hero" style="margin-top:0">
+    <h1 style="position:absolute;left:-9999px">VANDALZ</h1>
+    <img class="logo" src="/vandalz/img/logo.webp" alt="VANDALZ" width="1100" height="332">
+    <div class="hero-intro">
+      <div class="hero-intro-icon"><svg aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M128 0l64 0c17.7 0 32 14.3 32 32l0 96L96 128l0-96c0-17.7 14.3-32 32-32zM0 256c0-53 43-96 96-96l128 0c53 0 96 43 96 96l0 208c0 26.5-21.5 48-48 48L48 512c-26.5 0-48-21.5-48-48L0 256zm240 80A80 80 0 1 0 80 336a80 80 0 1 0 160 0zM256 64a32 32 0 1 1 64 0 32 32 0 1 1 -64 0zM384 32a32 32 0 1 1 0 64 32 32 0 1 1 0-64zm64 32a32 32 0 1 1 64 0 32 32 0 1 1 -64 0zm32 64a32 32 0 1 1 0 64 32 32 0 1 1 0-64zM448 256a32 32 0 1 1 64 0 32 32 0 1 1 -64 0zM384 128a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg></div>
+      <h2>VANDALZ is your graffiti simulator for Android</h2>
+      <p class="sub">In VANDALZ, you can spray-paint shelters, walls, and trains from different rail networks.</p>
+      <div class="actions">
+        <span class="btn primary" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#00D6FF" d="M3.3 2.4a1.7 1.7 0 0 0-.8 1.5v16.2c0 .6.3 1.1.8 1.5L13 12Z"/><path fill="#00F076" d="M3.3 2.4a1.7 1.7 0 0 1 1.8 0l11.5 6.5L13 12Z"/><path fill="#FFCE00" d="m16.6 8.9 4.1 2.3a.9.9 0 0 1 0 1.6l-4.1 2.3L13 12Z"/><path fill="#FF3A54" d="M3.3 21.6a1.7 1.7 0 0 0 1.8 0l11.5-6.5L13 12Z"/></svg>Coming to Google Play in 2027</span>
+        <a class="btn" href="#funciones">Explore features</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="funciones">
+    <div class="head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7h6v14H9z"/><path d="M10 7V4h4v3"/><path d="M12 2V1"/><path d="M16 3l3-1M16 5h3M16 7l3 1"/></svg>
+      <div><h2>The app every graffiti writer has dreamed of</h2><p class="sub">Every cap, distance, and drip feels like painting in the street.</p></div>
+    </div>
+    <div class="features">
+      <article class="glass feature">
+        <div class="ico" aria-hidden="true"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M96 0C43 0 0 43 0 96L0 352c0 48 35.2 87.7 81.1 94.9l-46 46C28.1 499.9 33.1 512 43 512l39.7 0c8.5 0 16.6-3.4 22.6-9.4L160 448l128 0 54.6 54.6c6 6 14.1 9.4 22.6 9.4l39.7 0c10 0 15-12.1 7.9-19.1l-46-46c46-7.1 81.1-46.9 81.1-94.9l0-256c0-53-43-96-96-96L96 0zM64 96c0-17.7 14.3-32 32-32l256 0c17.7 0 32 14.3 32 32l0 96c0 17.7-14.3 32-32 32L96 224c-17.7 0-32-14.3-32-32l0-96zM224 288a48 48 0 1 1 0 96 48 48 0 1 1 0-96z"/></svg></div>
+        <h3>Realistic locations</h3>
+        <p>Paint on shelters, walls, and trains recreated in 3D.</p>
+        <div class="scene-gallery" role="group" aria-label="Realistic locations gallery">
+          <div class="scene-gallery-track" id="metro-gallery" tabindex="0" aria-label="Location photos">
+            <img src="/vandalz/img/metro-cerca.webp" alt="Close-up of the train in the depot" width="800" height="450" loading="lazy" decoding="async">
+            <img src="/vandalz/img/metro-general.webp" alt="Wide view of the tracks and train in the depot" width="800" height="450" loading="lazy" decoding="async">
+            <img src="/vandalz/img/metro-trenes.webp" alt="Three metro trains lined up in the depot" width="800" height="450" loading="lazy" decoding="async">
+            <img src="/vandalz/img/anden-noche.webp" alt="Tracks and a lit platform at night" width="800" height="450" loading="lazy" decoding="async">
+          </div>
+          <div class="scene-gallery-controls" hidden>
+            <button type="button" class="btn sm" aria-label="Previous photo" aria-controls="metro-gallery">‹</button>
+            <span aria-live="polite">1 / 4</span>
+            <button type="button" class="btn sm" aria-label="Next photo" aria-controls="metro-gallery">›</button>
+          </div>
+        </div>
+      </article>
+      <article class="glass feature">
+        <div class="ico" aria-hidden="true"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M0 96C0 60.7 28.7 32 64 32l384 0c35.3 0 64 28.7 64 64l0 320c0 35.3-28.7 64-64 64L64 480c-35.3 0-64-28.7-64-64L0 96zM323.8 202.5c-4.5-6.6-11.9-10.5-19.8-10.5s-15.4 3.9-19.8 10.5l-87 127.6L170.7 297c-4.6-5.7-11.5-9-18.7-9s-14.2 3.3-18.7 9l-64 80c-5.8 7.2-6.9 17.1-2.9 25.4s12.4 13.6 21.6 13.6l96 0 32 0 208 0c8.9 0 17.1-4.9 21.2-12.8s3.6-17.4-1.4-24.7l-120-176zM112 192a48 48 0 1 0 0-96 48 48 0 1 0 0 96z"/></svg></div>
+        <h3>Detail in every object and scene</h3>
+        <p>Every prop and location has been crafted with care.</p>
+        <div class="feature-photo">
+          <img src="/vandalz/img/detalles-objetos.webp" alt="A «Se traspasa» business transfer sign on corrugated metal beneath a patch of blue sky" width="540" height="960" loading="lazy" decoding="async">
+        </div>
+      </article>
+      <article class="glass feature">
+        <div class="ico" aria-hidden="true"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M294.2 1.2c5.1 2.1 8.7 6.7 9.6 12.1l14.1 84.7 84.7 14.1c5.4 .9 10 4.5 12.1 9.6s1.5 10.9-1.6 15.4l-38.5 55c-2.2-.1-4.4-.2-6.7-.2c-23.3 0-45.1 6.2-64 17.1l0-1.1c0-53-43-96-96-96s-96 43-96 96s43 96 96 96c8.1 0 15.9-1 23.4-2.9c-36.6 18.1-63.3 53.1-69.8 94.9l-24.4 17c-4.5 3.2-10.3 3.8-15.4 1.6s-8.7-6.7-9.6-12.1L98.1 317.9 13.4 303.8c-5.4-.9-10-4.5-12.1-9.6s-1.5-10.9 1.6-15.4L52.5 208 2.9 137.2c-3.2-4.5-3.8-10.3-1.6-15.4s6.7-8.7 12.1-9.6L98.1 98.1l14.1-84.7c.9-5.4 4.5-10 9.6-12.1s10.9-1.5 15.4 1.6L208 52.5 278.8 2.9c4.5-3.2 10.3-3.8 15.4-1.6zM144 208a64 64 0 1 1 128 0 64 64 0 1 1 -128 0zM639.9 431.9c0 44.2-35.8 80-80 80l-271.9 0c-53 0-96-43-96-96c0-47.6 34.6-87 80-94.6l0-1.3c0-53 43-96 96-96c34.9 0 65.4 18.6 82.2 46.4c13-9.1 28.8-14.4 45.8-14.4c44.2 0 80 35.8 80 80c0 5.9-.6 11.7-1.9 17.2c37.4 6.7 65.8 39.4 65.8 78.7z"/></svg></div>
+        <h3>Time and weather system</h3>
+        <p>In-game time and weather match the real-world setting of each location.</p>
+        <div class="day-night" id="day-night">
+          <img src="/vandalz/img/ciudad-real-noche.webp" width="800" height="450" alt="Ciudad Real station at night" loading="lazy" decoding="async">
+          <img class="day-night-day" src="/vandalz/img/ciudad-real-dia.webp" width="800" height="450" alt="Ciudad Real station during the day" loading="lazy" decoding="async">
+          <span class="day-night-label" aria-hidden="true">Day</span>
+          <span class="day-night-label" aria-hidden="true">Night</span>
+          <span class="day-night-divider" aria-hidden="true"></span>
+          <span class="day-night-handle" aria-hidden="true">↔</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Compare day and night at Ciudad Real station" aria-valuetext="50% day, 50% night">
+        </div>
+      </article>
+      <article class="glass feature">
+        <div class="ico" aria-hidden="true"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M512 256c0 .9 0 1.8 0 2.7c-.4 36.5-33.6 61.3-70.1 61.3L344 320c-26.5 0-48 21.5-48 48c0 3.4 .4 6.7 1 9.9c2.1 10.2 6.5 20 10.8 29.9c6.1 13.8 12.1 27.5 12.1 42c0 31.8-21.6 60.7-53.4 62c-3.5 .1-7 .2-10.6 .2C114.6 512 0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM128 288a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zm0-96a32 32 0 1 0 0-64 32 32 0 1 0 0 64zM288 96a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zm96 96a32 32 0 1 0 0-64 32 32 0 1 0 0 64z"/></svg></div>
+        <h3>Color chart</h3>
+        <p>Colors grouped by family, each with a name and code, just like in a shop.</p>
+      </article>
+      <article class="glass feature">
+        <div class="ico" aria-hidden="true"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M481 31C445.1-4.8 386.9-4.8 351 31l-15 15L322.9 33C294.8 4.9 249.2 4.9 221.1 33L135 119c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0L255 66.9c9.4-9.4 24.6-9.4 33.9 0L302.1 80 186.3 195.7 316.3 325.7 481 161c35.9-35.9 35.9-94.1 0-129.9zM293.7 348.3L163.7 218.3 99.5 282.5c-48 48-80.8 109.2-94.1 175.8l-5 25c-1.6 7.9 .9 16 6.6 21.7s13.8 8.1 21.7 6.6l25-5c66.6-13.3 127.8-46.1 175.8-94.1l64.2-64.2z"/></svg></div>
+        <h3>Markers</h3>
+        <p>Chisel-tip markers for tags and fine details.</p>
+      </article>
+      <article class="glass feature">
+        <div class="ico" aria-hidden="true"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M48.5 224L40 224c-13.3 0-24-10.7-24-24L16 72c0-9.7 5.8-18.5 14.8-22.2s19.3-1.7 26.2 5.2L98.6 96.6c87.6-86.5 228.7-86.2 315.8 1c87.5 87.5 87.5 229.3 0 316.8s-229.3 87.5-316.8 0c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0c62.5 62.5 163.8 62.5 226.3 0s62.5-163.8 0-226.3c-62.2-62.2-162.7-62.5-225.3-1L185 183c6.9 6.9 8.9 17.2 5.2 26.2s-12.5 14.8-22.2 14.8L48.5 224z"/></svg></div>
+        <h3>Undo and redo</h3>
+        <p>Experiment freely and undo each stroke, drips included.</p>
+      </article>
+      <article class="glass feature">
+        <div class="ico" aria-hidden="true"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M105.1 202.6c7.7-21.8 20.2-42.3 37.8-59.8c62.5-62.5 163.8-62.5 226.3 0L386.3 160 352 160c-17.7 0-32 14.3-32 32s14.3 32 32 32l111.5 0c0 0 0 0 0 0l.4 0c17.7 0 32-14.3 32-32l0-112c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 35.2L414.4 97.6c-87.5-87.5-229.3-87.5-316.8 0C73.2 122 55.6 150.7 44.8 181.4c-5.9 16.7 2.9 34.9 19.5 40.8s34.9-2.9 40.8-19.5zM39 289.3c-5 1.5-9.8 4.2-13.7 8.2c-4 4-6.7 8.8-8.1 14c-.3 1.2-.6 2.5-.8 3.8c-.3 1.7-.4 3.4-.4 5.1L16 432c0 17.7 14.3 32 32 32s32-14.3 32-32l0-35.1 17.6 17.5c0 0 0 0 0 0c87.5 87.4 229.3 87.4 316.7 0c24.4-24.4 42.1-53.1 52.9-83.8c5.9-16.7-2.9-34.9-19.5-40.8s-34.9 2.9-40.8 19.5c-7.7 21.8-20.2 42.3-37.8 59.8c-62.5 62.5-163.8 62.5-226.3 0l-.1-.1L125.6 352l34.4 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L48.4 288c-1.6 0-3.2 .1-4.8 .3s-3.1 .5-4.6 1z"/></svg></div>
+        <h3>Rotate and paint</h3>
+        <p>Use two fingers to rotate and zoom together. Tap a button to return to the front view.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="glass panel">
+      <div class="head">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+        <div><h2>Three spray caps</h2><p class="sub">From fine outlines to broad fills.</p></div>
+      </div>
+      <div class="caps">
+        <div class="glass cap" style="border-radius:var(--r-card)"><span class="dot" style="width:22px;height:22px"></span><div><h3>Skinny</h3><p>A crisp edge for outlines, flicks, and fine details.</p></div></div>
+        <div class="glass cap" style="border-radius:var(--r-card)"><span class="dot" style="width:40px;height:40px"></span><div><h3>Fat cap</h3><p>The all-rounder for quick fills and gradients.</p></div></div>
+        <div class="glass cap" style="border-radius:var(--r-card)"><span class="dot" style="width:58px;height:58px"></span><div><h3>Ultra fat</h3><p>High flow for filling in entire trains.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="detalles-escenas">
+    <div id="detalles-escenas-panel" class="glass feature split">
+      <div>
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 16-5-5L5 21"/></svg></div>
+        <h2 id="detalles-escenas">Scenes full of detail</h2>
+      </div>
+        <div style="position:relative;overflow:hidden;aspect-ratio:49/31;border-radius:12px">
+          <img src="/vandalz/img/chapa-se-traspasa.webp" alt="A «Se traspasa» business transfer sign on corrugated metal beneath a patch of blue sky" width="1024" height="576" loading="lazy" decoding="async" style="position:absolute;width:156.74%;max-width:none;height:auto;left:-30.61%;top:-10.48%">
+        </div>
+    </div>
+  </section>
+
+  <section id="escenarios">
+    <div class="head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 21l2-4M16 21l-2-4"/><circle cx="8.5" cy="14" r=".6" fill="currentColor"/><circle cx="15.5" cy="14" r=".6" fill="currentColor"/></svg>
+      <div><h2>Locations</h2><p class="sub">3D locations with paintable surfaces and their own atmosphere.</p></div>
+    </div>
+    <h3 id="escenarios-disponibles" style="margin-bottom:12px">Available</h3>
+    <div class="cards" role="group" aria-labelledby="escenarios-disponibles">
+      <div class="card selected"><img src="/vandalz/img/cocheras_metro.webp" alt="Metro depot" loading="lazy" width="1142" height="376"><div class="body"><h3>Metro depot</h3><p>Surface: side of the train</p></div></div>
+      <div class="card"><img src="/vandalz/img/estacion_ciudad_real.webp" alt="Train station" loading="lazy" width="1142" height="376"><div class="body"><h3>Ciudad Real station</h3><p>Surface: side of the train</p></div></div>
+      <div class="card"><img src="/vandalz/img/chapa_de_pruebas.webp" alt="Practice panel" loading="lazy" width="571" height="188"><div class="body"><h3>Practice panel</h3><p>Surface: corrugated metal</p></div></div>
+    </div>
+    <h3 id="escenarios-proximos" style="margin:28px 0 12px">Coming soon</h3>
+    <div class="cards" role="group" aria-labelledby="escenarios-proximos">
+      <div class="card"><img src="/vandalz/img/anden_metro.webp" alt="Metro platform" loading="lazy" width="571" height="188"><div class="body"><h3>Metro platform</h3><p>Surfaces: side and doors</p></div></div>
+      <div class="card"><img src="/vandalz/img/estacion_elevada.webp" alt="Elevated station" loading="lazy" width="571" height="188"><div class="body"><h3>Elevated station</h3><p>Surfaces: side and doors</p></div></div>
+      <div class="card"><img src="/vandalz/img/cisterna.webp" alt="Tank car" loading="lazy" width="571" height="188"><div class="body"><h3>Tank car</h3><p>Surface: tank</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="glass panel split">
+      <div>
+        <span class="eyebrow">Coming soon</span>
+        <h2 style="margin-top:8px">Black Book and Hall Of Fame</h2>
+        <p class="sub">Save sketches to your Black Book and share them in the Hall of Fame whenever you’re ready for community likes and comments.</p>
+      </div>
+      <div class="glass" style="padding:20px;border-radius:var(--r-card)">
+        <p class="muted" style="margin-bottom:6px">Support</p>
+        <p>Questions, ideas, or a bug to report? Get in touch.</p>
+        <div class="actions" style="justify-content:flex-start;margin-top:14px">
+          <a class="btn primary sm" href="mailto:kr4n30@gmail.com?subject=VANDALZ">Get in touch</a>
+          <a class="btn sm" href="/en/vandalz/privacidad/">Privacy</a>
+          <a class="btn sm" href="/vandalz/terminos/" hreflang="es">Terms (ES)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div></main>
+
+<footer><div class="wrap">
+  <span>© 2026 kR4N30 · VANDALZ</span>
+  <span><a href="/en/vandalz/privacidad/">Privacy</a> · <a href="/vandalz/terminos/" hreflang="es">Terms (ES)</a> · <a href="/vandalz/normas/" hreflang="es">Community rules (ES)</a> · <a href="/vandalz/eliminar-cuenta/" hreflang="es">Delete account (ES)</a> · <a href="/aviso-legal/" hreflang="es">Legal notice (ES)</a> · <a href="/en/contacto/">Contact</a></span>
+</div></footer>
+<script>
+(() => {
+  if (!('IntersectionObserver' in window) ||
+      !matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    }
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('#funciones .features > .feature')
+    .forEach(card => observer.observe(card));
+})();
+</script>
+<script>
+(() => {
+  const comparison = document.querySelector('#day-night');
+  const range = comparison.querySelector('input');
+
+  const updateSplit = () => {
+    const day = range.valueAsNumber;
+    comparison.style.setProperty('--split', `${day}%`);
+    range.setAttribute('aria-valuetext', `${day}% day, ${100 - day}% night`);
+  };
+
+  range.addEventListener('input', updateSplit);
+  updateSplit();
+})();
+</script>
+<script>
+(() => {
+  const track = document.querySelector('#metro-gallery');
+  const controls = track.nextElementSibling;
+  const [previous, next] = controls.querySelectorAll('button');
+  const counter = controls.querySelector('span');
+  const count = track.children.length;
+  let index = 0;
+
+  const move = direction => {
+    index = (index + direction + count) % count;
+    track.scrollTo({ left: index * track.clientWidth });
+  };
+
+  previous.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  track.addEventListener('scroll', () => {
+    if (!track.clientWidth) return;
+    index = Math.max(0, Math.min(count - 1, Math.round(track.scrollLeft / track.clientWidth)));
+    const label = `${index + 1} / ${count}`;
+    if (counter.textContent !== label) counter.textContent = label;
+  }, { passive: true });
+
+  controls.hidden = false;
+})();
+</script>
+</body>
+</html>

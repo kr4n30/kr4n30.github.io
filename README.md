@@ -18,3 +18,9 @@ Nueva app: copia `vandalz/` a `/<app>/`, edita textos y añade la tarjeta en `in
 La web anterior está en la rama `backup-web-antigua`.
 
 Estilo: tema «Metro nocturno» de la app VANDALZ (fuente Inter, SIL OFL 1.1, ver assets/fonts/LICENCIA-Inter.txt).
+
+## Idiomas
+
+La portada, VANDALZ, contacto y la política de privacidad vigente tienen versión en español en las rutas originales y en inglés bajo `/en/`. Los enlaces del encabezado cambian de idioma sin JavaScript y la navegación entre las páginas traducidas conserva el idioma.
+
+Al cambiar textos de estas páginas, actualiza ambos HTML. Los recursos de `/assets/` y `/vandalz/img/` son compartidos. Las páginas legales que tienen una sola versión se indican con «(ES)» en los enlaces en inglés.
