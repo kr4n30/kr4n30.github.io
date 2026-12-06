@@ -62,6 +62,50 @@ main h2, main h3 {
     }
   }
 }
+
+#funciones .feature-effect {
+  box-shadow: inset 0 0 0 1px rgba(73,178,255,.25);
+}
+
+#funciones .feature-effect:active {
+  box-shadow: inset 0 0 0 1px rgba(110,200,255,.8), 0 0 18px rgba(73,178,255,.3);
+}
+
+#funciones .feature-photo {
+  max-width: 230px;
+  margin: 12px auto 0;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+#funciones .feature-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #funciones .feature-effect:hover {
+    box-shadow: inset 0 0 0 1px rgba(110,200,255,.8), 0 0 18px rgba(73,178,255,.3);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #funciones .feature-effect { transition: box-shadow .22s ease; }
+  #funciones .feature-photo img { transition: transform .3s ease; }
+  #funciones .weather-visible .ico svg { animation: vandalz-weather .75s ease-in-out; }
+
+  @keyframes vandalz-weather {
+    50% {
+      transform: translateY(-4px);
+      filter: drop-shadow(0 0 7px rgba(110,200,255,.9));
+    }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  #funciones .feature-effect:hover .feature-photo img { transform: scale(1.035); }
+}
 </style>
 </head>
 <body>
@@ -93,13 +137,15 @@ main h2, main h3 {
         <h3>Escenarios realistas</h3>
         <p>Pinta sobre marquesinas, muros y trenes recreados en 3D.</p>
       </article>
-      <article class="glass feature">
+      <article class="glass feature feature-effect">
         <div class="ico" aria-hidden="true"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M0 96C0 60.7 28.7 32 64 32l384 0c35.3 0 64 28.7 64 64l0 320c0 35.3-28.7 64-64 64L64 480c-35.3 0-64-28.7-64-64L0 96zM323.8 202.5c-4.5-6.6-11.9-10.5-19.8-10.5s-15.4 3.9-19.8 10.5l-87 127.6L170.7 297c-4.6-5.7-11.5-9-18.7-9s-14.2 3.3-18.7 9l-64 80c-5.8 7.2-6.9 17.1-2.9 25.4s12.4 13.6 21.6 13.6l96 0 32 0 208 0c8.9 0 17.1-4.9 21.2-12.8s3.6-17.4-1.4-24.7l-120-176zM112 192a48 48 0 1 0 0-96 48 48 0 1 0 0 96z"/></svg></div>
         <h3>Detalles en cada objeto y escena</h3>
         <p>Hemos cuidado cada objeto y detalle en todas las escenas.</p>
-        <img src="/vandalz/img/detalles-objetos.webp" alt="Cartel «Se traspasa» sobre chapa ondulada con un poco de cielo azul" width="540" height="960" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;max-width:230px;margin:12px auto 0;border-radius:12px">
+        <div class="feature-photo">
+          <img src="/vandalz/img/detalles-objetos.webp" alt="Cartel «Se traspasa» sobre chapa ondulada con un poco de cielo azul" width="540" height="960" loading="lazy" decoding="async">
+        </div>
       </article>
-      <article class="glass feature">
+      <article class="glass feature feature-effect" id="vandalz-weather">
         <div class="ico" aria-hidden="true"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M294.2 1.2c5.1 2.1 8.7 6.7 9.6 12.1l14.1 84.7 84.7 14.1c5.4 .9 10 4.5 12.1 9.6s1.5 10.9-1.6 15.4l-38.5 55c-2.2-.1-4.4-.2-6.7-.2c-23.3 0-45.1 6.2-64 17.1l0-1.1c0-53-43-96-96-96s-96 43-96 96s43 96 96 96c8.1 0 15.9-1 23.4-2.9c-36.6 18.1-63.3 53.1-69.8 94.9l-24.4 17c-4.5 3.2-10.3 3.8-15.4 1.6s-8.7-6.7-9.6-12.1L98.1 317.9 13.4 303.8c-5.4-.9-10-4.5-12.1-9.6s-1.5-10.9 1.6-15.4L52.5 208 2.9 137.2c-3.2-4.5-3.8-10.3-1.6-15.4s6.7-8.7 12.1-9.6L98.1 98.1l14.1-84.7c.9-5.4 4.5-10 9.6-12.1s10.9-1.5 15.4 1.6L208 52.5 278.8 2.9c4.5-3.2 10.3-3.8 15.4-1.6zM144 208a64 64 0 1 1 128 0 64 64 0 1 1 -128 0zM639.9 431.9c0 44.2-35.8 80-80 80l-271.9 0c-53 0-96-43-96-96c0-47.6 34.6-87 80-94.6l0-1.3c0-53 43-96 96-96c34.9 0 65.4 18.6 82.2 46.4c13-9.1 28.8-14.4 45.8-14.4c44.2 0 80 35.8 80 80c0 5.9-.6 11.7-1.9 17.2c37.4 6.7 65.8 39.4 65.8 78.7z"/></svg></div>
         <h3>Sistema de hora y clima</h3>
         <p>La hora y el clima del juego se sincronizan con los del lugar donde se ambienta cada escenario.</p>
@@ -197,5 +243,20 @@ main h2, main h3 {
   <span>© 2026 kR4N30 · VANDALZ</span>
   <span><a href="/vandalz/privacidad/">Privacidad</a> · <a href="/vandalz/terminos/">Términos</a> · <a href="/vandalz/normas/">Normas</a> · <a href="/vandalz/eliminar-cuenta/">Eliminar cuenta</a> · <a href="/aviso-legal/">Aviso legal</a> · <a href="/contacto/">Contacto</a></span>
 </div></footer>
+<script>
+(() => {
+  const card = document.querySelector('#vandalz-weather');
+  if (!card || !('IntersectionObserver' in window) ||
+      !matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    card.classList.add('weather-visible');
+    observer.disconnect();
+  }, { threshold: 0.3 });
+
+  observer.observe(card);
+})();
+</script>
 </body>
 </html>
