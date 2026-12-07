@@ -17,6 +17,10 @@ La web anterior está en la rama `backup-web-antigua`.
 
 Estilo: tema «Metro nocturno» de la app VANDALZ (fuente Inter, SIL OFL 1.1, ver assets/fonts/LICENCIA-Inter.txt).
 
+## Cookies y analítica
+
+`assets/consent.js` muestra el aviso de cookies en todas las páginas y solo carga Firebase Analytics (proyecto `vandalz`, `G-W7XNDQYQ3J`) si el visitante acepta. Los enlaces con `data-cookie-settings` (el «Cookies» del pie) vuelven a abrir el aviso. Toda página nueva necesita `<script src="/assets/consent.js" defer></script>` antes de `</body>`. Las cookies se explican en el aviso legal, sección 5.
+
 ## Idiomas
 
 La portada, VANDALZ, contacto y todas las páginas legales tienen versión en español en las rutas originales y en inglés bajo `/en/`. Los enlaces del encabezado cambian de idioma sin JavaScript y la navegación entre las páginas traducidas conserva el idioma.

@@ -14,7 +14,7 @@ CORREO = "kr4n30@gmail.com"
 EMAIL = f'<a href="mailto:{CORREO}">{CORREO}</a>'
 EMAIL_LINK = EMAIL
 PAIS = "España"
-UPDATED = "6 de diciembre de 2026"
+UPDATED = "7 de diciembre de 2026"
 MIN_AGE = 14  # edad mínima para crear una cuenta (consentimiento digital en España, art. 7 LOPDGDD)
 # -----------------------------------------------------------------------------
 
@@ -31,7 +31,7 @@ FOOT = (
     '<span>© 2026 kR4N30</span>\n  <span><a href="/vandalz/privacidad/">Privacidad</a> · '
     '<a href="/vandalz/terminos/">Términos</a> · <a href="/vandalz/normas/">Normas</a> · '
     '<a href="/vandalz/eliminar-cuenta/">Eliminar cuenta</a> · <a href="/aviso-legal/">Aviso legal</a> · '
-    '<a href="/contacto/">Contacto</a></span>'
+    '<a href="/contacto/">Contacto</a> · <a href="/aviso-legal/#s5" data-cookie-settings>Cookies</a></span>'
 )
 
 
@@ -93,6 +93,7 @@ def page(path, title, description, subtitle, icon, inner, robots="", lang="es"):
 <footer><div class="wrap">
   {foot}
 </div></footer>
+<script src="/assets/consent.js" defer></script>
 </body>
 </html>
 """
@@ -105,7 +106,7 @@ def doc(path, title, kicker, intro, sections, icon="doc", subtitle=None, robots=
     toc = "".join(f'<li><a href="#s{i}">{h}</a></li>' for i, (h, _) in enumerate(sections, 1))
     secs = "".join(f'<h2 id="s{i}">{i}. {h}</h2>\n{c}\n' for i, (h, c) in enumerate(sections, 1))
     updated, index_label, contents = (
-        ("Last updated: December 6, 2026", "Table of contents", "Contents")
+        ("Last updated: December 7, 2026", "Table of contents", "Contents")
         if lang == "en" else (f"Última actualización: {UPDATED}", "Índice", "Contenido")
     )
     inner = f"""    <p class="muted">{updated}</p>
@@ -166,7 +167,7 @@ doc("/vandalz/privacidad/cuentas/", "Política de privacidad (con cuentas)", "VA
 <p>Si crees que no hemos tratado bien tus datos, puedes reclamar ante la <a href="https://www.aepd.es">Agencia Española de Protección de Datos</a>.</p>"""),
         ("Menores", f"""<p>Para crear una cuenta hay que tener al menos <strong>{MIN_AGE} años</strong> (o la edad mínima de tu país para dar tu consentimiento, si es mayor). Los menores de esa edad pueden jugar como invitados, sin cuenta. Si descubrimos una cuenta de un menor de esa edad, la eliminaremos. Si eres madre, padre o tutor y crees que tu hijo ha creado una cuenta, escríbenos.</p>"""),
         ("Seguridad", """<p>Las comunicaciones van cifradas (HTTPS), las contraseñas las gestiona Firebase de forma cifrada y las reglas de la base de datos impiden que otros usuarios lean tus piezas privadas o tus capas.</p>"""),
-        ("Esta web", """<p>kr4n30.github.io está alojada en GitHub Pages. No usa cookies, analítica ni publicidad. GitHub puede registrar tu dirección IP por motivos de seguridad, según su <a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement">declaración de privacidad</a>.</p>"""),
+        ("Esta web", """<p>kr4n30.github.io está alojada en GitHub Pages. No usa publicidad. Solo usa Google Analytics (a través de Firebase) si lo aceptas en el aviso de cookies; los detalles están en el <a href="/aviso-legal/#s5">aviso legal</a>. GitHub puede registrar tu dirección IP por motivos de seguridad, según su <a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement">declaración de privacidad</a>.</p>"""),
         ("Cambios", """<p>Si cambiamos esta política, actualizaremos la fecha de arriba y, si el cambio es importante, te avisaremos en la app.</p>"""),
     ])
 
@@ -264,7 +265,15 @@ doc("/aviso-legal/", "Aviso legal", "kR4N30", icon="doc", intro=
         ("Objeto", """<p>Esta web informa sobre los juegos de kR4N30 y publica sus condiciones legales y vías de soporte. Es un proyecto personal sin actividad económica: los juegos son gratuitos y no tienen publicidad ni compras. Si eso cambia, este aviso se completará con los datos fiscales que correspondan.</p>"""),
         ("Propiedad intelectual", """<p>Los textos, logotipos (incluido el logo de VANDALZ) y diseños de esta web son de kR4N30, salvo que se indique otra cosa. No se pueden reproducir sin permiso. La fuente Inter se usa con licencia SIL Open Font License.</p>"""),
         ("Responsabilidad", """<p>Intentamos que la información sea correcta y esté actualizada, pero no respondemos de errores puntuales ni del contenido de webs externas enlazadas.</p>"""),
-        ("Privacidad y cookies", """<p>Esta web no usa cookies ni analítica. La privacidad de cada juego se explica en su política, por ejemplo la <a href="/vandalz/privacidad/">de VANDALZ</a>.</p>"""),
+        ("Privacidad y cookies", f"""<p>Esta web solo usa cookies de analítica <strong>si las aceptas</strong> en el aviso que aparece en tu primera visita. Si las rechazas, o mientras no elijas, no se instala ninguna. Puedes <a href="/aviso-legal/#s5" data-cookie-settings>cambiar tu elección</a> cuando quieras desde «Cookies», al pie de cada página, o borrarlas desde tu navegador.</p>
+<div class="table-scroll"><table>
+<tr><th>Cookie</th><th>De quién</th><th>Para qué</th><th>Duración</th></tr>
+<tr><td><code>_ga</code></td><td>Google Analytics</td><td>Distinguir visitantes sin identificarlos, para contar visitas</td><td>2 años</td></tr>
+<tr><td><code>_ga_W7XNDQYQ3J</code></td><td>Google Analytics</td><td>Mantener el estado de la visita</td><td>2 años</td></tr>
+</table></div>
+<p>Con ellas sabemos qué páginas se visitan, desde qué tipo de dispositivo y navegador, y desde qué país o ciudad aproximada. No sabemos quién eres. Usamos Google Analytics a través de <strong>Firebase</strong> (Google Ireland Ltd. y Google LLC), que trata los datos por nuestra cuenta y puede hacerlo fuera del Espacio Económico Europeo, por ejemplo en Estados Unidos, al amparo del Marco de Privacidad de Datos UE‑EE. UU. Los datos de las visitas se guardan un máximo de 14 meses. La base legal es tu consentimiento (art. 22.2 LSSI y art. 6.1.a RGPD), que puedes retirar en cualquier momento. Puedes ejercer tus derechos escribiendo a {EMAIL_LINK} y reclamar ante la <a href="https://www.aepd.es">AEPD</a>.</p>
+<p>Tu elección se guarda en tu navegador (<code>kr4n30-cookies</code>, almacenamiento local) para no volver a preguntarte. Es necesario para que el aviso funcione y no sirve para seguirte. La web está alojada en GitHub Pages; GitHub puede registrar tu dirección IP por seguridad, según su <a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement">declaración de privacidad</a>.</p>
+<p>La privacidad de cada juego se explica en su política, por ejemplo la <a href="/vandalz/privacidad/">de VANDALZ</a>.</p>"""),
         ("Ley aplicable", """<p>Se aplica la ley española.</p>"""),
     ])
 

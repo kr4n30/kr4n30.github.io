@@ -58,7 +58,7 @@ def generate_english(doc, owner, email, minimum_age):
 <p>If you believe we have mishandled your data, you can complain to the <a href="https://www.aepd.es">Spanish Data Protection Agency</a>.</p>"""),
             ("Minors", f"""<p>You must be at least <strong>{minimum_age} years old</strong> to create an account, or meet your country's minimum age for consent if it is higher. Younger players can play as guests without an account. If we discover an account belonging to a player below that age, we will delete it. Parents and guardians who believe their child created an account can contact us.</p>"""),
             ("Security", """<p>Connections are encrypted through HTTPS. Firebase manages passwords in encrypted form, and database rules prevent other users from reading your private artwork or layers.</p>"""),
-            ("This website", """<p>GitHub Pages hosts kr4n30.github.io. The site uses no cookies, analytics, or advertising. GitHub may log your IP address for security purposes under its <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a>.</p>"""),
+            ("This website", """<p>GitHub Pages hosts kr4n30.github.io. The site uses no advertising. It only uses Google Analytics (through Firebase) if you accept it in the cookie notice; see the <a href="/aviso-legal/#s5">legal notice</a> for details. GitHub may log your IP address for security purposes under its <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a>.</p>"""),
             ("Changes", """<p>If this policy changes, we will update the date above. We will notify you in the app if the change is significant.</p>"""),
         ],
     )
@@ -163,7 +163,15 @@ def generate_english(doc, owner, email, minimum_age):
             ("Purpose", """<p>This website provides information about kR4N30 games, their legal terms, and how to get support. It is a personal project with no commercial activity. The games are free and have no advertising or purchases. If that changes, we will add the relevant tax details to this notice.</p>"""),
             ("Intellectual property", """<p>The text, logos (including the VANDALZ logo), and designs on this website belong to kR4N30 unless otherwise specified. Reproduction requires permission. The Inter font is used under the SIL Open Font License.</p>"""),
             ("Liability", """<p>We aim to keep the information accurate and up to date. We are not responsible for occasional errors or for content on linked external websites.</p>"""),
-            ("Privacy and cookies", """<p>This website uses no cookies or analytics. Each game explains how it handles privacy in its own policy, such as the <a href="/vandalz/privacidad/">VANDALZ privacy policy</a>.</p>"""),
+            ("Privacy and cookies", f"""<p>This website only uses analytics cookies <strong>if you accept them</strong> in the notice shown on your first visit. If you reject them, or until you choose, none are set. You can <a href="/aviso-legal/#s5" data-cookie-settings>change your choice</a> at any time from «Cookies» at the bottom of every page, or delete them in your browser.</p>
+<div class="table-scroll"><table>
+<tr><th>Cookie</th><th>Set by</th><th>Purpose</th><th>Duration</th></tr>
+<tr><td><code>_ga</code></td><td>Google Analytics</td><td>Tell visitors apart without identifying them, to count visits</td><td>2 years</td></tr>
+<tr><td><code>_ga_W7XNDQYQ3J</code></td><td>Google Analytics</td><td>Keep the state of the visit</td><td>2 years</td></tr>
+</table></div>
+<p>They tell us which pages are visited, from what kind of device and browser, and from which country or approximate city. We do not know who you are. We use Google Analytics through <strong>Firebase</strong> (Google Ireland Ltd. and Google LLC), which processes the data on our behalf and may do so outside the European Economic Area, for example in the United States, under the EU‑US Data Privacy Framework. Visit data is kept for up to 14 months. The legal basis is your consent (art. 22.2 LSSI and art. 6.1.a GDPR), which you can withdraw at any time. You can exercise your rights by writing to {email} and complain to the Spanish Data Protection Agency (<a href="https://www.aepd.es">AEPD</a>).</p>
+<p>Your choice is stored in your browser (<code>kr4n30-cookies</code>, local storage) so we do not ask again. It is needed for the notice to work and is not used to track you. The website is hosted on GitHub Pages; GitHub may log your IP address for security purposes under its <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a>.</p>
+<p>Each game explains how it handles privacy in its own policy, such as the <a href="/vandalz/privacidad/">VANDALZ privacy policy</a>.</p>"""),
             ("Governing law", "<p>Spanish law applies.</p>"),
         ],
     )

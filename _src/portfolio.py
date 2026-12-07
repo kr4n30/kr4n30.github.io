@@ -41,6 +41,7 @@ def render_page(page, card, nav, catalog, lang):
             (*FOOTER_PATHS, "/contacto/"), (*copy["footer"], copy["contact"])
         )
     ]
+    footer.append(f'<a href="{prefix}/aviso-legal/#s5" data-cookie-settings>Cookies</a>')
     return page.substitute(
         {key: escape(value) for key, value in copy.items() if isinstance(value, str)},
         lang=lang,
