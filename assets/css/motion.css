@@ -1,0 +1,13 @@
+/* Animaciones de entrada y flotación. JS añade .is-visible y mueve las tarjetas con el ratón. */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: var(--delay, 0s); }
+.reveal.is-visible { opacity: 1; transform: none; }
+.no-js .reveal { opacity: 1; transform: none; }
+
+.float { animation: bob 7s ease-in-out infinite; animation-delay: var(--bob-delay, 0s); rotate: var(--r0, 0deg); }
+@keyframes bob { 50% { translate: 0 -14px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
