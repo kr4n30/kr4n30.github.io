@@ -27,7 +27,11 @@ OUT = ROOT / "assets/icons/fa-pro.svg"
 
 # Iconos que usa la web: estilo -> nombres tal y como aparecen en el sprite.
 ICONS = {
-    "solid": ("train", "spray-can", "cloud-sun", "palette", "marker", "arrows-rotate", "rotate"),
+    "solid": (
+        "train", "spray-can", "cloud-sun", "palette", "marker", "arrows-rotate", "rotate",
+        "arrow-right", "circle-check", "clock", "trophy", "shield-halved", "file-lines",
+        "lightbulb", "camera", "map-location-dot", "wand-magic-sparkles",
+    ),
     "regular": ("envelope",),
     "brands": ("github",),
 }
