@@ -81,7 +81,7 @@ def page(path, title, description, subtitle, icon, inner, robots="", lang="es"):
 </head>
 <body>
 <a class="skip" href="#contenido">{skip}</a>
-<div class="bg" aria-hidden="true"><canvas data-starfield></canvas></div>
+<div class="bg" aria-hidden="true"></div>
 <header class="site-header"><div class="wrap">
   <a class="logo" href="{prefix}/" aria-label="kR4N30, inicio"><img src="/assets/logo.webp" alt="kR4N30" width="107" height="29"></a>
   <nav class="nav" id="nav" aria-label="{nav_label}">

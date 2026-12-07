@@ -1,3 +1,15 @@
+.vandalz-landing h1,
+.vandalz-landing main h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: .01em;
+  text-wrap: balance;
+}
+
+.vandalz-landing #escenarios-proximos {
+  color: var(--accent);
+}
+
 .vandalz-landing main section[id] {
   scroll-margin-top: 6rem;
 }
@@ -6,8 +18,8 @@
   margin-top: 0;
   padding: clamp(2.5rem, 8vw, 5rem) 1rem clamp(2rem, 6vw, 3.75rem);
   background:
-    linear-gradient(180deg, rgba(9, 13, 19, .45), #090d13 88%),
-    #090d13 url("/vandalz/img/cocheras_metro.webp") center top / cover no-repeat;
+    linear-gradient(180deg, rgba(9, 13, 19, .45), var(--bg) 88%),
+    var(--bg) url("/vandalz/img/cocheras_metro.webp") center top / cover no-repeat;
 }
 
 .vandalz-landing .hero .logo {
@@ -25,7 +37,8 @@
   align-items: center;
   justify-content: center;
   gap: .5rem;
-  color: #c3d6e8;
+  color: var(--accent);
+  font-weight: 600;
   font-size: .9rem;
 }
 
@@ -57,7 +70,7 @@
 
 .scene-previews h3,
 .vandalz-landing .cap h4 {
-  color: var(--primary);
+  color: var(--focus);
 }
 
 .scene-previews .scene-gallery,
@@ -143,7 +156,7 @@
 }
 
 .future-ideas h3 {
-  color: var(--primary);
+  color: var(--focus);
 }
 
 @media (max-width: 760px) {

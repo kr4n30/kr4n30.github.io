@@ -13,14 +13,14 @@ Portfolio de diseño, programación y apps de kR4N30.
 
 Las páginas legales (todas menos las portadas y la privacidad vigente) se generan con `python3 _src/legal.py`; los datos del titular están al principio de ese archivo. Los textos son plantillas orientativas, no asesoría legal.
 
-Estilo: tema «Metro nocturno» de la app VANDALZ (fuente Inter, SIL OFL 1.1, ver assets/fonts/LICENCIA-Inter.txt). El logo de la cabecera es `assets/logo.webp` (el wordmark de kR4N30).
+Estilo: tema «Metro nocturno» de VANDALZ, con Anton para titulares e Inter para texto. Ambas fuentes se sirven localmente y sus licencias SIL OFL 1.1 están en `assets/fonts/`. El logo de la cabecera es `assets/logo.webp` (el wordmark de kR4N30).
 
 ## Estructura del sitio
 
 - `assets/css/main.css` importa el sistema modular por capas: `tokens` (colores y medidas), `base`, `layout` (cabecera, fondo y pie), `components` (botones, tarjetas y chips), `gallery` (galería y visor), `hero`, `doc` (páginas legales) y `motion`.
-- `assets/js/main.js` (módulo ES) arranca `assets/js/modules/`: `starfield` (fondo de estrellas), `typewriter` (titular que se escribe), `reveal` (aparición al hacer scroll), `header` (cabecera y menú móvil), `parallax` y `lightbox` (ver capturas en grande). Todo respeta «reducir movimiento».
-- La portada y las páginas legales usan el sistema modular. Las páginas de VANDALZ (`vandalz/index.html` y `en/vandalz/index.html`) conservan `assets/style.css` y `vandalz/landing.css` con su fondo de cocheras.
-- Las páginas nuevas necesitan `<script type="module" src="/assets/js/main.js"></script>` en el `<head>`, el bloque `<div class="bg" aria-hidden="true"><canvas data-starfield></canvas></div>` y `<script src="/assets/consent.js" defer></script>` antes de `</body>`.
+- `assets/js/main.js` (módulo ES) arranca `assets/js/modules/`: `typewriter` (titular que se escribe), `reveal` (aparición al hacer scroll), `header` (cabecera y menú móvil), `parallax` y `lightbox` (ver capturas en grande). Todo respeta «reducir movimiento».
+- La portada y las páginas legales usan el sistema modular. Las páginas de VANDALZ (`vandalz/index.html` y `en/vandalz/index.html`) usan `assets/style.css` y `vandalz/landing.css` con su fondo de cocheras. Ambas bases CSS importan los mismos tokens de `assets/css/tokens.css`.
+- Las páginas nuevas necesitan `<script type="module" src="/assets/js/main.js"></script>` en el `<head>`, el bloque `<div class="bg" aria-hidden="true"></div>` y `<script src="/assets/consent.js" defer></script>` antes de `</body>`.
 
 ## Cookies y analítica
 

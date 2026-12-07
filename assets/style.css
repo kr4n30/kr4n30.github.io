@@ -1,19 +1,15 @@
 /* Tema «Metro nocturno» — mismo sistema visual que la app VANDALZ (scripts/ui/metro_theme.gd) */
-@font-face{font-family:Inter;src:url(/assets/fonts/Inter-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Inter;src:url(/assets/fonts/Inter-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:Inter;src:url(/assets/fonts/Inter-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@import url("css/tokens.css");
 
 :root{
-  --background:#090D13;--surface:#171D26;--card:#1D2025;
-  --outline:#85909E;--primary:#174BE2;--primary-pressed:#1137A9;--focus:#91C1FF;
-  --on-surface:#F7F9FC;--on-surface-variant:#D0D8E3;--muted:#A7B0BC;
-  --glass-tint:rgba(14,17,23,.62);--glass-edge:rgba(74,81,96,.62);
+  --background:var(--bg);--card:#1D2025;
+  --outline:#85909E;
+  --on-surface:var(--text);--on-surface-variant:var(--text-2);
   --chip:rgba(11,13,17,.65);--chip-pressed:rgba(255,255,255,.2);--hairline:rgba(255,255,255,.14);
-  --r-card:20px;--r-panel:28px;--r-pill:999px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,sans-serif;background:var(--background);color:var(--on-surface);line-height:1.6;min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+body{font-family:var(--font);background:var(--background);color:var(--on-surface);line-height:1.6;min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
 /* Fondo fijo: vagón de metro de la app con velo oscuro */
 body::before{content:"";position:fixed;inset:0;z-index:-2;background:url(/assets/bg-metro.webp) center/cover no-repeat}
 body::after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 20%,rgba(9,13,19,.55),rgba(9,13,19,.92) 70%),linear-gradient(rgba(9,13,19,.35),var(--background) 95%)}
@@ -46,7 +42,7 @@ img{max-width:100%;display:block}
 
 main{flex:1;padding:24px 0 64px}
 section{margin-top:56px}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--focus)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
 h1{font-size:clamp(2.1rem,5.5vw,3.4rem);line-height:1.08;font-weight:700;letter-spacing:-.02em}
 h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:700;letter-spacing:-.01em;margin-bottom:6px}
 h3{font-size:1.12rem;font-weight:600}
@@ -104,7 +100,7 @@ a.card:hover{text-decoration:none;border-color:var(--primary);transform:translat
 .doc table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:.92rem}
 .doc th,.doc td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--hairline);color:var(--on-surface-variant);vertical-align:top}
 .doc th{color:var(--on-surface);font-weight:600}
-.note{border-left:3px solid var(--primary);padding:10px 16px;background:rgba(23,75,226,.12);border-radius:0 12px 12px 0}
+.note{border-left:3px solid var(--primary);padding:10px 16px;background:rgba(var(--primary-rgb),.12);border-radius:0 12px 12px 0}
 .doc .note{margin:14px 0}
 .note.warn{border-left-color:#E0428A;background:rgba(224,66,138,.12)}
 .doc ol{padding-left:22px}
