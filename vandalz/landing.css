@@ -153,88 +153,71 @@
 }
 
 .vandalz-header {
-  padding-block: .65rem;
+  padding-block: .4rem;
+  background: rgba(9, 13, 19, .94);
+  border-bottom: 1px solid rgba(140, 201, 255, .18);
+  backdrop-filter: blur(12px);
 }
 
 .vandalz-header .vandalz-nav {
   display: grid;
   width: 100%;
-  grid-template-columns: 1fr auto auto 1fr;
+  grid-template-columns: minmax(0, 1fr) auto auto minmax(0, 1fr);
+  gap: clamp(.35rem, 3vw, 2rem);
   align-items: center;
-  gap: .35rem;
-  padding: .3rem;
-  border: 1px solid rgba(123, 184, 255, .26);
-  border-radius: 16px;
-  background: rgba(12, 21, 33, .92);
-  backdrop-filter: blur(16px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, .32);
 }
 
 .vandalz-nav a {
-  display: flex;
+  display: inline-flex;
   min-height: 44px;
   align-items: center;
   justify-content: center;
-  gap: .5rem;
-  padding: .3rem .85rem;
-  border-radius: 11px;
+  gap: .4rem;
   color: #dceaff;
-  font-size: .88rem;
+  font-size: clamp(.8rem, 2.8vw, .95rem);
   font-weight: 600;
-  line-height: 1.15;
+  white-space: nowrap;
   text-decoration: none;
 }
 
 .vandalz-nav a:hover,
 .vandalz-nav a:focus-visible {
-  background: #192e47;
-  color: #fff;
+  color: #8cc9ff;
+  text-decoration: underline;
+  text-underline-offset: .35em;
 }
 
 .vandalz-nav a:focus-visible {
   outline: 2px solid #8cc9ff;
-  outline-offset: -2px;
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 .vandalz-nav svg {
-  width: 18px;
-  height: 18px;
-  flex: none;
-  color: #8cc9ff;
+  display: none;
 }
 
 .vandalz-nav .vandalz-nav-apps {
   justify-self: start;
 }
 
-.vandalz-nav .vandalz-nav-section {
-  background: #132337;
-}
-
 .vandalz-nav .vandalz-nav-language {
   justify-self: end;
+  color: #8cc9ff;
+}
+
+@media (min-width: 521px) {
+  .vandalz-nav-apps svg,
+  .vandalz-nav-language svg {
+    display: block;
+    width: 16px;
+    height: 16px;
+    color: #8cc9ff;
+  }
 }
 
 @media (max-width: 520px) {
   .vandalz-header .wrap {
-    padding-inline: 12px;
-  }
-
-  .vandalz-header .vandalz-nav {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: .2rem;
-  }
-
-  .vandalz-nav a,
-  .vandalz-nav .vandalz-nav-apps,
-  .vandalz-nav .vandalz-nav-language {
-    justify-self: stretch;
-  }
-
-  .vandalz-nav a {
-    flex-direction: column;
-    gap: .25rem;
-    padding-inline: .1rem;
-    font-size: .72rem;
+    padding-inline: 14px;
   }
 }
