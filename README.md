@@ -20,10 +20,10 @@ Estilo: tema «Metro nocturno» de VANDALZ, con Anton para titulares e Inter par
 Los iconos son SVG: el sitio no carga ninguna fuente de iconos ni pide recursos a terceros para pintarlos.
 
 - `assets/icons/fa-pro.svg` es un sprite local con un subconjunto de **Font Awesome Pro 6.4.2** (copyright Fonticons, Inc.). Solo contiene los iconos que usa la web; se enlaza así: `<svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fa-pro.svg#train"></use></svg>`.
+- `_src/icons.py` regenera ese sprite: descarga del repositorio solo los iconos de la lista `ICONS`, los cachea en `_src/.cache/` (ignorada por git) y escribe el SVG final. `python3 _src/icons.py --check` valida las referencias del HTML y `python3 _src/icons.py --search train` busca nombres disponibles. Para añadir un icono, añade su nombre a `ICONS` y ejecuta el script.
 - `assets/css/icons.css` define `.icon` (1em, `currentColor`) en la capa `icons`; las reglas de cada componente (capas superiores) deciden el tamaño final. Cualquier página con iconos necesita `<link rel="stylesheet" href="/assets/css/icons.css">`.
 - El sprite requiere una licencia de Font Awesome Pro para este sitio. Condiciones en `assets/icons/LICENSE.txt`: no redistribuir el archivo por separado.
-- Todas las páginas cargan además la hoja de referencia del repositorio de Font Awesome Pro (`https://amplifiedhq.github.io/fa-pro/css/all.css`) justo después de `icons.css`. No es necesaria para pintar los iconos del sprite: si se quita esa línea, todo sigue funcionando y la página carga bastante menos (son ~650 KB de CSS).
-- Para añadir un icono: extrae el `<symbol>` del paquete Pro (styles `solid`, `regular` o `brands`) y pégalo en el sprite con un `id` nuevo. No añadas `fill` ni `stroke` en los `<path>`: heredan `currentColor`.
+- Todas las páginas cargan además la hoja de referencia del repositorio de Font Awesome Pro (`https://amplifiedhq.github.io/fa-pro/css/all.css`) con `media="print"` y `onload`, así que no bloquea el renderizado. No es necesaria para pintar los iconos: si se quita esa línea, todo sigue funcionando y se ahorran ~650 KB de CSS.
 - Los iconos que no son de Font Awesome (menú, flechas, boquillas, etc.) siguen siendo SVG dibujados a mano.
 
 ## Estructura del sitio
