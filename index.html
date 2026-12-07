@@ -3,51 +3,56 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>kR4N30 — Apps</title>
-<meta name="description" content="Apps Android de kR4N30 en Google Play.">
+<title>KR4N30 — Portfolio de diseño y programación</title>
+<meta name="description" content="Portfolio de KR4N30. Diseño gráfico, programación y apps para Android. Descubre VANDALZ y mis proyectos.">
 <meta name="theme-color" content="#090D13">
 <link rel="icon" href="/vandalz/img/icon.webp">
 <link rel="preload" href="/assets/fonts/Inter-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/portfolio.css">
 <link rel="canonical" href="https://kr4n30.github.io/">
 <link rel="alternate" hreflang="es" href="https://kr4n30.github.io/">
 <link rel="alternate" hreflang="en" href="https://kr4n30.github.io/en/">
 <link rel="alternate" hreflang="x-default" href="https://kr4n30.github.io/">
 </head>
-<body>
+<body class="portfolio">
 <header class="top"><div class="wrap">
   <a class="brand" href="/">kR4N<b>30</b></a>
-  <nav><a class="btn sm" href="#apps">Apps</a><a class="btn sm" href="mailto:kr4n30@gmail.com">Contacto</a><a class="btn sm language-link" href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a class="btn sm" href="#apps">Proyectos</a><a class="btn sm" href="/contacto/">Contacto</a><a class="btn sm language-link" href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></header>
 
-<main><div class="wrap">
-  <section class="hero" style="margin-top:0">
-    <span class="eyebrow">Apps Android</span>
-    <h1 style="margin-top:10px">Apps de kR4N30</h1>
-    <p class="sub">Apps para Android hechas con cariño, pensadas para móvil y tablet.</p>
-  </section>
-
-  <section id="apps">
-    <div class="glass panel">
-      <div class="head">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></svg>
-        <div><h2>Mis apps</h2><p class="sub">Elige una app para ver más.</p></div>
-      </div>
-
-      <a class="card selected" href="/vandalz/" style="display:block">
-        <img src="/vandalz/img/cocheras_metro.webp" alt="Tren de metro en unas cocheras, escenario de VANDALZ" width="1142" height="376">
-        <div class="app" style="padding:18px 20px">
-          <img class="icon" src="/vandalz/img/icon.webp" alt="" width="96" height="96">
-          <div>
-            <h3 style="font-size:1.35rem">VANDALZ</h3>
-            <div class="meta"><span class="chip blue">Próximamente en Google Play</span><span class="chip">Arte y diseño</span></div>
-            <p class="muted">Pinta graffiti con spray realista sobre trenes y escenarios en 3D.</p>
-          </div>
-        </div>
-      </a>
+<main class="wrap">
+  <section class="portfolio-intro" aria-labelledby="portfolio-title">
+    <h1 id="portfolio-title">Portfolio de diseño<br> y programación</h1>
+    <p class="sub">Soy KR4N30. Aquí reúno mis diseños gráficos, programas y apps para Android.</p>
+    <div class="actions">
+      <a class="btn primary" href="#apps">Ver proyectos</a>
+      <a class="btn" href="/contacto/">Contacto</a>
     </div>
   </section>
-</div></main>
+
+  <section id="apps" aria-labelledby="projects-title">
+    <h2 id="projects-title">Proyectos destacados</h2>
+    <a class="card portfolio-project" href="/vandalz/">
+      <img class="portfolio-cover" src="/vandalz/img/cocheras_metro.webp" alt="Tren de metro en las cocheras de VANDALZ" width="1142" height="376">
+      <div class="portfolio-project-copy">
+        <span class="eyebrow">Juego para Android</span>
+        <h3>VANDALZ</h3>
+        <p>Simulador de graffiti para pintar con spray sobre trenes, muros y escenarios en 3D.</p>
+        <span class="portfolio-project-link">Ver proyecto <span aria-hidden="true">→</span></span>
+      </div>
+    </a>
+  </section>
+
+  <section aria-labelledby="work-title">
+    <h2 id="work-title">Áreas de trabajo</h2>
+    <ul class="portfolio-areas">
+      <li><h3>Diseño gráfico</h3><p>Identidad visual, logotipos y piezas gráficas.</p></li>
+      <li><h3>Programación</h3><p>Programas, utilidades y automatizaciones.</p></li>
+      <li><h3>Apps y juegos</h3><p>Aplicaciones y juegos para Android.</p></li>
+    </ul>
+  </section>
+</main>
 
 <footer><div class="wrap">
   <span>© 2026 kR4N30</span>
