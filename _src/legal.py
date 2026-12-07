@@ -2,7 +2,7 @@
 
 Uso, desde la raíz del repositorio:  python3 _src/legal.py
 Los datos del titular y los textos se cambian aquí; después se vuelve a generar.
-Las portadas (/ y /vandalz/) se editan a mano.
+La portada del portfolio se genera con _src/portfolio.py. La de VANDALZ se edita a mano.
 """
 from pathlib import Path
 

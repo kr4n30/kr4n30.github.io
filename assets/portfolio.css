@@ -22,6 +22,7 @@
   aspect-ratio: auto;
   object-fit: cover;
 }
+.portfolio-project + .portfolio-project { margin-top: 16px; }
 .portfolio-project-copy { padding: clamp(18px, 4vw, 36px); align-self: center; }
 .portfolio-project-copy h3 { font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.15; margin: 5px 0 10px; }
 .portfolio-project-copy p, .portfolio-areas p { color: var(--on-surface-variant); }
