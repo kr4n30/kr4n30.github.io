@@ -34,7 +34,9 @@
         "Normas",
         "Eliminar cuenta",
         "Aviso legal"
-      ]
+      ],
+      "menu": "Menú",
+      "navigation": "Navegación principal"
     },
     "en": {
       "title": "KR4N30 — Design and development portfolio",
@@ -70,7 +72,9 @@
         "Community rules",
         "Delete account",
         "Legal notice"
-      ]
+      ],
+      "menu": "Menu",
+      "navigation": "Main navigation"
     }
   },
   "projects": [

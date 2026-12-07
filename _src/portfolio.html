@@ -17,10 +17,22 @@
 <link rel="alternate" hreflang="x-default" href="https://kr4n30.github.io/">
 </head>
 <body class="portfolio">
-<header class="top"><div class="wrap">
-  <a class="brand" href="${prefix}/">kR4N<b>30</b></a>
-  <nav><a class="btn sm" href="#apps">${projects}</a><a class="btn sm" href="${prefix}/contacto/">${contact}</a><a class="btn sm language-link" href="${other_home}" hreflang="${other_lang}" lang="${other_lang}">${other_label}</a></nav>
-</div></header>
+<header class="top portfolio-header">
+  <div class="wrap">
+    <div class="portfolio-navbar">
+      <a class="brand" href="${prefix}/">kR4N<b>30</b></a>
+      <nav class="portfolio-desktop-nav" aria-label="${navigation}">
+        ${nav_links}
+      </nav>
+      <details class="portfolio-menu" id="portfolio-menu">
+        <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>${menu}</summary>
+        <nav aria-label="${navigation}">
+          ${nav_links}
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
 
 <main class="wrap">
   <section class="portfolio-intro" aria-labelledby="portfolio-title">
@@ -32,7 +44,7 @@
     </div>
   </section>
 
-  <section id="apps" aria-labelledby="projects-title">
+  <section id="apps" tabindex="-1" aria-labelledby="projects-title">
     <h2 id="projects-title">${featured}</h2>
 ${cards}
   </section>
@@ -49,5 +61,6 @@ ${areas}
   <span>© 2026 kR4N30</span>
   <span>${footer}</span>
 </div></footer>
+<script src="/assets/portfolio-menu.js" defer></script>
 </body>
 </html>

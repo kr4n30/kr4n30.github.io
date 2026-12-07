@@ -16,7 +16,7 @@ FOOTER_PATHS = (
 )
 
 
-def render_page(page, card, catalog, lang):
+def render_page(page, card, nav, catalog, lang):
     copy = catalog["copy"][lang]
     prefix = "/en" if lang == "en" else ""
     other_lang, other_home, other_label = (
@@ -48,6 +48,14 @@ def render_page(page, card, catalog, lang):
         other_lang=other_lang,
         other_home=other_home,
         other_label=other_label,
+        nav_links=nav.substitute(
+            projects=escape(copy["projects"]),
+            contact=escape(copy["contact"]),
+            prefix=prefix,
+            other_home=other_home,
+            other_lang=other_lang,
+            other_label=other_label,
+        ),
         heading="<br> ".join(map(escape, copy["heading"])),
         cards="\n".join(cards),
         areas="\n".join(areas),
@@ -59,9 +67,10 @@ def main():
     catalog = json.loads((SOURCE / "portfolio.json").read_text(encoding="utf-8"))
     page = Template((SOURCE / "portfolio.html").read_text(encoding="utf-8"))
     card = Template((SOURCE / "portfolio-card.html").read_text(encoding="utf-8").rstrip("\n"))
+    nav = Template((SOURCE / "portfolio-nav.html").read_text(encoding="utf-8").rstrip("\n"))
     pages = {
-        ROOT / "index.html": render_page(page, card, catalog, "es"),
-        ROOT / "en" / "index.html": render_page(page, card, catalog, "en"),
+        ROOT / "index.html": render_page(page, card, nav, catalog, "es"),
+        ROOT / "en" / "index.html": render_page(page, card, nav, catalog, "en"),
     }
     for path, content in pages.items():
         path.parent.mkdir(parents=True, exist_ok=True)
