@@ -11,15 +11,7 @@
 .btn.sm { padding: 9px 16px; font-size: .88rem; }
 .actions { display: flex; flex-wrap: wrap; gap: 14px; }
 
-.icon-btn { display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: var(--r-sm); color: var(--text-2); background: none; border: 1px solid transparent; cursor: pointer; transition: color .2s, background .2s, border-color .2s, transform .2s var(--ease); }
-.icon-btn:hover { color: var(--text); background: rgba(var(--primary-rgb), .12); border-color: var(--line); transform: translateY(-2px); }
-.icon-btn svg { width: 20px; height: 20px; }
 .socials { display: flex; gap: 8px; }
-.menu-btn { display: none; }
-@media (max-width: 820px) {
-  .menu-btn { display: inline-grid; }
-  .icon-btn.hide-sm { display: none; }
-}
 
 .glass { background: var(--glass-tint); border: 1px solid var(--glass-edge); border-radius: var(--r-panel);
   backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2); }
