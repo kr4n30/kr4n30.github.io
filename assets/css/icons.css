@@ -1,0 +1,15 @@
+/* Iconos SVG del sitio.
+   Sprite local con un subconjunto de Font Awesome Pro 6.4.2.
+   Licencia y condiciones: /assets/icons/LICENSE.txt
+   Va en la capa «icons» (debajo de layout y components) para que las reglas
+   de cada componente sigan decidiendo el tamaño; aquí solo hay un tamaño base. */
+@layer icons {
+  .icon {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    flex: none;
+    fill: currentColor;
+    vertical-align: -0.125em;
+  }
+}

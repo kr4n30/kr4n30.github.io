@@ -18,6 +18,7 @@ UPDATED = "7 de diciembre de 2026"
 MIN_AGE = 14  # edad mínima para crear una cuenta (consentimiento digital en España, art. 7 LOPDGDD)
 # -----------------------------------------------------------------------------
 
+SPRITE_ICONS = {"mail": "envelope"}
 ICONS = {
     "shield": '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>',
     "doc": '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
@@ -62,6 +63,16 @@ def page(path, title, description, subtitle, icon, inner, robots="", lang="es"):
         back, nav, foot, inner = (
             fragment.replace('href="/', 'href="/en/') for fragment in (back, nav, foot, inner)
         )
+    if icon in SPRITE_ICONS:
+        icon_svg = (
+            '<svg class="icon" aria-hidden="true" focusable="false">'
+            f'<use href="/assets/icons/fa-pro.svg#{SPRITE_ICONS[icon]}"></use></svg>'
+        )
+    else:
+        icon_svg = (
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" '
+            f'stroke-linecap="round" stroke-linejoin="round">{ICONS[icon]}</svg>'
+        )
     skip = "Skip to content" if english else "Saltar al contenido"
     menu_label = "Menu" if english else "Menú"
     nav_label = "Main navigation" if english else "Navegación principal"
@@ -76,6 +87,9 @@ def page(path, title, description, subtitle, icon, inner, robots="", lang="es"):
 <link rel="icon" href="/vandalz/img/icon.webp">
 <link rel="preload" href="/assets/fonts/Inter-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="/assets/css/icons.css">
+<!-- Font Awesome Pro 6.4.2 — referencia: https://github.com/amplifiedhq/fa-pro -->
+<link rel="stylesheet" href="https://amplifiedhq.github.io/fa-pro/css/all.css">
 {metadata}
 <script type="module" src="/assets/js/main.js"></script>
 </head>
@@ -97,7 +111,7 @@ def page(path, title, description, subtitle, icon, inner, robots="", lang="es"):
 <main id="contenido"><div class="wrap narrow">
   <article class="glass doc reveal">
     <div class="head">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{ICONS[icon]}</svg>
+      {icon_svg}
       <div><h1 style="font-size:clamp(1.6rem,4vw,2.2rem)">{title.split(" — ")[-1]}</h1><p class="sub">{subtitle}</p></div>
     </div>
 {inner}

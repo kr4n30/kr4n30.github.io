@@ -1,0 +1,21 @@
+Font Awesome Pro 6.4.2
+=====================
+
+`fa-pro.svg` contiene únicamente los iconos que usa este sitio, extraídos de
+Font Awesome Pro 6.4.2.
+
+Copyright © Fonticons, Inc.
+Licencia comercial: https://fontawesome.com/license
+
+Este archivo se usa en kr4n30.github.io con una licencia de Font Awesome Pro.
+No redistribuyas el sprite por separado ni lo reutilices en otros proyectos:
+cada sitio necesita su propia licencia.
+
+Iconos incluidos
+----------------
+- solid: train, spray-can, cloud-sun, palette, marker, arrows-rotate, rotate
+- regular: envelope
+- brands: github
+
+Los logotipos de marcas (GitHub) son marcas de sus propietarios y solo se usan
+para identificar el servicio correspondiente.

@@ -15,6 +15,17 @@ Las páginas legales (todas menos las portadas y la privacidad vigente) se gener
 
 Estilo: tema «Metro nocturno» de VANDALZ, con Anton para titulares e Inter para texto. Ambas fuentes se sirven localmente y sus licencias SIL OFL 1.1 están en `assets/fonts/`. El logo de la cabecera es `assets/logo.webp` (el wordmark de kR4N30).
 
+## Iconos
+
+Los iconos son SVG: el sitio no carga ninguna fuente de iconos ni pide recursos a terceros para pintarlos.
+
+- `assets/icons/fa-pro.svg` es un sprite local con un subconjunto de **Font Awesome Pro 6.4.2** (copyright Fonticons, Inc.). Solo contiene los iconos que usa la web; se enlaza así: `<svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fa-pro.svg#train"></use></svg>`.
+- `assets/css/icons.css` define `.icon` (1em, `currentColor`) en la capa `icons`; las reglas de cada componente (capas superiores) deciden el tamaño final. Cualquier página con iconos necesita `<link rel="stylesheet" href="/assets/css/icons.css">`.
+- El sprite requiere una licencia de Font Awesome Pro para este sitio. Condiciones en `assets/icons/LICENSE.txt`: no redistribuir el archivo por separado.
+- Todas las páginas cargan además la hoja de referencia del repositorio de Font Awesome Pro (`https://amplifiedhq.github.io/fa-pro/css/all.css`) justo después de `icons.css`. No es necesaria para pintar los iconos del sprite: si se quita esa línea, todo sigue funcionando y la página carga bastante menos (son ~650 KB de CSS).
+- Para añadir un icono: extrae el `<symbol>` del paquete Pro (styles `solid`, `regular` o `brands`) y pégalo en el sprite con un `id` nuevo. No añadas `fill` ni `stroke` en los `<path>`: heredan `currentColor`.
+- Los iconos que no son de Font Awesome (menú, flechas, boquillas, etc.) siguen siendo SVG dibujados a mano.
+
 ## Estructura del sitio
 
 - `assets/css/main.css` importa el sistema modular por capas: `tokens` (colores y medidas), `base`, `layout` (cabecera, fondo y pie), `components` (botones, tarjetas y chips), `gallery` (galería y visor), `hero`, `doc` (páginas legales) y `motion`.

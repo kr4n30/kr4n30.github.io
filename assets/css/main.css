@@ -1,5 +1,5 @@
 /* Punto de entrada: cada módulo va en su propia capa, de menos a más específica. */
-@layer tokens, base, layout, header, components, gallery, hero, doc, motion;
+@layer tokens, base, icons, layout, header, components, gallery, hero, doc, motion;
 @import url("tokens.css") layer(tokens);
 @import url("base.css") layer(base);
 @import url("layout.css") layer(layout);
