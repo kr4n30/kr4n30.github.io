@@ -147,3 +147,17 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.future-ideas {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.future-ideas h3 {
+  color: var(--primary);
+}
+
+@media (max-width: 760px) {
+  .future-ideas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
