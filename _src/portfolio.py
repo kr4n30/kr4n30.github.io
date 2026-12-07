@@ -60,7 +60,7 @@ def render_page(page, card, nav, catalog, lang):
         heading="<br> ".join(map(escape, copy["heading"])),
         cards="\n".join(cards),
         areas="\n".join(areas),
-        footer=" · ".join(footer),
+        footer="\n    ".join(footer),
     )
 
 

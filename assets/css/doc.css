@@ -10,18 +10,19 @@
 .doc ul, .doc ol { padding-left: 22px; margin-bottom: 12px; }
 .doc li { margin-bottom: 6px; }
 .doc li::marker { color: var(--violet-2); }
-.doc a { text-decoration: underline; text-decoration-color: rgba(167, 139, 250, .4); text-underline-offset: 3px; }
+.doc a { text-decoration: underline; text-decoration-color: rgba(145, 193, 255, .4); text-underline-offset: 3px; }
 .doc a:hover { text-decoration-color: currentColor; }
 .doc .btn { text-decoration: none; }
 .doc table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: .93rem; }
 .doc th, .doc td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line); color: var(--text-2); }
-.doc th { color: var(--text); font-weight: 600; background: rgba(139, 92, 246, .06); }
+.doc th { color: var(--text); font-weight: 600; background: rgba(6, 62, 222, .06); }
 .table-scroll { overflow-x: auto; }
-.toc { background: rgba(12, 11, 22, .5); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 22px; margin: 22px 0 8px; }
+.toc { background: rgba(9, 13, 19, .5); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 22px; margin: 22px 0 8px; }
 .toc strong { font-family: var(--mono); font-size: .82rem; color: var(--violet-2); font-weight: 400; letter-spacing: .04em; }
 .toc ol { margin: 10px 0 0; columns: 2; column-gap: 32px; }
 .toc a { text-decoration: none; }
-.note { border-left: 3px solid var(--violet); padding: 12px 18px; margin: 16px 0; background: rgba(139, 92, 246, .1); border-radius: 0 12px 12px 0; }
+.note { border-left: 3px solid var(--violet); padding: 12px 18px; margin: 16px 0; background: rgba(6, 62, 222, .1); border-radius: 0 12px 12px 0; }
 .note.warn { border-left-color: var(--spray); background: rgba(224, 66, 138, .1); }
 .muted { color: var(--muted); }
+.doc code { font-family: var(--mono); font-size: .88em; background: rgba(145, 193, 255, .1); padding: 1px 6px; border-radius: 6px; }
 @media (max-width: 640px) { .toc ol { columns: 1; } }

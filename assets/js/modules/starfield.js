@@ -1,5 +1,5 @@
 // Fondo de estrellas violetas que parpadean y suben muy despacio (canvas 2D).
-const COLORS = ["167,139,250", "139,92,246", "196,181,253", "145,193,255"];
+const COLORS = ["145,193,255", "6,62,222", "205,227,255", "255,255,255"];
 
 export function initStarfield(canvas, reduced) {
   if (!canvas) return;

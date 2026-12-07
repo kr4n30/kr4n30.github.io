@@ -6,11 +6,11 @@
   font-size: clamp(2.4rem, 7vw, 5.3rem);
   letter-spacing: -.055em;
 }
-.portfolio-intro .sub { margin: 18px 0 24px; max-width: 35rem; }
+.portfolio-intro .sub { margin: 18px 0 24px; max-width: 35rem; font-size: clamp(1.05rem, 1.6vw, 1.2rem); }
 .portfolio-intro .actions { justify-content: flex-start; }
 .portfolio #apps { scroll-margin-top: 88px; }
 .portfolio main h2 { margin-bottom: 16px; }
-.portfolio-project {
+.portfolio .portfolio-project {
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   background: var(--surface);
@@ -25,17 +25,18 @@
 .portfolio-project + .portfolio-project { margin-top: 16px; }
 .portfolio-project-copy { padding: clamp(18px, 4vw, 36px); align-self: center; }
 .portfolio-project-copy h3 { font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.15; margin: 5px 0 10px; }
-.portfolio-project-copy p, .portfolio-areas p { color: var(--on-surface-variant); }
-.portfolio-project-link { display: inline-block; margin-top: 16px; color: var(--focus); font-weight: 600; }
+.portfolio-project-copy p, .portfolio-areas p { color: var(--text-2); }
+.portfolio-project-link { display: inline-block; margin-top: 16px; color: var(--violet-2); font-weight: 600; }
 .portfolio-areas {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   gap: 12px;
   list-style: none;
+  padding: 0;
 }
 .portfolio-areas li {
-  border: 1px solid var(--hairline);
-  border-radius: var(--r-card);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r);
   background: var(--surface);
   padding: 18px 20px;
 }
@@ -45,32 +46,4 @@
   .portfolio-project { grid-template-columns: 1fr; }
   .portfolio-project .portfolio-cover { height: auto; min-height: 0; aspect-ratio: 16 / 9; }
   .portfolio #apps { scroll-margin-top: 114px; }
-}
-
-.portfolio-navbar {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  width: 100%;
-  padding: 8px clamp(12px, 3vw, 20px);
-}
-.portfolio-navbar .language-link { color: var(--focus); }
-.portfolio-menu { display: none; }
-.portfolio-menu summary { list-style: none; cursor: pointer; min-height: 44px; }
-.portfolio-menu summary::-webkit-details-marker { display: none; }
-.portfolio-menu nav {
-  position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
-  display: grid;
-  padding: 8px;
-  border-radius: var(--r-card);
-  background: var(--surface);
-}
-.portfolio-menu nav .btn { min-height: 44px; }
-@media (max-width: 640px) {
-  .portfolio-navbar .portfolio-desktop-nav { display: none; }
-  .portfolio-menu { display: block; }
 }

@@ -221,3 +221,9 @@
     padding-inline: 14px;
   }
 }
+
+.vandalz-nav-apps img {
+  display: block;
+  height: 26px;
+  width: auto;
+}

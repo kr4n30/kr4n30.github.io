@@ -36,6 +36,7 @@
         "Aviso legal"
       ],
       "menu": "Menú",
+      "skip": "Saltar al contenido",
       "navigation": "Navegación principal"
     },
     "en": {
@@ -74,6 +75,7 @@
         "Legal notice"
       ],
       "menu": "Menu",
+      "skip": "Skip to content",
       "navigation": "Main navigation"
     }
   },

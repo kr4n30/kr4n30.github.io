@@ -1,4 +1,4 @@
-"""Genera las páginas legales de kr4n30.github.io con el estilo de la web (assets/style.css).
+"""Genera las páginas legales de kr4n30.github.io con el estilo de la web (assets/css/main.css).
 
 Uso, desde la raíz del repositorio:  python3 _src/legal.py
 Los datos del titular y los textos se cambian aquí; después se vuelve a generar.
@@ -41,7 +41,6 @@ def page(path, title, description, subtitle, icon, inner, robots="", lang="es"):
     domain = "https://kr4n30.github.io"
     other_path = path if english else "/en" + path
     other_lang, label = ("es", "Español") if english else ("en", "English")
-    switch = f'<a class="btn sm language-link" href="{other_path}" hreflang="{other_lang}" lang="{other_lang}">{label}</a>'
     foot = FOOT
     if english:
         for original, translation in (
@@ -56,14 +55,18 @@ def page(path, title, description, subtitle, icon, inner, robots="", lang="es"):
         f'<link rel="alternate" hreflang="x-default" href="{domain}{path}">'
     )
     in_app = path.startswith("/vandalz/")
-    back = f'<a class="btn sm" href="/vandalz/">{BACK}VANDALZ</a>' if in_app else f'<a class="btn sm" href="/">{BACK}Apps</a>'
-    nav = '<a class="btn sm" href="/">Apps</a>' if in_app else '<a class="btn sm" href="/vandalz/">VANDALZ</a>'
+    back = f'<a href="/vandalz/">{BACK}VANDALZ</a>' if in_app else f'<a href="/">{BACK}Apps</a>'
+    nav = '<a href="/">Apps</a>' if in_app else '<a href="/vandalz/">VANDALZ</a>'
+    switch = f'<a class="language-link" href="{other_path}" hreflang="{other_lang}" lang="{other_lang}">{label}</a>'
     if english:
         back, nav, foot, inner = (
             fragment.replace('href="/', 'href="/en/') for fragment in (back, nav, foot, inner)
         )
+    skip = "Skip to content" if english else "Saltar al contenido"
+    menu_label = "Menu" if english else "Menú"
+    nav_label = "Main navigation" if english else "Navegación principal"
     html = f"""<!DOCTYPE html>
-<html lang="{lang}">
+<html lang="{lang}" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -71,17 +74,28 @@ def page(path, title, description, subtitle, icon, inner, robots="", lang="es"):
 <meta name="description" content="{description}">
 <meta name="theme-color" content="#090D13">{robots}
 <link rel="icon" href="/vandalz/img/icon.webp">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="preload" href="/assets/fonts/Inter-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/main.css">
 {metadata}
+<script type="module" src="/assets/js/main.js"></script>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  {back}
-  <nav>{nav}{switch}</nav>
+<a class="skip" href="#contenido">{skip}</a>
+<div class="bg" aria-hidden="true"><canvas data-starfield></canvas></div>
+<header class="site-header"><div class="wrap">
+  <a class="logo" href="{prefix}/" aria-label="kR4N30, inicio"><img src="/assets/logo.webp" alt="kR4N30" width="107" height="29"></a>
+  <nav class="nav" id="nav" aria-label="{nav_label}">
+    {back}
+    {nav}
+    {switch}
+  </nav>
+  <div class="header-icons">
+    <button class="icon-btn menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="{menu_label}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
 </div></header>
 
-<main><div class="wrap">
-  <article class="glass doc">
+<main id="contenido"><div class="wrap narrow">
+  <article class="glass doc reveal">
     <div class="head">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{ICONS[icon]}</svg>
       <div><h1 style="font-size:clamp(1.6rem,4vw,2.2rem)">{title.split(" — ")[-1]}</h1><p class="sub">{subtitle}</p></div>
@@ -90,7 +104,7 @@ def page(path, title, description, subtitle, icon, inner, robots="", lang="es"):
   </article>
 </div></main>
 
-<footer><div class="wrap">
+<footer class="site-footer"><div class="wrap">
   {foot}
 </div></footer>
 <script src="/assets/consent.js" defer></script>

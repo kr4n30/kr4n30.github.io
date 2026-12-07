@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,20 +7,31 @@
 <meta name="description" content="Política de privacidad de la app VANDALZ (com.kr4n30.vandalz).">
 <meta name="theme-color" content="#090D13">
 <link rel="icon" href="/vandalz/img/icon.webp">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="preload" href="/assets/fonts/Inter-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/main.css">
 <link rel="canonical" href="https://kr4n30.github.io/vandalz/privacidad/">
 <link rel="alternate" hreflang="es" href="https://kr4n30.github.io/vandalz/privacidad/">
 <link rel="alternate" hreflang="en" href="https://kr4n30.github.io/en/vandalz/privacidad/">
 <link rel="alternate" hreflang="x-default" href="https://kr4n30.github.io/vandalz/privacidad/">
+<script type="module" src="/assets/js/main.js"></script>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <a class="btn sm" href="/vandalz/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>VANDALZ</a>
-  <nav><a class="btn sm" href="/">Apps</a><a class="btn sm language-link" href="/en/vandalz/privacidad/" hreflang="en" lang="en">English</a></nav>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="bg" aria-hidden="true"><canvas data-starfield></canvas></div>
+<header class="site-header"><div class="wrap">
+  <a class="logo" href="/" aria-label="kR4N30, inicio"><img src="/assets/logo.webp" alt="kR4N30" width="107" height="29"></a>
+  <nav class="nav" id="nav" aria-label="Navegación principal">
+    <a href="/vandalz/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>VANDALZ</a>
+    <a href="/">Apps</a>
+    <a class="language-link" href="/en/vandalz/privacidad/" hreflang="en" lang="en">English</a>
+  </nav>
+  <div class="header-icons">
+    <button class="icon-btn menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
 </div></header>
 
-<main><div class="wrap">
-  <article class="glass doc">
+<main id="contenido"><div class="wrap narrow">
+  <article class="glass doc reveal">
     <div class="head">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
       <div><h1 style="font-size:clamp(1.6rem,4vw,2.2rem)">Política de privacidad</h1><p class="sub">VANDALZ · com.kr4n30.vandalz</p></div>
@@ -69,9 +80,9 @@
   </article>
 </div></main>
 
-<footer><div class="wrap">
+<footer class="site-footer"><div class="wrap">
   <span>© 2026 kR4N30 · VANDALZ</span>
-  <span><a href="/vandalz/privacidad/">Privacidad</a> · <a href="/vandalz/terminos/">Términos</a> · <a href="/vandalz/normas/">Normas</a> · <a href="/vandalz/eliminar-cuenta/">Eliminar cuenta</a> · <a href="/aviso-legal/">Aviso legal</a> · <a href="/contacto/">Contacto</a> · <a href="/aviso-legal/#s5" data-cookie-settings>Cookies</a></span>
+  <nav aria-label="Legal"><a href="/vandalz/privacidad/">Privacidad</a><a href="/vandalz/terminos/">Términos</a><a href="/vandalz/normas/">Normas</a><a href="/vandalz/eliminar-cuenta/">Eliminar cuenta</a><a href="/aviso-legal/">Aviso legal</a><a href="/contacto/">Contacto</a><a href="/aviso-legal/#s5" data-cookie-settings>Cookies</a></nav>
 </div></footer>
 <script src="/assets/consent.js" defer></script>
 </body>
