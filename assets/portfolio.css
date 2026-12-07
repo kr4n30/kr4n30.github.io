@@ -13,12 +13,11 @@
   content: "";
   position: absolute;
   z-index: -1;
-  inset: -35% -18% -35% 45%;
-  transform: rotate(-24deg);
+  inset: 0 0 0 34%;
   background:
-    repeating-linear-gradient(90deg, transparent 0 36px, var(--line) 36px 37px),
-    linear-gradient(90deg, transparent 57%, var(--primary) 57% calc(57% + 2px), transparent calc(57% + 2px));
-  mask-image: radial-gradient(ellipse at 68% 50%, #000 8%, transparent 68%);
+    linear-gradient(90deg, var(--surface-solid), rgba(9, 13, 19, .48) 45%, rgba(9, 13, 19, .12)),
+    linear-gradient(0deg, rgba(9, 13, 19, .55), transparent 60%),
+    url("/vandalz/img/cocheras_metro.webp") 43% center / cover no-repeat;
   pointer-events: none;
 }
 .portfolio-intro h1, .portfolio h2, .portfolio-project-copy h3 {
@@ -81,7 +80,13 @@
 .portfolio-areas h3 { margin-bottom: 4px; }
 @media (max-width: 640px) {
   .portfolio-intro-panel { border-radius: var(--r-card); }
-  .portfolio-intro-panel::before { opacity: .35; }
+  .portfolio-intro-panel::before {
+    inset: 0;
+    background:
+      linear-gradient(165deg, rgba(9, 13, 19, .52), rgba(9, 13, 19, .84) 52%, var(--bg)),
+      url("/vandalz/img/cocheras_metro.webp") 43% top / cover no-repeat;
+  }
+  .portfolio-intro h1 { text-shadow: 0 2px 16px var(--bg); }
   .portfolio-intro h1 { font-size: clamp(1.65rem, 7.5vw, 3rem); }
   .portfolio-intro .actions { gap: 8px; }
   .portfolio-intro .actions .btn { padding-inline: 14px; }
