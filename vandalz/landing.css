@@ -164,3 +164,18 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.vandalz-landing .fa-label-icon {
+  margin-inline-end: .3em;
+  color: #8cc9ff;
+}
+
+.vandalz-landing .btn .fa-label-icon {
+  margin-inline-end: 0;
+  color: inherit;
+}
+
+.vandalz-landing .future-ideas .ico .fa-label-icon {
+  margin: 0;
+  font-size: 1.15rem;
+}
