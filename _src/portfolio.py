@@ -57,7 +57,7 @@ def render_page(page, card, nav, catalog, lang):
             other_lang=other_lang,
             other_label=other_label,
         ),
-        heading="<br> ".join(map(escape, copy["heading"])),
+        heading=" ".join(f"<span>{escape(line)}</span>" for line in copy["heading"]),
         cards="\n".join(cards),
         areas="\n".join(areas),
         footer="\n    ".join(footer),

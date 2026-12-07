@@ -1,21 +1,25 @@
 .portfolio-intro {
-  margin-top: 0;
-  padding: clamp(24px, 5vw, 64px) 0 clamp(12px, 3vw, 30px);
+  padding: clamp(24px, 5vw, 56px) 0 0;
 }
 .portfolio-intro-panel {
-  padding: clamp(22px, 5.5vw, 72px);
-  background:
-    radial-gradient(ellipse at 100% 0, rgba(var(--primary-rgb), .24), transparent 68%),
-    var(--glass-tint);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(24px, 5vw, 64px);
+  border-color: var(--line);
+  background: linear-gradient(120deg, var(--surface-solid), var(--bg-2) 75%);
 }
 .portfolio-intro-panel::before {
   content: "";
-  display: block;
-  width: 36px;
-  height: 3px;
-  margin-bottom: clamp(16px, 3vw, 28px);
-  border-radius: var(--r-pill);
-  background: var(--accent);
+  position: absolute;
+  z-index: -1;
+  inset: -35% -18% -35% 45%;
+  transform: rotate(-24deg);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 36px, var(--line) 36px 37px),
+    linear-gradient(90deg, transparent 57%, var(--primary) 57% calc(57% + 2px), transparent calc(57% + 2px));
+  mask-image: radial-gradient(ellipse at 68% 50%, #000 8%, transparent 68%);
+  pointer-events: none;
 }
 .portfolio-intro h1, .portfolio h2, .portfolio-project-copy h3 {
   font-family: var(--font-display);
@@ -23,10 +27,22 @@
   letter-spacing: .01em;
 }
 .portfolio-intro h1 {
-  font-size: clamp(2.4rem, 7vw, 5.3rem);
+  font-size: clamp(2.15rem, 5.8vw, 4.65rem);
+  line-height: 1.08;
   text-wrap: balance;
 }
-.portfolio-intro .sub { margin: 18px 0 24px; max-width: 35rem; font-size: clamp(1.05rem, 1.6vw, 1.2rem); }
+.portfolio-intro h1 span {
+  display: block;
+}
+.portfolio-intro h1 span + span {
+  color: var(--focus);
+}
+.portfolio-intro .sub {
+  margin: 18px 0 24px;
+  max-width: 39ch;
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  text-wrap: pretty;
+}
 .portfolio-intro .actions { justify-content: flex-start; }
 .portfolio #apps { scroll-margin-top: 88px; }
 .portfolio main h2 { margin-bottom: 16px; }
@@ -64,8 +80,11 @@
 }
 .portfolio-areas h3 { margin-bottom: 4px; }
 @media (max-width: 640px) {
-  .portfolio-intro h1 br { display: none; }
-  .portfolio-intro h1 { font-size: clamp(1.75rem, 8.5vw, 3.4rem); }
+  .portfolio-intro-panel { border-radius: var(--r-card); }
+  .portfolio-intro-panel::before { opacity: .35; }
+  .portfolio-intro h1 { font-size: clamp(1.65rem, 7.5vw, 3rem); }
+  .portfolio-intro .actions { gap: 8px; }
+  .portfolio-intro .actions .btn { padding-inline: 14px; }
   .portfolio .portfolio-project { grid-template-columns: 1fr; }
   .portfolio-project .portfolio-cover { height: auto; min-height: 0; aspect-ratio: 16 / 9; }
   .portfolio #apps { scroll-margin-top: 114px; }
