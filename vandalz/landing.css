@@ -179,3 +179,38 @@
   margin: 0;
   font-size: 1.15rem;
 }
+
+.vandalz-shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 16px;
+}
+
+.vandalz-shot {
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--r-card);
+}
+
+.vandalz-shot a,
+.vandalz-shot img {
+  display: block;
+}
+
+.vandalz-shot a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+
+.vandalz-shot img {
+  width: 100%;
+  height: auto;
+}
+
+.vandalz-shot figcaption {
+  padding: 16px 18px;
+}
+
+.vandalz-shot figcaption p {
+  margin: 6px 0 0;
+}
