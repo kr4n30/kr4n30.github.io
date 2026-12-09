@@ -314,7 +314,7 @@
     <div class="hero-intro">
       <div class="hero-intro-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fa-pro.svg#spray-can"></use></svg></div>
       <h1 id="vandalz-title">VANDALZ, 3D graffiti for Android</h1>
-      <p class="sub">In VANDALZ, you can spray-paint shelters, walls, and trains from different rail networks.</p>
+      <p class="sub">Paint graffiti on 3D trains and subway cars. Pick a model from the map, save sketches in your Black Book, and frame your finished pieces in photo mode.</p>
       <div class="actions">
         <a class="btn primary" href="#escenarios"><svg class="icon fa-label-icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fa-pro.svg#arrow-right"></use></svg> Explore locations</a>
         <span class="play-release"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#00D6FF" d="M3.3 2.4a1.7 1.7 0 0 0-.8 1.5v16.2c0 .6.3 1.1.8 1.5L13 12Z"/><path fill="#00F076" d="M3.3 2.4a1.7 1.7 0 0 1 1.8 0l11.5 6.5L13 12Z"/><path fill="#FFCE00" d="m16.6 8.9 4.1 2.3a.9.9 0 0 1 0 1.6l-4.1 2.3L13 12Z"/><path fill="#FF3A54" d="M3.3 21.6a1.7 1.7 0 0 0 1.8 0l11.5-6.5L13 12Z"/></svg>Coming to Google Play in 2027</span>
@@ -331,7 +331,7 @@
       <article class="glass feature">
         <div class="ico" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fa-pro.svg#train"></use></svg></div>
         <h3>Realistic locations</h3>
-        <p>Paint on shelters, walls, and trains recreated in 3D.</p>
+        <p>We’ve built eight scenes in Godot and Blender, drawing on rail systems across Europe and the Americas. Pick a region on the map, then choose a station or depot and the train you want to paint.</p>
         <div class="scene-gallery" role="group" aria-label="Realistic locations gallery">
           <div class="scene-gallery-track" id="metro-gallery" tabindex="0" aria-label="Location photos">
             <img src="/vandalz/img/metro-cerca.webp" alt="Close-up of the train in the depot" width="800" height="450" loading="lazy" decoding="async">
@@ -348,8 +348,8 @@
       </article>
       <article class="glass feature">
         <div class="ico" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fa-pro.svg#cloud-sun"></use></svg></div>
-        <h3>Time and weather system</h3>
-        <p>In-game time and weather match the real-world setting of each location.</p>
+        <h3>From day to night</h3>
+        <p>The sky changes with the time of day. After dark, the lights come on and chrome and gold reflect the scene differently.</p>
         <div class="day-night" id="day-night">
           <img src="/vandalz/img/ciudad-real-noche.webp" width="800" height="450" alt="Ciudad Real station at night" loading="lazy" decoding="async">
           <img class="day-night-day" src="/vandalz/img/ciudad-real-dia.webp" width="800" height="450" alt="Ciudad Real station during the day" loading="lazy" decoding="async">
@@ -370,11 +370,12 @@
         <img src="/vandalz/img/chapa-se-traspasa.webp" alt="A «Se traspasa» business transfer sign on corrugated metal beneath a patch of blue sky" width="1024" height="576" loading="lazy" decoding="async">
       </div>
     </div>
-    <h3 id="escenarios-disponibles" style="margin-bottom:12px"><svg class="icon fa-label-icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fa-pro.svg#circle-check"></use></svg> Available</h3>
+    <h3 id="escenarios-disponibles" style="margin-bottom:12px"><svg class="icon fa-label-icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fa-pro.svg#circle-check"></use></svg> In the development build</h3>
     <div class="cards" role="group" aria-labelledby="escenarios-disponibles">
-      <div class="card"><img src="/vandalz/img/cocheras_metro.webp" alt="Metro depot" loading="lazy" width="1142" height="376"><div class="body"><h3>Metro depot</h3><p>Surface: side of the train</p></div></div>
-      <div class="card"><img src="/vandalz/img/estacion_ciudad_real.webp" alt="Train station" loading="lazy" width="1142" height="376"><div class="body"><h3>Ciudad Real station</h3><p>Surface: side of the train</p></div></div>
-      <div class="card"><img src="/vandalz/img/chapa_de_pruebas.webp" alt="Practice panel" loading="lazy" width="571" height="188"><div class="body"><h3>Practice panel</h3><p>Surface: corrugated metal</p></div></div>
+      <div class="card"><img src="/vandalz/img/cocheras_metro.webp" alt="Metro depot" loading="lazy" width="1142" height="376"><div class="body"><h3>Madrid Metro depot</h3><p>Series 8000</p></div></div>
+      <div class="card"><img src="/vandalz/img/estacion_ciudad_real.webp" alt="Train station" loading="lazy" width="1142" height="376"><div class="body"><h3>Ciudad Real station</h3><p>470 Regional</p></div></div>
+      <div class="card"><div class="body"><h3>Sant Genís depot, Barcelona</h3><p>Series 3000 and 5000</p></div></div>
+      <div class="card"><div class="body"><h3>9th Avenue station, New York</h3><p>Two R10 liveries and the red Redbird</p></div></div>
     </div>
     <h3 id="escenarios-proximos" style="margin:28px 0 12px"><svg class="icon fa-label-icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fa-pro.svg#clock"></use></svg> Coming soon</h3>
     <div class="cards" role="group" aria-labelledby="escenarios-proximos">
@@ -387,7 +388,7 @@
   <section id="funciones">
     <div class="head">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7h6v14H9z"/><path d="M10 7V4h4v3"/><path d="M12 2V1"/><path d="M16 3l3-1M16 5h3M16 7l3 1"/></svg>
-      <div><h2>Painting and tools</h2><p class="sub">Every cap, distance, and drip feels like painting in the street.</p></div>
+      <div><h2>Painting and tools</h2><p class="sub">Pull the can back for a wider spray. Go over the same spot a few times and the paint can build up and drip.</p></div>
     </div>
     <div class="glass panel spray-caps">
       <div class="head">
@@ -396,15 +397,15 @@
       </div>
       <div class="caps">
         <div class="glass cap" style="border-radius:var(--r-card)"><span class="dot" style="width:22px;height:22px"></span><div><h4>Skinny</h4><p>A crisp edge for outlines, flicks, and fine details.</p></div></div>
-        <div class="glass cap" style="border-radius:var(--r-card)"><span class="dot" style="width:40px;height:40px"></span><div><h4>Fat cap</h4><p>The all-rounder for quick fills and gradients.</p></div></div>
-        <div class="glass cap" style="border-radius:var(--r-card)"><span class="dot" style="width:58px;height:58px"></span><div><h4>Ultra fat</h4><p>High flow for filling in entire trains.</p></div></div>
+        <div class="glass cap" style="border-radius:var(--r-card)"><span class="dot" style="width:40px;height:40px"></span><div><h4>Pink Fat Cap</h4><p>The all-rounder for quick fills and gradients.</p></div></div>
+        <div class="glass cap" style="border-radius:var(--r-card)"><span class="dot" style="width:58px;height:58px"></span><div><h4>Ultra Fat Cap</h4><p>High flow for filling in entire trains.</p></div></div>
       </div>
     </div>
     <div class="features">
       <article class="glass feature">
         <div class="ico" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fa-pro.svg#palette"></use></svg></div>
         <h3>Color chart</h3>
-        <p>Colors grouped by family, each with a name and code, just like in a shop.</p>
+        <p>MTN Hardcore and Flame colors, grouped by family with their names and codes.</p>
       </article>
       <article class="glass feature">
         <div class="ico" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fa-pro.svg#marker"></use></svg></div>
@@ -427,9 +428,10 @@
   <section id="comunidad">
     <div class="glass panel split">
       <div>
-        <span class="eyebrow">Coming soon</span>
+        <span class="eyebrow">In development</span>
         <h2 style="margin-top:8px"><svg class="icon fa-label-icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fa-pro.svg#trophy"></use></svg> Black Book and Hall Of Fame</h2>
-        <p class="sub">Save sketches to your Black Book and share them in the Hall of Fame whenever you’re ready for community likes and comments.</p>
+        <p class="sub">Save your sketches with their layers in the Black Book and pick them up whenever you want. When you’re done, rotate the camera, frame the piece, and take a cover shot with the UI hidden.</p>
+        <p>Posting, likes, and comments are working in the Hall of Fame development build. We’re working on the 360° 3D viewer.</p>
       </div>
       <div class="glass" style="padding:20px;border-radius:var(--r-card)">
         <p class="muted" style="margin-bottom:6px">Support</p>
@@ -445,8 +447,7 @@
   <section id="futuras-ideas" aria-labelledby="future-ideas-title">
     <div class="head">
       <div>
-        <h2 id="future-ideas-title"><svg class="icon fa-label-icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fa-pro.svg#lightbulb"></use></svg> Future Ideas</h2>
-        <p class="sub">Ideas for expanding VANDALZ.</p>
+        <h2 id="future-ideas-title"><svg class="icon fa-label-icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fa-pro.svg#lightbulb"></use></svg> What we’re working on</h2>
       </div>
     </div>
     <div class="features future-ideas">
@@ -454,8 +455,8 @@
         <div class="ico">
           <svg class="icon fa-label-icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fa-pro.svg#camera"></use></svg>
         </div>
-        <h3>Photo Mode</h3>
-        <p>Frame your piece in the scene, choose an angle, and take a photo to share in the Hall of Fame.</p>
+        <h3>Multiplayer and crews</h3>
+        <p>We’re working on friends and crews, global, spot and crew chat, and a way to paint a piece together and post it to the Hall of Fame as a group.</p>
       </article>
       <article class="glass feature">
         <div class="ico">
@@ -469,8 +470,18 @@
           <svg class="icon fa-label-icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fa-pro.svg#wand-magic-sparkles"></use></svg>
         </div>
         <h3>More Painting Tools</h3>
-        <p>New spray caps, markers, and finishes for outlines, fills, and textures.</p>
+        <p>The next caps we want to add are the Needle Cap, Transversal, and Astro Fat Cap.</p>
       </article>
+    </div>
+  </section>
+
+  <section id="apoyar" aria-labelledby="support-development-title">
+    <div class="glass panel">
+      <h2 id="support-development-title">Support VANDALZ</h2>
+      <p class="sub">I’m building VANDALZ on my own. If you’d like to help me spend more time on the game and move development along faster, you can donate through PayPal.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://www.paypal.com/donate/?business=rafarlillo2%40gmail.com">Donate with PayPal</a>
+      </div>
     </div>
   </section>
 
