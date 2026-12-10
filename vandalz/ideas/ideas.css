@@ -20,3 +20,20 @@
 .ideas-grid h2 {
   color: var(--focus);
 }
+
+.vip-benefits {
+  width: fit-content;
+  max-width: 100%;
+  margin: .85rem auto 0;
+  padding-inline-start: 1.25rem;
+  text-align: start;
+  color: var(--on-surface-variant);
+}
+
+.vip-benefits li + li {
+  margin-top: .5rem;
+}
+
+.vip-benefits li::marker {
+  color: var(--accent);
+}
