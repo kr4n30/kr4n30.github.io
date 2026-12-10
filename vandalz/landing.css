@@ -234,3 +234,163 @@
 .vandalz-shot figcaption p {
   margin: 6px 0 0;
 }
+
+/* Portada del juego */
+.vandalz-home main > .wrap {
+  max-width: var(--max);
+}
+
+.vandalz-home .site-header {
+  background: rgba(9, 13, 19, .9);
+  border-bottom-color: var(--line);
+}
+
+.vandalz-home .game-hero {
+  display: grid;
+  align-content: end;
+  min-height: clamp(29rem, 55vw, 42rem);
+  padding: clamp(1.25rem, 5vw, 4rem);
+  text-align: start;
+  border-color: var(--line-strong);
+  background:
+    linear-gradient(90deg, rgba(9, 13, 19, .97) 0%, rgba(9, 13, 19, .83) 34%, transparent 85%),
+    linear-gradient(0deg, var(--bg), transparent 78%),
+    var(--bg) url("/vandalz/img/cocheras_metro.webp") 60% center / cover no-repeat;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, .35);
+}
+
+.vandalz-home .game-hero .logo {
+  width: min(100%, 22rem);
+  margin: 0;
+}
+
+.vandalz-home .game-hero .hero-intro {
+  max-width: 40rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+}
+
+.vandalz-home .game-hero .hero-intro::before {
+  margin: 0 0 1rem;
+  background: var(--accent);
+}
+
+.vandalz-home .game-hero h1 {
+  max-width: 16ch;
+  font-size: clamp(2.4rem, 6vw, 4.65rem);
+  line-height: 1.04;
+  color: var(--text);
+}
+
+.vandalz-home .game-hero .sub {
+  margin: 1rem 0 0;
+  font-size: clamp(1rem, 2vw, 1.15rem);
+}
+
+.vandalz-home .game-hero .actions {
+  justify-content: flex-start;
+}
+
+.vandalz-home .game-hero .play-release {
+  margin-top: 1rem;
+}
+
+.vandalz-home main > .wrap > section + section {
+  margin-top: clamp(3rem, 8vw, 6rem);
+}
+
+.vandalz-home main > .wrap > section > .head {
+  flex-direction: row;
+  align-items: flex-start;
+  text-align: start;
+  gap: .75rem;
+  padding-inline-start: 1rem;
+  border-inline-start: 3px solid var(--primary);
+}
+
+.vandalz-home main > .wrap > section > .head > svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: .35rem;
+  color: var(--focus);
+}
+
+.vandalz-home main > .wrap > section > .head h2 {
+  color: var(--text);
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.12;
+}
+
+.vandalz-home main > .wrap > section > .head .sub {
+  max-width: 64ch;
+}
+
+.vandalz-home .scene-previews .feature,
+.vandalz-home .future-ideas .feature {
+  border-radius: var(--r-card);
+}
+
+.vandalz-home .spray-caps {
+  background: linear-gradient(135deg, rgba(var(--primary-rgb), .2), transparent 72%), var(--surface);
+}
+
+.vandalz-home .spray-caps .cap {
+  border-width: 1px;
+  background: var(--bg-2);
+}
+
+.vandalz-home .vandalz-shots {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.85rem, 2vw, 1.4rem);
+}
+
+.vandalz-home .vandalz-shot img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-bottom: 1px solid var(--line);
+}
+
+.vandalz-home .vandalz-shot figcaption {
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.vandalz-home .vandalz-shot h3 {
+  color: var(--focus);
+  font-size: 1.2rem;
+}
+
+.vandalz-home .vandalz-shot p {
+  color: var(--text-2);
+}
+
+.vandalz-home .roadmap-link {
+  margin-top: 1rem;
+}
+
+.vandalz-home #apoyar .panel {
+  padding: clamp(1.5rem, 5vw, 3rem);
+  text-align: center;
+  background: radial-gradient(ellipse at top, rgba(var(--primary-rgb), .24), transparent 72%), var(--surface);
+}
+
+.vandalz-home #apoyar .sub {
+  max-width: 56ch;
+  margin: .55rem auto 1.2rem;
+}
+
+@media (max-width: 600px) {
+  .vandalz-home main > .wrap {
+    padding-inline: 16px;
+  }
+
+  .vandalz-home .game-hero {
+    min-height: 30rem;
+    background:
+      linear-gradient(0deg, var(--bg) 8%, rgba(9, 13, 19, .83) 47%, rgba(9, 13, 19, .18)),
+      var(--bg) url("/vandalz/img/cocheras_metro.webp") 62% top / auto 75% no-repeat;
+  }
+
+  .vandalz-home .vandalz-shots {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
