@@ -125,3 +125,9 @@ footer a{color:var(--on-surface-variant)}
 
 .top nav { justify-content: flex-end; }
 .top .language-link { border-color: var(--primary); }
+
+/* Transiciones suaves entre páginas (igual que assets/css/motion.css). */
+@media (prefers-reduced-motion: no-preference){
+  @view-transition{navigation:auto}
+  .site-header{view-transition-name:site-header}
+}

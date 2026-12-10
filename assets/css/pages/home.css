@@ -1,0 +1,385 @@
+/* Portada del portfolio (index.html y en/index.html).
+   Va en la capa «page», declarada en main.css después de hero y antes de motion. */
+@layer page {
+  .portfolio {
+    --space-section: clamp(56px, 8vw, 104px);
+    --glow-soft: color-mix(in srgb, var(--primary) 35%, transparent);
+  }
+
+  /* ---------- Hero ---------- */
+  .home-hero {
+    display: grid;
+    grid-template-columns: 1.3fr .7fr;
+    align-items: center;
+    gap: clamp(24px, 4vw, 56px);
+    min-height: min(760px, calc(100svh - var(--header-h) - 72px));
+    padding-block: clamp(32px, 6vw, 72px) clamp(24px, 4vw, 48px);
+
+    @media (max-width: 900px) {
+      grid-template-columns: 1fr;
+      min-height: auto;
+    }
+  }
+
+  .hero-chip {
+    margin-bottom: 22px;
+    animation: fade-up .7s var(--ease) both;
+  }
+
+  .home-hero h1 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.9rem, 7vw, 5.6rem);
+    line-height: 1.02;
+    letter-spacing: .005em;
+    text-shadow: 0 0 48px var(--glow-soft);
+
+    & .line {
+      display: block;
+      animation: line-in .9s var(--ease) both;
+    }
+    & .line + .line { animation-delay: .14s; }
+  }
+
+  .accent-line { color: var(--focus); white-space: nowrap; }
+
+  .type {
+    background: linear-gradient(110deg, var(--focus), #4F7DFF 55%, var(--spray));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    & .caret {
+      background: var(--spray);
+      -webkit-text-fill-color: initial;
+      box-shadow: 0 0 12px var(--spray);
+    }
+  }
+
+  .home-hero .lead {
+    max-width: 46ch;
+    margin: 22px 0 30px;
+    font-size: clamp(1.02rem, 1.5vw, 1.18rem);
+    color: var(--text-2);
+    text-wrap: pretty;
+  }
+
+  .hero-in { animation: fade-up .8s var(--ease) both; animation-delay: var(--delay, 0s); }
+
+  .btn .icon { width: 1em; height: 1em; transition: translate .25s var(--ease); }
+  .btn.primary:hover .icon { translate: 3px 0; }
+
+  /* Escena flotante: cada capa ocupa la escena entera para que el parallax no
+     cambie el bloque de referencia de las tarjetas. */
+  .scene {
+    height: min(520px, 58vh);
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 12% 8%;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, var(--glow-soft), transparent);
+      filter: blur(30px);
+    }
+
+    & > [data-depth] {
+      position: absolute;
+      inset: 0;
+      transition: transform .5s var(--ease);
+      animation: pop-in .9s var(--ease) both;
+    }
+    & > [data-depth]:nth-of-type(1) { animation-delay: .25s; }
+    & > [data-depth]:nth-of-type(2) { animation-delay: .35s; }
+    & > [data-depth]:nth-of-type(3) { animation-delay: .45s; }
+    & > [data-depth]:nth-of-type(4) { animation-delay: .55s; }
+    & > [data-depth]:nth-of-type(5) { animation-delay: .65s; }
+    & > [data-depth]:nth-of-type(6) { animation-delay: .75s; }
+
+    & .float.icon { box-shadow: 0 30px 80px -20px var(--glow-soft), inset 0 1px 0 rgba(255,255,255,.08); }
+    & .float.can .icon, & .float.term .icon { width: 42%; height: 42%; }
+    & .float.term { width: 76px; height: 76px; right: 24%; bottom: 2%; --r0: -5deg; color: var(--accent); }
+  }
+
+  /* ---------- Cinta de tecnologías ---------- */
+  .stack {
+    padding-block: 8px clamp(8px, 2vw, 16px);
+  }
+  .marquee {
+    display: flex;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  }
+  .marquee-track {
+    display: flex;
+    flex: none;
+    gap: 12px;
+    padding: 0 6px;
+    list-style: none;
+    animation: marquee 32s linear infinite;
+
+    & li {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-pill);
+      background: color-mix(in srgb, var(--surface-solid) 70%, transparent);
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--text-2);
+      white-space: nowrap;
+
+      &::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--focus);
+        box-shadow: 0 0 10px var(--primary);
+      }
+    }
+  }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+
+  /* ---------- Secciones ---------- */
+  .home-section { padding-block: var(--space-section) 0; }
+  .home-section:last-child { padding-bottom: var(--space-section); }
+  .portfolio .section-head { margin-bottom: 28px; }
+  .portfolio main h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: .01em;
+    font-size: clamp(2rem, 4.5vw, 3rem);
+  }
+  .portfolio #apps { scroll-margin-top: 88px; }
+
+  /* ---------- Proyectos (bento) ---------- */
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+
+    @media (max-width: 860px) { grid-template-columns: 1fr; }
+  }
+  .project-main { grid-column: span 2; @media (max-width: 860px) { grid-column: auto; } }
+
+  .project {
+    display: block;
+    container-type: inline-size;
+    color: var(--text-2);
+    border-radius: var(--r-card);
+    transition: translate .35s var(--ease);
+
+    &:hover { color: var(--text-2); translate: 0 -4px; }
+    &:focus-visible { outline-offset: 6px; border-radius: var(--r-card); }
+  }
+
+  .project-body {
+    position: relative;
+    isolation: isolate;
+    height: 100%;
+    display: grid;
+    overflow: hidden;
+    border: 1px solid var(--glass-edge);
+    border-radius: var(--r-card);
+    background: var(--glass-tint);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform .4s var(--ease), border-color .3s, box-shadow .3s;
+
+    .project:hover & {
+      border-color: color-mix(in srgb, var(--focus) 60%, transparent);
+      box-shadow: 0 24px 70px -30px var(--glow-soft), 0 0 0 1px color-mix(in srgb, var(--primary) 30%, transparent);
+    }
+  }
+
+  .project-media {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+
+    & img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      scale: 1.08;
+      transition: scale .9s var(--ease);
+    }
+    .project:hover & img { scale: 1.15; }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 55%, color-mix(in srgb, var(--surface-solid) 90%, transparent));
+    }
+  }
+
+  .project-copy {
+    padding: clamp(20px, 4cqi, 36px);
+    align-self: center;
+
+    & h3 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(1.8rem, 6cqi, 2.8rem);
+      letter-spacing: .02em;
+      margin: 2px 0 10px;
+    }
+  }
+
+  /* Tarjeta ancha: imagen y texto en paralelo. */
+  @container (min-width: 620px) {
+    .project-main .project-body { grid-template-columns: 1.35fr 1fr; }
+    .project-main .project-media { aspect-ratio: auto; min-height: 320px; }
+    .project-main .project-media::after {
+      background: linear-gradient(90deg, transparent 55%, color-mix(in srgb, var(--surface-solid) 92%, transparent));
+    }
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+
+    & li {
+      padding: 3px 11px;
+      border-radius: var(--r-pill);
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--focus);
+      background: color-mix(in srgb, var(--primary) 14%, transparent);
+      border: 1px solid var(--line-strong);
+    }
+  }
+
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    color: var(--focus);
+    font-weight: 600;
+
+    & .icon { transition: translate .25s var(--ease); }
+    .project:hover & .icon, &:hover .icon { translate: 4px 0; }
+  }
+
+  .soon .project-body {
+    align-content: center;
+    padding: clamp(22px, 4vw, 32px);
+    border-style: dashed;
+    background: color-mix(in srgb, var(--surface-solid) 45%, transparent);
+  }
+  .soon .eyebrow { margin-top: 18px; }
+  .soon h3 { font-size: 1.3rem; margin-bottom: 8px; }
+  .soon p { color: var(--muted); font-size: .95rem; }
+  .soon-icon {
+    width: 52px;
+    height: 52px;
+    padding: 13px;
+    border-radius: 14px;
+    color: var(--focus);
+    background: color-mix(in srgb, var(--primary) 14%, transparent);
+    border: 1px solid var(--line-strong);
+    animation: spin-slow 14s linear infinite;
+  }
+
+  /* ---------- Áreas ---------- */
+  .areas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 16px;
+    padding: 0;
+    list-style: none;
+  }
+  .area {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 26px 24px;
+    border: 1px solid var(--glass-edge);
+    border-radius: var(--r-card);
+    background: var(--glass-tint);
+    transition: translate .3s var(--ease), border-color .3s;
+
+    &:hover { translate: 0 -4px; border-color: color-mix(in srgb, var(--focus) 55%, transparent); }
+    & h3 { margin: 18px 0 6px; font-size: 1.15rem; }
+    & p { color: var(--text-2); }
+  }
+  .area-icon {
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--primary), var(--primary-pressed));
+    box-shadow: 0 10px 28px -10px color-mix(in srgb, var(--primary) 85%, transparent);
+    transition: box-shadow .3s, rotate .4s var(--ease);
+
+    & .icon { width: 22px; height: 22px; }
+    .area:hover & { rotate: -8deg; box-shadow: 0 0 26px color-mix(in srgb, var(--focus) 60%, transparent); }
+  }
+
+  /* ---------- Llamada final ---------- */
+  .home-cta {
+    isolation: isolate;
+    & h2 { font-size: clamp(2.2rem, 5vw, 3.4rem); }
+    & p { font-size: 1.08rem; color: var(--text-2); }
+  }
+
+  /* ---------- Foco de luz que sigue al cursor (spotlight.js pone --mx/--my) ---------- */
+  .btn[data-spotlight] { position: relative; overflow: hidden; isolation: isolate; }
+  [data-spotlight]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--focus) 16%, transparent), transparent 65%);
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  [data-spotlight]:hover::after { opacity: 1; }
+  .btn[data-spotlight]::after { z-index: -1; background: radial-gradient(120px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.22), transparent 70%); }
+
+  /* Imágenes con parallax ligado al scroll (mejora progresiva). */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .project-media img {
+        animation: media-parallax linear both;
+        animation-timeline: view();
+      }
+    }
+  }
+
+  @media (max-width: 640px) {
+    .home-hero .actions { gap: 10px; }
+    .home-hero .actions .btn { padding-inline: 18px; }
+    .portfolio #apps { scroll-margin-top: 80px; }
+  }
+
+  /* Sin animaciones: la cinta se queda quieta y en varias líneas. */
+  @media (prefers-reduced-motion: reduce) {
+    .marquee { mask-image: none; }
+    .marquee-track { flex-wrap: wrap; flex: 1; justify-content: center; }
+    .marquee-track[aria-hidden="true"] { display: none; }
+  }
+
+  @keyframes line-in {
+    from { opacity: 0; translate: 0 .35em; clip-path: inset(0 0 100% 0); }
+    to { opacity: 1; translate: 0 0; clip-path: inset(-20% -5% -20% -5%); }
+  }
+  @keyframes fade-up { from { opacity: 0; translate: 0 18px; } }
+  @keyframes pop-in { from { opacity: 0; scale: .85; } }
+  @keyframes marquee { to { translate: -100% 0; } }
+  @keyframes spin-slow { to { rotate: 360deg; } }
+  @keyframes media-parallax { from { translate: 0 -4%; } to { translate: 0 4%; } }
+}

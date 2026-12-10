@@ -24,17 +24,24 @@ def render_page(page, card, nav, catalog, lang):
     )
     cards = []
     for project in catalog["projects"]:
+        localized = project[lang]
         fields = {
-            **project[lang],
+            **{key: value for key, value in localized.items() if key != "tags"},
             **{key: project[key] for key in ("name", "image", "width", "height")},
             "view": copy["view"],
+            "tags_label": copy["tags_label"],
         }
-        cards.append(card.substitute({key: escape(str(value)) for key, value in fields.items()}))
+        values = {key: escape(str(value)) for key, value in fields.items()}
+        values["tags"] = "".join(f"<li>{escape(tag)}</li>" for tag in localized.get("tags", ()))
+        cards.append(card.substitute(values))
 
     areas = [
-        f"      <li><h3>{escape(title)}</h3><p>{escape(description)}</p></li>"
-        for title, description in copy["areas"]
+        f'      <li class="area reveal" data-spotlight><span class="area-icon"><svg class="icon" aria-hidden="true" focusable="false">'
+        f'<use href="/assets/icons/fa-pro.svg#{escape(icon)}"></use></svg></span>'
+        f"<h3>{escape(title)}</h3><p>{escape(description)}</p></li>"
+        for icon, title, description in copy["areas"]
     ]
+    stack = "".join(f"<li>{escape(item)}</li>" for item in copy["stack"])
     footer = [
         f'<a href="{prefix}{path}">{escape(label)}</a>'
         for path, label in zip(
@@ -58,7 +65,9 @@ def render_page(page, card, nav, catalog, lang):
             other_label=other_label,
             other_flag="es" if lang == "en" else "gb",
         ),
-        heading=" ".join(f"<span>{escape(line)}</span>" for line in copy["heading"]),
+        words=escape("|".join(copy["words"])),
+        first_word=escape(copy["words"][0]),
+        stack=stack,
         cards="\n".join(cards),
         areas="\n".join(areas),
         footer="\n    ".join(footer),

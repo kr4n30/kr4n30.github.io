@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /vandalz/privacidad/cuentas/
+Disallow: /en/vandalz/privacidad/cuentas/
+
+Sitemap: https://kr4n30.github.io/sitemap.xml

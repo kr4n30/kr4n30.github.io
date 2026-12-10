@@ -1,5 +1,6 @@
-/* Punto de entrada: cada módulo va en su propia capa, de menos a más específica. */
-@layer tokens, base, icons, layout, header, components, gallery, hero, doc, motion;
+/* Punto de entrada: cada módulo va en su propia capa, de menos a más específica.
+   La capa «page» la rellenan las hojas de assets/css/pages/ que enlaza cada página. */
+@layer tokens, base, icons, layout, header, components, gallery, hero, doc, page, motion;
 @import url("tokens.css") layer(tokens);
 @import url("base.css") layer(base);
 @import url("layout.css") layer(layout);

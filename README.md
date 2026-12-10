@@ -23,15 +23,19 @@ Los iconos son SVG: el sitio no carga ninguna fuente de iconos ni pide recursos 
 - `_src/icons.py` regenera ese sprite: descarga del repositorio solo los iconos de la lista `ICONS`, los cachea en `_src/.cache/` (ignorada por git) y escribe el SVG final. `python3 _src/icons.py --check` valida las referencias del HTML y `python3 _src/icons.py --search train` busca nombres disponibles. Para añadir un icono, añade su nombre a `ICONS` y ejecuta el script.
 - `assets/css/icons.css` define `.icon` (1em, `currentColor`) en la capa `icons`; las reglas de cada componente (capas superiores) deciden el tamaño final. Cualquier página con iconos necesita `<link rel="stylesheet" href="/assets/css/icons.css">`.
 - El sprite requiere una licencia de Font Awesome Pro para este sitio. Condiciones en `assets/icons/LICENSE.txt`: no redistribuir el archivo por separado.
-- Todas las páginas cargan además la hoja de referencia del repositorio de Font Awesome Pro (`https://amplifiedhq.github.io/fa-pro/css/all.css`) con `media="print"` y `onload`, así que no bloquea el renderizado. No es necesaria para pintar los iconos: si se quita esa línea, todo sigue funcionando y se ahorran ~650 KB de CSS.
+- Ninguna página carga hojas de iconos externas: todo sale del sprite local.
 - Los iconos que no son de Font Awesome (menú, flechas, boquillas, etc.) siguen siendo SVG dibujados a mano.
 
 ## Estructura del sitio
 
-- `assets/css/main.css` importa el sistema modular por capas: `tokens` (colores y medidas), `base`, `layout` (cabecera, fondo y pie), `components` (botones, tarjetas y chips), `gallery` (galería y visor), `hero`, `doc` (páginas legales) y `motion`.
-- `assets/js/main.js` (módulo ES) arranca `assets/js/modules/`: `typewriter` (titular que se escribe), `reveal` (aparición al hacer scroll), `header` (cabecera y menú móvil), `parallax` y `lightbox` (ver capturas en grande). Todo respeta «reducir movimiento».
+- `assets/css/main.css` importa el sistema modular por capas: `tokens` (colores y medidas), `base`, `layout` (cabecera, fondo y pie), `components` (botones, tarjetas y chips), `gallery` (galería y visor), `hero`, `doc` (páginas legales), `page` (hojas propias de cada página, en `assets/css/pages/`) y `motion` (incluye la barra de progreso de lectura y las transiciones entre páginas con View Transitions).
+- `assets/js/main.js` (módulo ES) arranca `assets/js/modules/`: `typewriter` (titular que se escribe), `reveal` (aparición al hacer scroll), `header` (cabecera y menú móvil con el foco atrapado), `parallax` (escena flotante del hero), `spotlight` (foco de luz que sigue al cursor en `[data-spotlight]`) y `tilt` (inclinación 3D en `[data-tilt]`). Dentro de un contenedor `[data-stagger]`, los `.reveal` entran escalonados. Todo respeta «reducir movimiento».
 - La portada y las páginas legales usan el sistema modular. Las páginas de VANDALZ (`vandalz/index.html` y `en/vandalz/index.html`) usan `assets/style.css` y `vandalz/landing.css` con su fondo de cocheras. Ambas bases CSS importan los mismos tokens de `assets/css/tokens.css`.
 - Las páginas nuevas necesitan `<script type="module" src="/assets/js/main.js"></script>` en el `<head>`, el bloque `<div class="bg" aria-hidden="true"></div>` y `<script src="/assets/consent.js" defer></script>` antes de `</body>`.
+
+## SEO
+
+`robots.txt` y `sitemap.xml` (con las versiones ES y EN enlazadas por `hreflang`) están en la raíz. Si añades una página, añádela también al sitemap.
 
 ## Cookies y analítica
 
@@ -49,4 +53,4 @@ Para las páginas de VANDALZ y de privacidad vigente, actualiza ambos HTML. Los 
 2. Ejecuta `python3 _src/portfolio.py` para regenerar `index.html` y `en/index.html`. Solo hace falta Python 3.
 3. Sube el catálogo y las dos portadas generadas a GitHub Pages a través de la rama del sitio.
 
-Los textos generales están en `copy` dentro del mismo catálogo. Edita `_src/portfolio.html` para cambiar la estructura de la portada y `_src/portfolio-card.html` para cambiar todas las tarjetas. Los estilos están en `assets/portfolio.css`.
+Los textos generales están en `copy` dentro del mismo catálogo. Edita `_src/portfolio.html` para cambiar la estructura de la portada y `_src/portfolio-card.html` para cambiar todas las tarjetas. Los estilos están en `assets/css/pages/home.css` (capa `page`). Los textos del hero (palabras que rotan), la cinta de tecnologías y las áreas (con su icono del sprite) también están en `copy`.

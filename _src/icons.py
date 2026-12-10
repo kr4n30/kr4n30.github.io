@@ -31,7 +31,7 @@ ICONS = {
         "train", "spray-can", "cloud-sun", "palette", "marker", "arrows-rotate", "rotate",
         "arrow-right", "circle-check", "clock", "trophy", "shield-halved", "file-lines",
         "lightbulb", "camera", "map-location-dot", "wand-magic-sparkles",
-        "code", "mobile-screen-button", "terminal", "gamepad", "cube",
+        "code", "mobile-screen-button", "terminal", "cube",
     ),
     "regular": ("envelope",),
     "brands": ("github",),

@@ -1,33 +1,62 @@
 {
   "copy": {
     "es": {
-      "title": "KR4N30 — Portfolio de diseño y programación",
-      "description": "Portfolio de KR4N30. Diseño gráfico, programación y apps para Android. Descubre VANDALZ y mis proyectos.",
+      "title": "kR4N30 — Portfolio de diseño y programación",
+      "description": "Portfolio de kR4N30. Diseño gráfico, programación y apps para Android. Descubre VANDALZ y mis proyectos.",
+      "og_locale": "es_ES",
       "projects": "Proyectos",
       "contact": "Contacto",
-      "heading": [
-        "Portfolio de diseño",
-        "y programación"
+      "eyebrow": "Diseño · Código · Android",
+      "heading_static": "Diseño y código",
+      "heading_lead": "para",
+      "words": [
+        "apps",
+        "juegos",
+        "marcas",
+        "herramientas"
       ],
-      "intro": "Soy KR4N30. Aquí reúno mis diseños gráficos, programas y apps para Android.",
-      "featured": "Proyectos destacados",
-      "view": "Ver proyecto",
-      "work": "Áreas de trabajo",
+      "heading_sr": "Diseño y código para apps, juegos, marcas y herramientas",
+      "intro": "Soy kR4N30. Diseño identidades, programo herramientas y creo apps y juegos para Android como VANDALZ.",
       "explore": "Ver proyectos",
+      "stack_label": "Herramientas y tecnologías",
+      "stack": [
+        "Android",
+        "3D",
+        "JavaScript",
+        "Python",
+        "PHP",
+        "HTML y CSS",
+        "Linux y VPS",
+        "Diseño gráfico"
+      ],
+      "featured": "Proyectos destacados",
+      "featured_sub": "Lo último en lo que he estado trabajando.",
+      "view": "Ver proyecto",
+      "soon_label": "Próximamente",
+      "soon_title": "Nuevo proyecto en camino",
+      "soon_text": "Estoy preparando el siguiente. Pásate pronto o sígueme en GitHub.",
+      "work": "Áreas de trabajo",
+      "work_sub": "Lo que hago, de la idea al resultado final.",
       "areas": [
         [
+          "palette",
           "Diseño gráfico",
           "Identidad visual, logotipos y piezas gráficas."
         ],
         [
+          "code",
           "Programación",
           "Programas, utilidades y automatizaciones."
         ],
         [
+          "mobile-screen-button",
           "Apps y juegos",
           "Aplicaciones y juegos para Android."
         ]
       ],
+      "cta_title": "¿Tienes una idea?",
+      "cta_text": "Cuéntamela y vemos cómo hacerla realidad.",
+      "cta_button": "Escríbeme",
       "footer": [
         "Privacidad",
         "Términos",
@@ -37,36 +66,66 @@
       ],
       "menu": "Menú",
       "skip": "Saltar al contenido",
-      "navigation": "Navegación principal"
+      "navigation": "Navegación principal",
+      "tags_label": "Tecnologías"
     },
     "en": {
-      "title": "KR4N30 — Design and development portfolio",
-      "description": "KR4N30’s portfolio of graphic design, software development, and Android apps. Explore VANDALZ and my projects.",
+      "title": "kR4N30 — Design and development portfolio",
+      "description": "kR4N30’s portfolio of graphic design, software development, and Android apps. Explore VANDALZ and my projects.",
+      "og_locale": "en_GB",
       "projects": "Projects",
       "contact": "Contact",
-      "heading": [
-        "Design and development",
-        "portfolio"
+      "eyebrow": "Design · Code · Android",
+      "heading_static": "Design and code",
+      "heading_lead": "for",
+      "words": [
+        "apps",
+        "games",
+        "brands",
+        "tools"
       ],
-      "intro": "I’m KR4N30. This is where I share my graphic design, software projects, and Android apps.",
-      "featured": "Featured projects",
-      "view": "View project",
-      "work": "Areas of work",
+      "heading_sr": "Design and code for apps, games, brands, and tools",
+      "intro": "I’m kR4N30. I design visual identities, build software tools, and make Android apps and games like VANDALZ.",
       "explore": "Explore projects",
+      "stack_label": "Tools and technologies",
+      "stack": [
+        "Android",
+        "3D",
+        "JavaScript",
+        "Python",
+        "PHP",
+        "HTML & CSS",
+        "Linux & VPS",
+        "Graphic design"
+      ],
+      "featured": "Featured projects",
+      "featured_sub": "What I’ve been working on lately.",
+      "view": "View project",
+      "soon_label": "Coming soon",
+      "soon_title": "New project on the way",
+      "soon_text": "I’m working on the next one. Check back soon or follow me on GitHub.",
+      "work": "Areas of work",
+      "work_sub": "What I do, from first idea to finished product.",
       "areas": [
         [
+          "palette",
           "Graphic design",
           "Visual identities, logos, and graphic artwork."
         ],
         [
+          "code",
           "Software development",
           "Software, utilities, and automation."
         ],
         [
+          "mobile-screen-button",
           "Apps and games",
           "Android applications and games."
         ]
       ],
+      "cta_title": "Got an idea?",
+      "cta_text": "Tell me about it and let’s see how to make it happen.",
+      "cta_button": "Get in touch",
       "footer": [
         "Privacy",
         "Terms",
@@ -76,26 +135,37 @@
       ],
       "menu": "Menu",
       "skip": "Skip to content",
-      "navigation": "Main navigation"
+      "navigation": "Main navigation",
+      "tags_label": "Technologies"
     }
   },
   "projects": [
     {
       "name": "VANDALZ",
-      "image": "/vandalz/img/cocheras_metro.webp",
-      "width": 1142,
-      "height": 376,
+      "image": "/vandalz/img/anden-noche.webp",
+      "width": 800,
+      "height": 450,
       "es": {
         "url": "/vandalz/",
-        "alt": "Tren de metro en las cocheras de VANDALZ",
+        "alt": "Andén de metro de noche en VANDALZ",
         "category": "Juego para Android",
-        "description": "Simulador de graffiti para pintar con spray sobre trenes, muros y escenarios en 3D."
+        "description": "Simulador de graffiti para pintar con spray sobre trenes, muros y escenarios en 3D.",
+        "tags": [
+          "Android",
+          "3D",
+          "Graffiti"
+        ]
       },
       "en": {
         "url": "/en/vandalz/",
-        "alt": "Metro train in the VANDALZ depot",
+        "alt": "Metro platform at night in VANDALZ",
         "category": "Android game",
-        "description": "A graffiti simulator for spray-painting trains, walls, and 3D locations."
+        "description": "A graffiti simulator for spray-painting trains, walls, and 3D locations.",
+        "tags": [
+          "Android",
+          "3D",
+          "Graffiti"
+        ]
       }
     }
   ]

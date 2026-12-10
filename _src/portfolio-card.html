@@ -1,9 +1,14 @@
-    <a class="card portfolio-project reveal" href="${url}">
-      <img class="portfolio-cover" src="${image}" alt="${alt}" width="${width}" height="${height}">
-      <div class="portfolio-project-copy">
-        <span class="eyebrow">${category}</span>
-        <h3>${name}</h3>
-        <p>${description}</p>
-        <span class="portfolio-project-link">${view} <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
+      <a class="project project-main reveal" href="${url}">
+        <div class="project-body" data-tilt data-spotlight>
+          <div class="project-media">
+            <img src="${image}" alt="${alt}" width="${width}" height="${height}" loading="lazy" decoding="async">
+          </div>
+          <div class="project-copy">
+            <span class="eyebrow">${category}</span>
+            <h3>${name}</h3>
+            <p>${description}</p>
+            <ul class="tags" aria-label="${tags_label}">${tags}</ul>
+            <span class="project-link">${view} <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fa-pro.svg#arrow-right"></use></svg></span>
+          </div>
+        </div>
+      </a>

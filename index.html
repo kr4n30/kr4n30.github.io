@@ -4,18 +4,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KR4N30 — Portfolio de diseño y programación</title>
-<meta name="description" content="Portfolio de KR4N30. Diseño gráfico, programación y apps para Android. Descubre VANDALZ y mis proyectos.">
+<title>kR4N30 — Portfolio de diseño y programación</title>
+<meta name="description" content="Portfolio de kR4N30. Diseño gráfico, programación y apps para Android. Descubre VANDALZ y mis proyectos.">
 <meta name="theme-color" content="#090D13">
 <link rel="icon" href="/vandalz/img/icon.webp">
 <link rel="preload" href="/assets/fonts/Inter-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/main.css">
 <link rel="stylesheet" href="/assets/css/icons.css">
-<link rel="stylesheet" href="/assets/portfolio.css">
+<link rel="stylesheet" href="/assets/css/pages/home.css">
 <link rel="canonical" href="https://kr4n30.github.io/">
 <link rel="alternate" hreflang="es" href="https://kr4n30.github.io/">
 <link rel="alternate" hreflang="en" href="https://kr4n30.github.io/en/">
 <link rel="alternate" hreflang="x-default" href="https://kr4n30.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="kR4N30">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://kr4n30.github.io/">
+<meta property="og:title" content="kR4N30 — Portfolio de diseño y programación">
+<meta property="og:description" content="Portfolio de kR4N30. Diseño gráfico, programación y apps para Android. Descubre VANDALZ y mis proyectos.">
+<meta property="og:image" content="https://kr4n30.github.io/vandalz/img/cocheras_metro.webp">
+<meta name="twitter:card" content="summary_large_image">
 <script type="module" src="/assets/js/main.js"></script>
 </head>
 <body class="portfolio">
@@ -36,37 +45,92 @@
 </div></header>
 
 <main id="contenido" class="wrap">
-  <section class="portfolio-intro" aria-labelledby="portfolio-title">
-    <div class="glass portfolio-intro-panel">
-      <h1 id="portfolio-title" class="reveal"><span>Portfolio de diseño</span> <span>y programación</span></h1>
-      <p class="sub reveal" style="--delay:.08s">Soy KR4N30. Aquí reúno mis diseños gráficos, programas y apps para Android.</p>
-      <div class="actions reveal" style="--delay:.16s">
-        <a class="btn primary" href="#apps">Ver proyectos</a>
-        <a class="btn" href="/contacto/">Contacto</a>
+  <section class="home-hero" aria-labelledby="portfolio-title">
+    <div class="home-hero-copy">
+      <span class="chip violet hero-chip"><span class="dot"></span> Diseño · Código · Android</span>
+      <h1 id="portfolio-title">
+        <span class="sr-only">Diseño y código para apps, juegos, marcas y herramientas</span>
+        <span class="line" aria-hidden="true">Diseño y código</span>
+        <span class="line accent-line" aria-hidden="true">para <span class="type" data-typewriter data-words="apps|juegos|marcas|herramientas"><span class="typed">apps</span><span class="caret"></span></span></span>
+      </h1>
+      <p class="lead hero-in" style="--delay:.35s">Soy kR4N30. Diseño identidades, programo herramientas y creo apps y juegos para Android como VANDALZ.</p>
+      <div class="actions hero-in" style="--delay:.5s">
+        <a class="btn primary" href="#apps" data-spotlight>Ver proyectos <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fa-pro.svg#arrow-right"></use></svg></a>
+        <a class="btn" href="/contacto/" data-spotlight><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fa-pro.svg#envelope"></use></svg> Contacto</a>
+      </div>
+    </div>
+
+    <div class="scene" data-parallax aria-hidden="true">
+      <div class="ring"></div><div class="ring two"></div>
+      <div data-depth="18"><div class="float code" style="--bob-delay:-1s">&lt;/&gt;</div></div>
+      <div data-depth="30"><div class="float icon" style="--bob-delay:-3s"><img src="/vandalz/img/icon.webp" alt="" width="256" height="256" fetchpriority="high"></div></div>
+      <div data-depth="24"><div class="float can" style="--bob-delay:-5s"><svg class="icon"><use href="/assets/icons/fa-pro.svg#spray-can"></use></svg></div></div>
+      <div data-depth="12"><div class="float orb" style="--bob-delay:-2s"></div></div>
+      <div data-depth="20"><div class="float tag" style="--bob-delay:-4s">~/kr4n30 $ build ✓</div></div>
+      <div data-depth="16"><div class="float term" style="--bob-delay:-6s"><svg class="icon"><use href="/assets/icons/fa-pro.svg#terminal"></use></svg></div></div>
+    </div>
+  </section>
+
+  <section class="stack" aria-label="Herramientas y tecnologías">
+    <div class="marquee">
+      <ul class="marquee-track"><li>Android</li><li>3D</li><li>JavaScript</li><li>Python</li><li>PHP</li><li>HTML y CSS</li><li>Linux y VPS</li><li>Diseño gráfico</li></ul>
+      <ul class="marquee-track" aria-hidden="true"><li>Android</li><li>3D</li><li>JavaScript</li><li>Python</li><li>PHP</li><li>HTML y CSS</li><li>Linux y VPS</li><li>Diseño gráfico</li></ul>
+    </div>
+  </section>
+
+  <section id="apps" tabindex="-1" aria-labelledby="projects-title" class="section home-section">
+    <div class="section-head reveal">
+      <h2 id="projects-title">Proyectos destacados</h2>
+      <p>Lo último en lo que he estado trabajando.</p>
+    </div>
+    <div class="bento" data-stagger>
+      <a class="project project-main reveal" href="/vandalz/">
+        <div class="project-body" data-tilt data-spotlight>
+          <div class="project-media">
+            <img src="/vandalz/img/anden-noche.webp" alt="Andén de metro de noche en VANDALZ" width="800" height="450" loading="lazy" decoding="async">
+          </div>
+          <div class="project-copy">
+            <span class="eyebrow">Juego para Android</span>
+            <h3>VANDALZ</h3>
+            <p>Simulador de graffiti para pintar con spray sobre trenes, muros y escenarios en 3D.</p>
+            <ul class="tags" aria-label="Tecnologías"><li>Android</li><li>3D</li><li>Graffiti</li></ul>
+            <span class="project-link">Ver proyecto <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fa-pro.svg#arrow-right"></use></svg></span>
+          </div>
+        </div>
+      </a>
+      <div class="project soon reveal">
+        <div class="project-body" data-spotlight>
+        <svg class="icon soon-icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fa-pro.svg#cube"></use></svg>
+        <span class="eyebrow">Próximamente</span>
+        <h3>Nuevo proyecto en camino</h3>
+        <p>Estoy preparando el siguiente. Pásate pronto o sígueme en GitHub.</p>
+        <a class="project-link" href="https://github.com/kr4n30" rel="me noopener">GitHub <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fa-pro.svg#arrow-right"></use></svg></a>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="apps" tabindex="-1" aria-labelledby="projects-title" class="section">
-    <div class="section-head reveal"><h2 id="projects-title">Proyectos destacados</h2></div>
-    <a class="card portfolio-project reveal" href="/vandalz/">
-      <img class="portfolio-cover" src="/vandalz/img/cocheras_metro.webp" alt="Tren de metro en las cocheras de VANDALZ" width="1142" height="376">
-      <div class="portfolio-project-copy">
-        <span class="eyebrow">Juego para Android</span>
-        <h3>VANDALZ</h3>
-        <p>Simulador de graffiti para pintar con spray sobre trenes, muros y escenarios en 3D.</p>
-        <span class="portfolio-project-link">Ver proyecto <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
+  <section aria-labelledby="work-title" class="section home-section">
+    <div class="section-head reveal">
+      <h2 id="work-title">Áreas de trabajo</h2>
+      <p>Lo que hago, de la idea al resultado final.</p>
+    </div>
+    <ul class="areas" data-stagger>
+      <li class="area reveal" data-spotlight><span class="area-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fa-pro.svg#palette"></use></svg></span><h3>Diseño gráfico</h3><p>Identidad visual, logotipos y piezas gráficas.</p></li>
+      <li class="area reveal" data-spotlight><span class="area-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fa-pro.svg#code"></use></svg></span><h3>Programación</h3><p>Programas, utilidades y automatizaciones.</p></li>
+      <li class="area reveal" data-spotlight><span class="area-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fa-pro.svg#mobile-screen-button"></use></svg></span><h3>Apps y juegos</h3><p>Aplicaciones y juegos para Android.</p></li>
+    </ul>
   </section>
 
-  <section aria-labelledby="work-title" class="section">
-    <div class="section-head reveal"><h2 id="work-title">Áreas de trabajo</h2></div>
-    <ul class="portfolio-areas">
-      <li><h3>Diseño gráfico</h3><p>Identidad visual, logotipos y piezas gráficas.</p></li>
-      <li><h3>Programación</h3><p>Programas, utilidades y automatizaciones.</p></li>
-      <li><h3>Apps y juegos</h3><p>Aplicaciones y juegos para Android.</p></li>
-    </ul>
+  <section class="section home-section" aria-labelledby="cta-title">
+    <div class="glass cta home-cta reveal" data-spotlight>
+      <h2 id="cta-title">¿Tienes una idea?</h2>
+      <p>Cuéntamela y vemos cómo hacerla realidad.</p>
+      <div class="actions">
+        <a class="btn primary" href="/contacto/" data-spotlight><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fa-pro.svg#envelope"></use></svg> Escríbeme</a>
+        <a class="btn" href="https://github.com/kr4n30" rel="me noopener" data-spotlight><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fa-pro.svg#github"></use></svg> GitHub</a>
+      </div>
+    </div>
   </section>
 </main>
 
