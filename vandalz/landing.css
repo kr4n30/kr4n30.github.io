@@ -6,10 +6,6 @@
   text-wrap: balance;
 }
 
-.vandalz-landing #escenarios-proximos {
-  color: var(--accent);
-}
-
 .vandalz-landing main section[id] {
   scroll-margin-top: 6rem;
 }
@@ -118,8 +114,32 @@
   object-fit: cover;
 }
 
-#escenarios .cards {
+.scene-models-title {
+  margin: 0 0 .85rem;
+  color: var(--focus);
+  font-size: clamp(1.2rem, 3vw, 1.55rem);
+}
+
+#escenarios .scene-models {
   grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.scene-models .card {
+  border-color: rgba(var(--primary-rgb), .4);
+  background: linear-gradient(160deg, rgba(var(--primary-rgb), .16), transparent), var(--bg);
+}
+
+.scene-models .card img {
+  aspect-ratio: 2 / 1;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.scene-models h4 {
+  color: var(--focus);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.2rem, 3vw, 1.5rem);
+  letter-spacing: .02em;
 }
 
 .spray-caps {
@@ -139,14 +159,14 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  #escenarios .cards,
+  #escenarios .scene-models,
   .vandalz-landing #funciones .features {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 420px) {
-  #escenarios .cards {
+  #escenarios .scene-models {
     grid-template-columns: minmax(0, 1fr);
   }
 }
