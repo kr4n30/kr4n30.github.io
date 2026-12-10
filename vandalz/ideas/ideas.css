@@ -7,18 +7,25 @@
   color: var(--focus);
 }
 
-.ideas-grid {
-  grid-template-columns: minmax(0, 1fr);
+.ideas-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
   margin-top: 1rem;
 }
 
-.ideas-grid .feature {
+.ideas-stack .feature {
   margin: 0;
+  text-align: center;
   padding: clamp(1.25rem, 4vw, 2rem);
   box-shadow: inset 0 0 0 1px rgba(73, 178, 255, .22);
 }
 
-.ideas-grid h2 {
+.ideas-stack .ico {
+  margin-inline: auto;
+}
+
+.ideas-stack h2 {
   color: var(--focus);
 }
 
