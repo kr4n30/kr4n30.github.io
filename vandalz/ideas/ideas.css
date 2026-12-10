@@ -8,6 +8,7 @@
 }
 
 .ideas-grid {
+  grid-template-columns: minmax(0, 1fr);
   margin-top: 1rem;
 }
 
