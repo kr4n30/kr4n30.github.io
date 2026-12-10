@@ -57,8 +57,12 @@ def page(path, title, description, subtitle, icon, inner, robots="", lang="es"):
     )
     in_app = path.startswith("/vandalz/")
     back = f'<a href="/vandalz/">{BACK}VANDALZ</a>' if in_app else f'<a href="/">{BACK}Apps</a>'
-    nav = '<a href="/">Apps</a>' if in_app else '<a href="/vandalz/">VANDALZ</a>'
-    switch = f'<a class="language-link" href="{other_path}" hreflang="{other_lang}" lang="{other_lang}">{label}</a>'
+    nav = (
+        '<a href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fa-pro.svg#file-lines"></use></svg> Apps</a>'
+        if in_app else '<a href="/vandalz/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fa-pro.svg#spray-can"></use></svg> VANDALZ</a>'
+    )
+    flag_code = "es" if english else "gb"
+    switch = f'<a class="language-link" href="{other_path}" hreflang="{other_lang}" lang="{other_lang}"><svg class="nav-flag" aria-hidden="true" focusable="false"><use href="/assets/icons/flags.svg#{flag_code}"></use></svg> {label}</a>'
     if english:
         back, nav, foot, inner = (
             fragment.replace('href="/', 'href="/en/') for fragment in (back, nav, foot, inner)

@@ -56,6 +56,7 @@ def render_page(page, card, nav, catalog, lang):
             other_home=other_home,
             other_lang=other_lang,
             other_label=other_label,
+            other_flag="es" if lang == "en" else "gb",
         ),
         heading=" ".join(f"<span>{escape(line)}</span>" for line in copy["heading"]),
         cards="\n".join(cards),
