@@ -34,7 +34,7 @@ ICONS = {
         "code", "mobile-screen-button", "terminal", "cube",
     ),
     "regular": ("envelope",),
-    "brands": ("github",),
+    "brands": ("github", "instagram"),
 }
 
 SOURCES = (
