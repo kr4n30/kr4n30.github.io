@@ -93,8 +93,6 @@ def page(path, title, description, subtitle, icon, inner, robots="", lang="es"):
 <link rel="preload" href="/assets/fonts/Inter-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/main.css">
 <link rel="stylesheet" href="/assets/css/icons.css">
-<!-- Font Awesome Pro 6.4.2 — referencia: https://github.com/amplifiedhq/fa-pro -->
-<link rel="stylesheet" href="https://amplifiedhq.github.io/fa-pro/css/all.css" media="print" onload="this.media='all'">
 {metadata}
 <script type="module" src="/assets/js/main.js"></script>
 </head>
