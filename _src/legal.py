@@ -64,8 +64,9 @@ def page(path, title, description, subtitle, icon, inner, robots="", lang="es"):
     flag_code = "es" if english else "gb"
     switch = f'<a class="language-link" href="{other_path}" hreflang="{other_lang}" lang="{other_lang}"><svg class="nav-flag" aria-hidden="true" focusable="false"><use href="/assets/icons/flags.svg#{flag_code}"></use></svg> {label}</a>'
     if english:
-        back, nav, foot, inner = (
-            fragment.replace('href="/', 'href="/en/') for fragment in (back, nav, foot, inner)
+        nav = nav.replace('href="/', 'href="/en/', 1)
+        back, foot, inner = (
+            fragment.replace('href="/', 'href="/en/') for fragment in (back, foot, inner)
         )
     if icon in SPRITE_ICONS:
         icon_svg = (
