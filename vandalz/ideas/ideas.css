@@ -44,7 +44,23 @@
 
 .ideas-radio h2 { color: var(--focus); }
 
-.ideas-radio .eyebrow { color: var(--focus); }
+.community-ideas {
+  margin-top: 1.25rem;
+}
+
+.community-ideas article {
+  padding: clamp(1rem, 3vw, 1.75rem) 0;
+}
+
+.community-ideas article + article {
+  border-top: 1px solid var(--hairline);
+}
+
+.community-ideas h3 {
+  margin-bottom: .45rem;
+  color: var(--focus);
+  font-size: clamp(1.25rem, 3vw, 1.65rem);
+}
 
 .ideas-radio p {
   max-width: 55ch;
